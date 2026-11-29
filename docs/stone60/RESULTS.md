@@ -23,6 +23,22 @@ see §8 for the source of each status). Stone 60 is later than the Version 59
 snapshot and is not in that deposit; it is cited by its commit. No DOI is
 reserved or recorded for a future Version 60 in this document.
 
+> **Update (2026-11-29, documentary consolidation of Stone 61).** The
+> paragraph above records the state at the consolidation of 2026-11-22 and
+> is kept as written. Since then, Version 60 was packaged from the
+> documentary merge `3c91be1c44033638c9fd002ba6684ca5c736f10e` (PR #47) and
+> published: tag `Zenodo-v60` (written with a capital Z, as created, and
+> preserved exactly), GitHub Release of 2026-11-23 with four assets (read
+> through the GitHub API by the consolidating session), Zenodo record DOI
+> [10.5281/zenodo.24466952](https://doi.org/10.5281/zenodo.24466952),
+> published as confirmed by the coordinator and stated in the Release body
+> (see §8; the two statuses have different sources). Stone 61, which passes
+> from the pseudometric of this stone to Mathlib's metric on the quotient of
+> one component and descends the functional to the classes with the same two
+> constants (`docs/stone61/RESULTS.md`), was integrated afterwards at
+> `fea349be…` (PR #48) and is not in the Version 60 deposit. The mathematics
+> and the audit record of this document are unchanged.
+
 > **Scope.** Everything below is a theorem about a finite periodic
 > four-dimensional lattice; the analytic part is in the small-β
 > (strong-coupling, Wilson convention) regime `0 ≤ β ≤ 1/40000`. "Distance"
@@ -562,3 +578,5 @@ from it).
 |---|---|
 | Version 59 (the current version) | commit `2ef6500deeb5dd7ddd70c5f208f690e9e0470353` (merge of PR #45, the documentary consolidation of Stone 59; Stone 59 itself integrated at `1dab07ab…`, PR #44), tag `zenodo-v59` (simple tag → `2ef6500d…`), **GitHub Release** [`zenodo-v59`](https://github.com/consensusframework/yang-mills-mass-gap/releases/tag/zenodo-v59) published on 2026-10-31 (`draft = false`, `published_at` 2026-10-31T19:04:26Z; the Release object created 2026-10-22T21:22:08Z; read through the GitHub API by the consolidating session) with **one** asset, `V59_QUATRO_ARQUIVOS_PARA_UPLOAD.zip` (2,201,008 bytes, digest `sha256:a7ba421d…62e5` as reported by the API), a container of the four packaging files of the delivery 59-RELEASE-L (`yang-mills-mass-gap-zenodo-v59.zip`, `RELEASE_NOTES_PEDRA59.md`, `MANIFEST_v59.txt`, `SHA256SUMS.txt`), whose bytes were not compared again by this consolidation; its editorial regularization into four separate assets, if any, is the coordinator's and is not performed here; **Zenodo** record DOI [10.5281/zenodo.23697327](https://doi.org/10.5281/zenodo.23697327) (concept DOI 10.5281/zenodo.17397622), **published**, as confirmed by the coordinator and as stated in the Release body — the exact Zenodo publication date was not established by the materials of this consolidation and is not inferred from the Release date. The deposit contains Stones 52–59 and the committed dependency manifest, and not Stone 60 |
 | Stone 60 | **integrated** on `main` at `58eb3d1b…` (2026-11-22, PR #46), audited (QA1 2026-11-22, with its addendum A1 of the same day), reviewed (Kimi, 2026-11-22 UTC, with its errata C1 and C2) and CI-verified (runs 519 and 520); **publication state: no tag, no Release, no deposit and no reserved DOI of its own recorded here** (no `zenodo-v60` tag or Release exists at consolidation time, as read through the GitHub API). It is cited by its commit. The future Version 60, if deposited, will be packaged from the definitive documentary merge in a step of its own |
+| Version 60 (recorded on 2026-11-29, after the consolidation above) | commit `3c91be1c44033638c9fd002ba6684ca5c736f10e` (merge of PR #47, the documentary consolidation of this stone, 2026-11-22; root tree `013189b8590b70aea32860feabc5d783f3e292b6`, `Phase3/` tree `ffabe443…`, the same as at `58eb3d1b…`), tag `Zenodo-v60` (simple tag; written with a capital Z, as created, outside the `zenodo-vNN` spelling of the series; preserved exactly, not renamed, no alias created), **GitHub**: Release [`Zenodo-v60`](https://github.com/consensusframework/yang-mills-mass-gap/releases/tag/Zenodo-v60) published on 2026-11-23 (`draft = false`, `published_at` 2026-11-23T13:57:16Z; read through the GitHub API by the consolidating session of Stone 61) with four assets (`yang-mills-mass-gap-zenodo-v60.zip`, 2,461,416 bytes, digest `sha256:3af640ee…cda0`; `RELEASE_NOTES_PEDRA60.md`, 14,778 bytes, `6a244bdf…809c`; `MANIFEST_v60.txt`, 41,607 bytes, `3d2ad289…9bcb`; `SHA256SUMS.txt`, 275 bytes, `2005ed35…bc1d` — sizes and digests as reported by the API, equal to those of the packaging delivery 60-RELEASE-L, not a new comparison of the uploaded bytes); **Zenodo**: record DOI [10.5281/zenodo.24466952](https://doi.org/10.5281/zenodo.24466952) (concept DOI 10.5281/zenodo.17397622), **published**, as confirmed by the coordinator and as stated in the Release body — the exact Zenodo publication date was not established by the materials of the Stone 61 consolidation and is not inferred from the Release date; that session did not consult Zenodo. The deposit contains Stones 52–60 and the committed dependency manifest, and not Stone 61 |
+| Stone 61 (recorded on 2026-11-29) | integrated on `main` at `fea349be…` (2026-11-29, PR #48), audited (QA1 2026-11-29), reviewed (Kimi, with its errata C1) and CI-verified (runs 523 and 524); no tag, Release or deposit of its own; a DOI reserved for the future Version 61 (`10.5281/zenodo.24659882`, a reservation communicated by the coordinator, not a deposit); cited by its commit — see `docs/stone61/RESULTS.md` |
