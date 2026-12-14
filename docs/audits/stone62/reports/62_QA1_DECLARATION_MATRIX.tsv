@@ -1,0 +1,83 @@
+#	module	line	kind	name	matched by README regex	in-file #print axioms	certificate — own clean rebuild	certificate — QA1 S0	examined as	auditor tests	builder matrix (name, kind, line, regex, command, certificate)
+1	TorusPeriodicity	54	theorem	shift_iterate_zero_coord	yes	yes	[Quot.sound, propext]	[propext, Quot.sound]	read; certificate and signature checked	S0	match
+2	TorusPeriodicity	63	theorem	shift_iterate_one_coord	yes	yes	[Quot.sound, propext]	[propext, Quot.sound]	read; certificate and signature checked	S0	match
+3	TorusPeriodicity	72	theorem	shift_iterate_two_coord	yes	yes	[Quot.sound, propext]	[propext, Quot.sound]	read; certificate and signature checked	S0	match
+4	TorusPeriodicity	81	theorem	shift_iterate_three_coord	yes	yes	[Quot.sound, propext]	[propext, Quot.sound]	read; certificate and signature checked	S0	match
+5	TorusPeriodicity	91	theorem	natCast_N_eq_zero	yes	yes	[propext]	[propext]	read; certificate and signature checked	S0	match
+6	TorusPeriodicity	95	theorem	shift_iterate_self	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	used (full turn)	S3_fullturn_not_disjoint	match
+7	TorusPeriodicity	105	theorem	translate_iterate_apply	yes	yes	[Quot.sound, propext]	[propext, Quot.sound]	instantiated + kernel computation at a link	S1a	match
+8	TorusPeriodicity	115	theorem	translate_iterate_self	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	instantiated + kernel computation (N=5)	S1b; S2_return4	match
+9	TorusPeriodicity	121	theorem	translate_iterate_add_mul_self	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	instantiated (13 = 3 + 2·5) + kernel computation; used in own proofs	S1c; S1_forward	match
+10	TorusPeriodicity	135	theorem	truncatedCorrelation_translate_periodic	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	retyped only (own route does not use it)	S1 interface	match
+11	TorusPeriodicity	151	theorem	hasLatticeMassGap_iff	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	REDERIVED in both directions without it	S1_null, S1_forward, S1_backward	match
+12	TorusPeriodicity	194	theorem	not_hasLatticeMassGap_of_variance_pos	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	REDERIVED (S1_obstruction); also used as the general corollary	S1_obstruction; S2_refute	match
+13	ShiftedSquareSeparation	72	abbrev	dir0	yes	none (abbrev)	no in-file command	[propext, Quot.sound] (auditor-only check)	—	S3	match
+14	ShiftedSquareSeparation	73	abbrev	dir1	yes	none (abbrev)	no in-file command	[propext, Quot.sound] (auditor-only check)	—	S3	match
+15	ShiftedSquareSeparation	74	abbrev	dir2	yes	none (abbrev)	no in-file command	[propext, Quot.sound] (auditor-only check)	—	S3	match
+16	ShiftedSquareSeparation	77	def	c3	yes	yes	NO AXIOMS	NO AXIOMS	computed	S3f	match
+17	ShiftedSquareSeparation	80	abbrev	sq	yes	none (abbrev)	no in-file command	[propext, Quot.sound] (auditor-only check)	—	S3	match
+18	ShiftedSquareSeparation	83	abbrev	sqSupport	yes	none (abbrev)	no in-file command	[propext, Quot.sound] (auditor-only check)	four links by own membership proof	S3_support	match
+19	ShiftedSquareSeparation	86	abbrev	sqShift	yes	none (abbrev)	no in-file command	[propext, Quot.sound] (auditor-only check)	arrivals computed by decide	S3_N8_arrival, S3_N7_arrival	match
+20	ShiftedSquareSeparation	89	def	sqLoop	yes	yes	[Quot.sound, propext]	[propext, Quot.sound]	definition checked by rfl	S3a	match
+21	ShiftedSquareSeparation	91	theorem	c3_shift	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	read; certificate and signature checked	S0	match
+22	ShiftedSquareSeparation	95	theorem	c3_shift_dir0	yes	yes	[Quot.sound, propext]	[propext, Quot.sound]	read; certificate and signature checked	S0	match
+23	ShiftedSquareSeparation	96	theorem	c3_shift_dir1	yes	yes	[Quot.sound, propext]	[propext, Quot.sound]	read; certificate and signature checked	S0	match
+24	ShiftedSquareSeparation	97	theorem	c3_shift_dir2	yes	yes	[Quot.sound, propext]	[propext, Quot.sound]	read; certificate and signature checked	S0	match
+25	ShiftedSquareSeparation	99	theorem	c3_shift_iterate_dir2	yes	yes	[Quot.sound, propext]	[propext, Quot.sound]	used in own separation	S3_sep	match
+26	ShiftedSquareSeparation	107	theorem	pathEnd_sqLoop	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	instantiated	S3a	match
+27	ShiftedSquareSeparation	114	theorem	plaqLinkSet_shift	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	read; certificate and signature checked	S0	match
+28	ShiftedSquareSeparation	122	theorem	sqSupport_shift_iterate	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	instantiated	S3a	match
+29	ShiftedSquareSeparation	137	theorem	shift_iterate_comm	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	read; certificate and signature checked	S0	match
+30	ShiftedSquareSeparation	145	theorem	holonomy_sqLoop	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	instantiated; used	S3a; S2_N1_loop	match
+31	ShiftedSquareSeparation	153	theorem	wilsonLoop_sqLoop_translate_iterate	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	instantiated; used	S3a; S4_uniform_own	match
+32	ShiftedSquareSeparation	162	theorem	dependsOnlyOn_sqLoop	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	used	S4_uniform_own	match
+33	ShiftedSquareSeparation	174	theorem	dependsOnlyOn_sqLoop_translate	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	used	S4_uniform_own	match
+34	ShiftedSquareSeparation	181	theorem	abs_wilsonLoop_le_one	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	read (own proof uses hχabs directly)	—	match
+35	ShiftedSquareSeparation	191	theorem	c3_of_mem_plaqLinkSet	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	read; certificate and signature checked	S0	match
+36	ShiftedSquareSeparation	202	theorem	c3_of_mem_sq	yes	yes	[Quot.sound, propext]	[propext, Quot.sound]	read; certificate and signature checked	S0	match
+37	ShiftedSquareSeparation	215	def	cd	yes	yes	NO AXIOMS	NO AXIOMS	own lemma on negation	S3_cd_neg	match
+38	ShiftedSquareSeparation	217	theorem	val_add_cases	yes	yes	[Quot.sound, propext]	[propext, Quot.sound]	used	S3_cd_neg	match
+39	ShiftedSquareSeparation	226	theorem	cd_add_le	yes	yes	[Quot.sound, propext]	[propext, Quot.sound]	used in own separation	S3_sep	match
+40	ShiftedSquareSeparation	233	theorem	cd_one_le	yes	yes	[Quot.sound, propext]	[propext, Quot.sound]	read; certificate and signature checked	S0	match
+41	ShiftedSquareSeparation	239	theorem	cd_neg_one_le	yes	yes	[Quot.sound, propext]	[propext, Quot.sound]	read; certificate and signature checked	S0	match
+42	ShiftedSquareSeparation	250	theorem	c3_step_of_shareLink	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	read; certificate and signature checked	S0	match
+43	ShiftedSquareSeparation	265	theorem	cd_sub_le_step	yes	yes	[Quot.sound, propext]	[propext, Quot.sound]	read; certificate and signature checked	S0	match
+44	ShiftedSquareSeparation	277	theorem	cd_le_of_walk	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	used in own separation	S3_sep	match
+45	ShiftedSquareSeparation	290	theorem	cd_le_one_of_touches	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	used in own separation	S3_sep	match
+46	ShiftedSquareSeparation	307	theorem	cd_natCast_of_two_mul_le	yes	yes	[Quot.sound, propext]	[propext, Quot.sound]	used in own separation	S3_sep	match
+47	ShiftedSquareSeparation	314	theorem	sqSupport_disjoint	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	instantiated N=8,k=4 and N=7,k=3; failure at k=0 and k=N own	S3f, S3g, S3_fullturn_not_disjoint, S3_k0_not_disjoint	match
+48	ShiftedSquareSeparation	333	theorem	walkBarrierSeparated_sq	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	REDERIVED without it; excessive parameter refuted; false beyond the half-turn (own)	S3_sep, S3_k1_not_sep2, S3_N8_k7_not_sep	match
+49	ShiftedSquareSeparation	358	theorem	walkBarrierSeparated_sq_half	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	instantiated N=8,k=4; own proof gives the same	S3_N8_sep3	match
+50	ShiftedSquareSeparation	364	theorem	supportLinkFinset_sq	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	rederived inline	S4_card	match
+51	ShiftedSquareSeparation	371	theorem	card_supportLinkFinset_sq_le	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	REDERIVED; N=1 has 2 links, N=2 has 4	S4_card, S4_N1_card, S4_N2_card	match
+52	ShiftedSquareSeparation	389	theorem	abs_truncatedCorrelation_sqLoop_le	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	retyped; own bound does not use it	S4d	match
+53	ShiftedSquareSeparation	414	theorem	abs_truncatedCorrelation_sqLoop_le_uniform	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	REDERIVED from the v50 theorem without it, real exponent	S4_uniform_own; S4e (N=8,k=4)	match
+54	SignWitness	59	scoped instance	instMeasurableSpaceUnitsInt	no	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	scoped; = ⊤ (rfl); same σ-algebra as Mathlib Units.instMeasurableSpace (auditor proof)	S2b_same_sigma_algebra	match
+55	SignWitness	60	scoped instance	instDiscreteMeasurableSpaceUnitsInt	no	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	read; certificate and signature checked	S0	match
+56	SignWitness	62	scoped instance	instMeasurableMul₂UnitsInt	no	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	read; certificate and signature checked	S0	match
+57	SignWitness	63	scoped instance	instMeasurableInvUnitsInt	no	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	read; certificate and signature checked	S0	match
+58	SignWitness	64	scoped instance	instMeasurableNegUnitsInt	no	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	read; certificate and signature checked	S0	match
+59	SignWitness	67	noncomputable def	signLaw	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	law checked: 1/2 on each sign, mass 1	S2_law_one, S2_law_neg_one	match
+60	SignWitness	70	instance	instIsProbabilityMeasureSignLaw	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	GLOBAL instance (not scoped) — found outside the scope	S2b	match
+61	SignWitness	75	def	signChar	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	read; certificate and signature checked	S0	match
+62	SignWitness	77	theorem	signChar_neg	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	read; certificate and signature checked	S0	match
+63	SignWitness	80	theorem	signChar_mul_self	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	read; certificate and signature checked	S0	match
+64	SignWitness	85	theorem	abs_signChar_le	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	read; certificate and signature checked	S0	match
+65	SignWitness	88	theorem	measurable_signChar	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	read; certificate and signature checked	S0	match
+66	SignWitness	91	theorem	measurePreserving_neg_signLaw	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	read; certificate and signature checked	S0	match
+67	SignWitness	107	def	flip	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	instantiated: inverts one link, fixes the others; name ambiguous with _root_.flip when the namespace is open	S2b flip examples	match
+68	SignWitness	110	theorem	flip_flip	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	read; certificate and signature checked	S0	match
+69	SignWitness	113	theorem	measurable_flip	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	read; certificate and signature checked	S0	match
+70	SignWitness	121	def	flipEquiv	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	read; certificate and signature checked	S0	match
+71	SignWitness	131	theorem	measurePreserving_flip	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	read; certificate and signature checked	S0	match
+72	SignWitness	143	theorem	integral_flip	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	read; certificate and signature checked	S0	match
+73	SignWitness	149	theorem	integral_eq_zero_of_odd	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	read; certificate and signature checked	S0	match
+74	SignWitness	160	theorem	shift_dir1_ne	yes	yes	[Quot.sound, propext]	[propext, Quot.sound]	instantiated N=2; fails at N=1 (own)	S2 N=1 collapse	match
+75	SignWitness	174	theorem	wilsonLoop_sqLoop_flip	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	fails at N=1 (own counterexample)	S2_N1_not_odd	match
+76	SignWitness	192	theorem	gibbsWeight_zero	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	read; certificate and signature checked	S0	match
+77	SignWitness	195	theorem	gibbsExpectation_zero_eq	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	used	S2_N1_var	match
+78	SignWitness	202	theorem	gibbsExpectation_sqLoop_zero	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	used as moment	S2_var	match
+79	SignWitness	209	theorem	gibbsExpectation_sqLoop_sq	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	used as moment	S2_var	match
+80	SignWitness	219	theorem	truncatedCorrelation_sqLoop_self	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	REDERIVED from the two moments	S2_var	match
+81	SignWitness	231	theorem	not_hasLatticeMassGap_signs	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	REDERIVED without it (two routes)	S2_refute, S2_refute_own	match
+82	SignWitness	237	theorem	not_hasLatticeMassGap_signs_four	yes	yes	[Classical.choice, Quot.sound, propext]	[propext, Classical.choice, Quot.sound]	retyped; N=2 and returns at N=4 own	S2_N2, S2_return4, S2_return8	match
