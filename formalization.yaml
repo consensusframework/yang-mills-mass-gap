@@ -401,8 +401,8 @@ status:
     algebraic identity and Lipschitz for the same two constants (Stone 61;
     Version 61, tag zenodo-v61, GitHub Release, Zenodo DOI
     10.5281/zenodo.24659882), and, on the published lattice mass-gap
-    target itself, its equivalence on the periodic lattice with the
-    vanishing of every correlation it quantifies over, its refutation in
+    target itself, its equivalence on the periodic lattice with m > 0 and
+    the vanishing of every correlation it quantifies over, its refutation in
     the two-sign instance at β = 0 with the sign character, and a
     finite-volume decay estimate 3·exp(48/113)·exp(−(k − 1)/2) for an
     elementary square and its copy shifted k steps up to the half-turn,
@@ -723,7 +723,7 @@ alignment:
       module: "Phase3/LatticeGauge/SignWitness.lean"
       status: "proved"
       note: "For G = ℤˣ = {−1, 1} with the discrete σ-algebra (five scoped instances on ℤˣ, activatable by open scoped LatticeGauge.SignWitness; the probability instance of signLaw is global), the uniform law signLaw = ½·δ₁ + ½·δ₋₁, β = 0, the sign character signChar u = (u : ℝ), 2 ≤ N and the elementary square loop sqLoop at any site x: ∀ m, ¬ HasLatticeMassGap (N := N) signLaw 0 signChar m (and not_hasLatticeMassGap_signs_four for N = 4 at the origin). Mechanism: flip ℓ₀ negates the sign of the variable on one link and keeps the others; it preserves the product measure by the symmetry of the law under negation (measurePreserving_neg_signLaw, measurePreserving_flip via Mathlib's measurePreserving_pi) — in ℤˣ multiplicative inversion fixes each element while negation swaps them, and it is negation that the proof uses; the loop is odd under the flip of its first link, read exactly once, the other three links being distinct from it (2 ≤ N, needed for the mean, not for the pointwise identity of the squared value); mean 0, second moment 1, variance 1 (truncatedCorrelation_sqLoop_self), c(jN) = 1 at every full turn (c(0) = c(4) = 1 for N = 4); the refutation follows from the Stone 62 corollary. One instance, finite volume: an obstruction to that predicate in that instance, not a counter-example to a physical mass gap; nothing for other groups, characters, values of β, observables or for 0 < k < N; the one-step closed path at N = 1 discussed by the reviewer is an observation on paper, not a formal result."
-    - source: "Stone 62 — the shifted square before the half-turn and the uniform bound (project source entry; integrated at commit 43fc31fc1cc5581f21deeeb0035625d92eed9bb6)"
+    - source: "Stone 62 — uniform bound for the shifted square up to and including the half-turn (project source entry; integrated at commit 43fc31fc1cc5581f21deeeb0035625d92eed9bb6)"
       lean: "LatticeGauge.ShiftedSquareSeparation.abs_truncatedCorrelation_sqLoop_le_uniform"
       module: "Phase3/LatticeGauge/ShiftedSquareSeparation.lean"
       status: "proved"
@@ -805,7 +805,7 @@ alignment:
       lean: "HasLatticeMassGap"
       module: "Phase3/LatticeGauge/Translation.lean"
       status: "not-formalized"
-      note: "Stated as a definition; no proof is claimed. Stone 62 proves that, on the periodic lattice, the definition is equivalent to the vanishing of every correlation it quantifies over (hasLatticeMassGap_iff) and refutes it in the two-sign instance (not_hasLatticeMassGap_signs); those are theorems about the definition as stated, listed separately above, and the definition itself is unchanged and receives no proved status. The physical mass gap remains open."
+      note: "Stated as a definition; no proof is claimed. Stone 62 proves that, on the periodic lattice, the predicate holds if and only if m > 0 and every correlation it quantifies over vanishes (hasLatticeMassGap_iff) and refutes it in the two-sign instance (not_hasLatticeMassGap_signs); those are theorems about the definition as stated, listed separately above, and the definition itself is unchanged and receives no proved status. The physical mass gap remains open."
 
 acknowledgements: >
   Lean 4 and Mathlib communities. Michael R Douglas, Colin Bundschu, Jack
