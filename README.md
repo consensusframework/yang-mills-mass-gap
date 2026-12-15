@@ -1,10 +1,10 @@
 # Finite-Volume Lattice Gauge Theory in Lean 4 — A Formalization Program Around the Yang–Mills Mass Gap
 
 We are building and publishing, step by step, a formal, verifiable research
-program directed at the Yang–Mills existence and mass-gap problem. Its
-currently proved results concern finite-volume lattice gauge theory in the
-small-β (strong-coupling, Wilson convention) regime; the most recent, Stones
-53 to 58, establish Lipschitz stability, in the damping parameter, of the
+program directed at the Yang–Mills existence and mass-gap problem. Our
+results concern finite-volume lattice gauge theory. The analytic decay
+bounds use the small-β regime (strong coupling in the Wilson convention).
+Stones 53 to 58 establish Lipschitz stability, in the damping parameter, of the
 normalized polymer functional under continuous remote polymer-activity
 damping, with the constant refined in Stone 54, the scalar damping parameter
 replaced in Stone 55 by a profile of factors, one per polymer, with the same
@@ -23,15 +23,20 @@ reach one another, the functional being Lipschitz for it with the two
 Stone 59 constants, and, in Stone 61, that pseudometric quotiented to
 Mathlib's metric on the classes of one component, the distance of two
 classes being the optimal cost of any representatives and the functional
-descending to the classes with the same two constants. Stone 62 turns to the
-published lattice mass-gap target itself: on the periodic lattice the
-translation returns after one period, so that target is equivalent to the
-vanishing of every correlation it quantifies over; a two-sign instance in
-which one such correlation has variance one therefore refutes it (an
-obstruction to that predicate in that instance, not a statement about the
-physical mass gap); and, separately, the connected correlation of an
-elementary square and its copy shifted up to half a period decays as
-`exp(−(k − 1)/2)` with a prefactor independent of the lattice size.
+descending to the classes with the same two constants.
+
+Stone 62 examines the published lattice mass-gap predicate. On the torus,
+translation returns to the starting point after one period. The predicate
+holds exactly when `m > 0` and every correlation it quantifies over vanishes.
+In a two-sign model at `β = 0` with `N ≥ 2`, one of the observables has
+variance one. This rules out the predicate in that model for every `m`;
+the physical mass-gap problem remains open.
+
+Separately, for an elementary square and its copy shifted by `k` steps,
+Stone 62 bounds the absolute connected correlation by
+`3 · exp(48/113) · exp(−(k − 1)/2)` under the hypotheses of Result 16,
+including `0 ≤ β ≤ 1/40000`, `1 ≤ k` and `2k ≤ N`. The prefactor is
+independent of the lattice size, and the bound includes the half-turn.
 
 > **Scope.** Every verified result is a finite-lattice theorem. The repository
 > is **not a proof, partial proof or claimed solution** of the Yang–Mills
@@ -59,9 +64,9 @@ existence or mass-gap statement required by the Clay Millennium Problem. The
 finite-volume bounds below have local prefactors, but they are theorems about
 finite lattices only. A lattice mass-gap target (`HasLatticeMassGap`) is
 stated in `Translation.lean` and explicitly marked open; Stone 62 proves
-that, on the periodic lattice, that target is equivalent to the vanishing of
-every correlation it quantifies over and exhibits a two-sign instance in
-which it fails — a theorem about the predicate as defined, which is not
+that, on the periodic lattice, the target holds if and only if `m > 0`
+and every correlation it quantifies over vanishes. It also exhibits a
+two-sign instance in which the target fails — a theorem about the predicate as defined, which is not
 changed, and not about the physical mass gap, which remains open. Nothing
 here should be cited as a solution or partial solution of the Clay problem.
 
@@ -138,8 +143,8 @@ Results 1–13 hold in finite volume for `0 ≤ β ≤ 1/40000` (Wilson
 convention: small β is strong coupling) on a finite periodic
 four-dimensional lattice, for a probability base measure and a bounded
 measurable function `χ` with `|χ| ≤ 1`. Results 14–16 (Stone 62) carry their
-own hypotheses: 14 and 15 need no small-β regime, and 16 is in the same
-regime as 1–13. "Distance" is walk separation in the plaquette graph, not
+own hypotheses: 14 imposes no restriction on `β`, 15 fixes `β = 0`, and
+16 uses the same regime as 1–13. "Distance" is walk separation in the plaquette graph, not
 Euclidean distance.
 
 1. **Version 49 — cluster-expansion identity for the log partition function.**
@@ -521,7 +526,7 @@ Euclidean distance.
     Details, the module, the audit and review records and the CI/merge
     record: [`docs/stone60/RESULTS.md`](docs/stone60/RESULTS.md).
 
-13. **Stone 61 (integrated on `main` at `fea349be…`, not deposited) — the
+13. **Version 61 (tag `zenodo-v61`, DOI `10.5281/zenodo.24659882`) — the
     metric quotient of a reach component by the Stone 59 optimal cost, and
     the descent of the functional to it.**
     `LatticeGauge.ActivityProfileOptimalQuotient.toClass_eq_iff`,
@@ -592,8 +597,8 @@ Euclidean distance.
     other groups, observables or `β`; an obstruction to that predicate in
     that instance, not a counter-example to a physical mass gap.
 
-16. **Stone 62 — the shifted square before the half-turn and the uniform
-    bound.**
+16. **Stone 62 — uniform bound for the shifted square up to and including
+    the half-turn.**
     `LatticeGauge.ShiftedSquareSeparation.abs_truncatedCorrelation_sqLoop_le_uniform`
     (`Phase3/LatticeGauge/ShiftedSquareSeparation.lean`): for the elementary
     square in the (0,1) plane at a site `x` and its copy shifted `k` steps in
@@ -713,7 +718,7 @@ docs/stone60/RESULTS.md         Stone 60: the optimal cost as a pseudometric on 
 docs/audits/stone60/            Stone 60: QA1 reproduction package with its addendum, Kimi review with its two errata, publication record with its CI logs
 docs/stone61/RESULTS.md         Stone 61: the metric quotient of a reach component by the optimal cost and the descent of the functional, statement, route, interfaces, audit and review records, CI and merge record
 docs/audits/stone61/            Stone 61: QA1 reproduction package, Kimi review with its errata, construction report with its errata, publication record with its CI logs
-docs/stone62/RESULTS.md         Stone 62: torus periodicity and the characterization of the mass-gap predicate, the two-sign witness, uniform decay for translated squares before the half-turn, statement, route, interfaces, audit and review records, CI and merge record
+docs/stone62/RESULTS.md         Stone 62: torus periodicity and the characterization of the mass-gap predicate, the two-sign witness, uniform decay for translated squares up to and including the half-turn, statement, route, interfaces, audit and review records, CI and merge record
 docs/audits/stone62/            Stone 62: QA1 reproduction package with its addendum, Kimi review with its errata, construction report with its recovery addendum and two errata, publication record with its CI logs
 LICENSE, LICENSE-DOCUMENTATION  Apache-2.0 (code) / CC BY 4.0 (documentation)
 .github/workflows/lean-ci.yml   CI (job build-phase3)

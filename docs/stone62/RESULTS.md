@@ -1,4 +1,4 @@
-# Stone 62 — torus periodicity, the two-sign witness, and uniform decay for translated squares before the half-turn
+# Stone 62 — torus periodicity, the two-sign witness, and uniform decay for translated squares up to and including the half-turn
 
 Integrated state of `main` at commit
 [`43fc31fc1cc5581f21deeeb0035625d92eed9bb6`](https://github.com/consensusframework/yang-mills-mass-gap/commit/43fc31fc1cc5581f21deeeb0035625d92eed9bb6)
@@ -27,21 +27,22 @@ been reserved or communicated for a future Version 62.
 > **Scope.** Everything below is a theorem about a finite periodic
 > four-dimensional lattice, proved against the definitions of this repository.
 > The published target `HasLatticeMassGap` of `Translation.lean` is **used, not
-> redefined**: Stone 62 proves what that predicate requires on a periodic
-> lattice (the vanishing of every correlation it quantifies over), exhibits a
+> redefined**: on a periodic lattice the predicate holds if and only if
+> `m > 0` and every correlation it quantifies over vanishes. Stone 62 exhibits a
 > concrete instance in which it therefore fails, and proves, separately, a
 > finite-volume decay estimate for one pair of translated elementary squares
 > up to and including half a period, with constants that do not depend on the
 > lattice size. The analytic part of that estimate is in the small-β
-> (strong-coupling, Wilson convention) regime `0 ≤ β ≤ 1/40000`; the
-> periodicity and the witness need no regime. "Distance" is walk separation
+> (strong-coupling, Wilson convention) regime `0 ≤ β ≤ 1/40000`.
+> Periodicity holds for any `β`; the witness uses `β = 0`. "Distance" is walk separation
 > in the plaquette graph. The program is a formal, machine-checked study of
 > finite-volume lattice gauge theory directed at the Yang–Mills existence and
 > mass-gap problem: the two-sign instance is an obstruction to **that
 > predicate in that instance**, not a counter-example to a physical mass gap;
 > the physical problem remains open and is not claimed here. No thermodynamic
 > or continuum limit, no convergence in the volume for a fixed shift, no
-> statement about arbitrary loops or other groups, no optimality of the
+> extension of the decay estimate to arbitrary loops, no extension of the
+> two-sign counterexample to other groups, no optimality of the
 > separation parameter, no new target and no bibliographic priority is
 > claimed. Nothing of the chain 49–61 is reopened.
 
@@ -129,7 +130,7 @@ inferred for other groups, characters, values of `β` or observables, nor for
 `0 < k < N`; the one-step closed path in `N = 1` discussed by the reviewer is
 an observation on paper, not a fourth formal result.
 
-**Result 16 — the shifted square before the half-turn and the uniform bound
+**Result 16 — uniform bound for the shifted square up to and including the half-turn
 (II).** For the elementary square in the (0,1) plane at a site `x`,
 `sq x = (x, 0, 1)` with link support `sqSupport x` (four links), and its copy
 `sqShift x k` shifted `k` steps in direction 2: the support of the copy is the
@@ -363,9 +364,10 @@ were kept outside the tree (`T62L_api_tests.lean`, 10 test certificates and
 The result is of finite volume, on periodic four-dimensional lattices; the
 analytic part is in the declared regime; it does not construct a
 thermodynamic or continuum limit or a mass gap, does not prove the Clay
-problem, and claims no result for arbitrary loops, other groups or
-characters, other values of `β` in the witness, shifts beyond the half-turn,
-convergence in the volume, monotonicity in `k`, optimality of the separation
+problem, and does not extend the two-sign witness to other groups,
+characters or values of `β`. The decay bound does not cover arbitrary loops
+or shifts beyond the half-turn. No claim is made about convergence in the
+volume, monotonicity in `k`, optimality of the separation
 parameter, a new or restated target, a new Gibbs measure, boundary condition,
 new constant or bibliographic priority. The subsequent local essays on a
 "common window" between two volumes (J2) are not part of Stone 62 and are not
@@ -454,12 +456,12 @@ theorems) — 2,026 is not a number of theorems.
 
 ## 6. Relation to the published target and to Version 50
 
-`Translation.lean` states the lattice mass-gap target as the existence, for
-each quantified observable pair, of a prefactor and a rate `m > 0` bounding
-the connected correlation at every shift `k`. Stone 62 does not change that
-definition. It proves that, on the periodic lattice the library uses, the
-correlation returns at every full period, so the target as stated is
-equivalent to the vanishing of all those correlations; it exhibits a
+In `Translation.lean` the rate `m` is a parameter of the predicate. The
+predicate requires `m > 0` and, for each `x, p, d`, a prefactor `Cc`
+independent of `k` such that `|c(k)| ≤ Cc · exp(−m·k)` at every shift.
+Stone 62 keeps that definition. On the periodic lattice the correlation
+returns at every full period, so the predicate holds exactly when `m > 0`
+and all those correlations vanish. Stone 62 exhibits a
 concrete instance (two signs, uniform law, `β = 0`, sign character, `N ≥ 2`)
 in which one quantified observable has variance `1`, so that the target
 fails there for every `m`; and it proves, from the Version 50 covariance
