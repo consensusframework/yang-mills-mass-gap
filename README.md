@@ -48,8 +48,25 @@ side lengths to a real number `c∞(k)`. The same estimate controls the
 finite-volume error on that half-turn range. The limit inherits the
 Stone 62 decay bound.
 
-> **Scope.** The limit concerns one family of scalar correlations at
-> fixed lattice spacing. It does not construct a Gibbs state. The repository
+Stone 64 makes the observable general. Take any bounded measurable
+function of the link configurations of `ℤ⁴` that reads a finite set `s` of
+links, with bound `C`, the links in a box of radius `d`, and evaluate it on
+the periodic extension of each torus configuration. Under the analytic
+assumptions of Result 22, for `2(R + d) + 2 ≤ M ≤ N` the two finite-volume
+means differ by at most `4·C·exp(8|s|/113)·exp(−(R + 1)/2)`. The whole
+sequence of means converges to a real number `ω(f)` with the same error at
+finite volume, and one threshold serves every observable once the model,
+the accuracy, the box radius, a bound on `|s|` and a bound on `C` are fixed.
+On that domain `ω` is linear, positive, normalized and invariant under every
+translation of `ℤ⁴`; for the elementary square it recovers the Stone 63
+limit `c∞(k)` for `k ≥ 1`; for measurable local events, the limit of the
+indicator means is finitely additive and countably additive for disjoint
+sequences on one common finite support.
+
+> **Scope.** The limits concern real numbers computed on finite lattices at
+> fixed lattice spacing: one family of scalar correlations (Stone 63) and the
+> means of bounded local observables (Stone 64). They do not construct a
+> Gibbs state or a measure on the configuration space. The repository
 > is **not a proof, partial proof or claimed solution** of the Yang–Mills
 > Existence and Mass Gap Millennium Problem; see "What this is not".
 
@@ -67,16 +84,20 @@ declarations depend only on `propext`, `Classical.choice` and `Quot.sound`.
 
 ## What this is not
 
-Stone 63 takes a limit of numbers computed on finite lattices. It does
-**not** construct an infinite-volume Gibbs measure or prove uniqueness of
-a state. The project does not establish general spatial mixing, take a
+Stones 63 and 64 take limits of numbers computed on finite lattices. They
+do **not** construct an infinite-volume Gibbs measure or prove uniqueness of
+a state: the Stone 64 limit functional is defined on bounded local
+observables, its countable additivity on events is proved only for
+sequences with one common finite support, and no measure on the
+configuration space (which already carries its product σ-algebra) is built.
+The project does not establish general spatial mixing, take a
 continuum limit, construct continuum Yang–Mills theory or prove a mass gap.
 
 Stone 62 characterizes the lattice target `HasLatticeMassGap` in
 `Translation.lean`: on the periodic lattice it holds exactly when `m > 0`
 and every correlation it quantifies over vanishes. In the two-sign example
 the target fails for every `m`. This is a result about that predicate, not
-the physical mass gap. Stone 63 leaves the predicate unchanged.
+the physical mass gap. Stones 63 and 64 leave the predicate unchanged.
 Nothing here should be cited as a solution or partial solution of the Clay
 problem.
 
@@ -84,12 +105,13 @@ problem.
 
 | | |
 |---|---|
-| Library | `Phase3/LatticeGauge`, 130 modules, 43,900 Lean source lines; 2,195 top-level declaration lines by a textual count (`grep -cE` of lines beginning with `theorem`, `lemma`, `def`, `abbrev`, `structure`, `noncomputable def`, `instance`, `inductive` or `class` followed by a space, at commit `4595134…`; 2,026 at the Stone 62 merge `43fc31f…` and at the Version 62 commit `57893cf…`, 1,949 at the Stone 61 merge `fea349b…` and at the Version 61 commit `ecc2e89…`, 1,927 at the Stone 60 merge `58eb3d1…` and at the Version 60 commit `3c91be1…`, 1,878 at the Stone 59 merge `1dab07a…` and at the Version 59 commit `2ef6500…`, 1,834 at the Version 58 commit `52cc091…` and at `69706b9…`, 1,802 at the Version 57 commit `18c6ff0…` and at `b66c255…`, 1,780 at the Version 56 commit `95091fd…` and at `ead4814…`, 1,756 at the Version 55 commit `445cc76…` and at `d6ce3d7…`, 1,678 at the Version 54 commit `9358faa…`, 1,665 at the Version 53 commit `571b83a…`, 1,636 at the Version 52 commit `f4015c5…`), not an exhaustive inventory of the declarations elaborated by Lean and not a count of theorems — the Stone 60 module has 50 declarations of which this count matches 49, the Stone 61 module 23 declarations of which it matches 22, their `noncomputable instance` lines not being matched by the regex, and the three Stone 62 modules 82 declarations of which it matches 77, their five `scoped instance` lines not being matched, while the five Stone 63 modules have 169 declarations, all matched; 678 in-file `#print axioms` commands (509 at Version 62, 433 at Version 61, 411 at Version 60, 361 at Version 59, 317 at Version 58, 291 at Version 57, 269 at Version 56, 247 at Version 55, 179 at Version 54, 166 at Version 53), which certify the declarations they name, not every declaration of the library |
+| Library | `Phase3/LatticeGauge`, 135 modules, 45,696 Lean source lines; 2,370 top-level declaration lines by a textual count (`grep -cE` of lines beginning with `theorem`, `lemma`, `def`, `abbrev`, `structure`, `noncomputable def`, `instance`, `inductive` or `class` followed by a space, at the Stone 64 merge `57fb426…` and at the docstring correction `0bc42ed…`; 2,195 at the Stone 63 merge `4595134…` and at the Version 63 commit `509d79a…`, 2,026 at the Stone 62 merge `43fc31f…` and at the Version 62 commit `57893cf…`, 1,949 at the Stone 61 merge `fea349b…` and at the Version 61 commit `ecc2e89…`, 1,927 at the Stone 60 merge `58eb3d1…` and at the Version 60 commit `3c91be1…`, 1,878 at the Stone 59 merge `1dab07a…` and at the Version 59 commit `2ef6500…`, 1,834 at the Version 58 commit `52cc091…` and at `69706b9…`, 1,802 at the Version 57 commit `18c6ff0…` and at `b66c255…`, 1,780 at the Version 56 commit `95091fd…` and at `ead4814…`, 1,756 at the Version 55 commit `445cc76…` and at `d6ce3d7…`, 1,678 at the Version 54 commit `9358faa…`, 1,665 at the Version 53 commit `571b83a…`, 1,636 at the Version 52 commit `f4015c5…`), not an exhaustive inventory of the declarations elaborated by Lean and not a count of theorems — the Stone 60 module has 50 declarations of which this count matches 49, the Stone 61 module 23 declarations of which it matches 22, their `noncomputable instance` lines not being matched by the regex, and the three Stone 62 modules 82 declarations of which it matches 77, their five `scoped instance` lines not being matched, while the five Stone 63 modules have 169 declarations and the five Stone 64 modules 175, all matched; 853 in-file `#print axioms` commands (678 at Version 63, 509 at Version 62, 433 at Version 61, 411 at Version 60, 361 at Version 59, 317 at Version 58, 291 at Version 57, 269 at Version 56, 247 at Version 55, 179 at Version 54, 166 at Version 53), which certify the declarations they name, not every declaration of the library |
 | `sorry` | 0 |
 | Project-specific scientific axioms | 0 (kernel axioms only: `propext`, `Classical.choice`, `Quot.sound`) |
 | Toolchain | Lean 4.15.0, Mathlib `v4.15.0` (pinned in `Phase3/lakefile.toml`); dependency manifest `Phase3/lake-manifest.json` (SHA-256 `c376bbe9…1227`, Mathlib at `9837ca9d…`, the commit of the tag `v4.15.0`) committed by the maintenance after the Version 54 snapshot — see [Reproduce](#reproduce) |
-| CI | single job `build-phase3`: clean build of `Phase3/` + a dedicated `#print axioms` check of the three capstones of Versions 49–51, green on `main` at the Stone 63 merge `4595134…` (run 534; previously at the Version 62 commit `57893cf…`, run 532, at the Stone 62 documentary consolidation `d3689b3…`, run 530, at the Stone 62 merge `43fc31f…`, run 528, at the Version 61 commit `ecc2e89…`, run 526, at the Stone 61 merge `fea349b…`, run 524, at the Version 60 commit `3c91be1…`, run 522, at the Stone 60 merge `58eb3d1…`, run 520, at the Stone 59 merge `1dab07a…`, run 516, at the Version 58 commit `52cc091…`, run 514, at the Stone 58 merge `69706b9…`, run 512, at the Version 57 commit `18c6ff0…`, run 510, at the Stone 57 merge `b66c255…`, run 506, at the Version 56 commit `95091fd…`, run 504, at the Stone 56 merge `ead4814…`, run 502, and at the Version 55 commit `445cc76…`, run 500); from the maintenance commit after `9358faa…`, the job resolves dependencies from the committed manifest instead of running `lake update`, and checks the manifest byte-identical before and after the build; the seven certificates of the Stone 52 capstone module, the 29 certificates of the two Stone 53 modules, the 13 certificates of the Stone 54 module, the 68 certificates of the two Stone 55 modules, the 22 certificates of the Stone 56 module, the 22 certificates of the Stone 57 module (19 theorems and 3 definitions) the 26 certificates of the Stone 58 module (22 of its 28 theorems and its 4 definitions) the 44 certificates of the Stone 59 module (its 36 theorems and 8 definitions), the 50 certificates of the Stone 60 module (its 42 theorems, 6 definitions, structure and instance) the 22 certificates of the Stone 61 module (its 19 theorems, 2 definitions and instance; its `abbrev` has no command) the 76 certificates of the three Stone 62 modules (its 63 theorems, 7 definitions, instance and 5 scoped instances; its six `abbrev`s have none) and the 169 certificates of the five Stone 63 modules (its 126 theorems, 36 definitions and 7 `abbrev`s, one command per declaration) are emitted during the build and visible in the CI log (681 axiom outputs per run = 678 in-file commands + the 3 of the workflow step, for 679 distinct names; every list a subset of the three standard axioms, no `sorryAx`) |
-| Released on GitHub; Zenodo DOI reserved | Version 62: tag `zenodo-v62` (→ commit `57893cf2d46ef7b8c58b569c0cdc87171638f3fa`, the documentary correction after the consolidation of Stone 62; Stone 62 itself integrated at `43fc31fc…`, PR #50, consolidated at `d3689b36…`, PR #51, and corrected at `57893cf2…`, PR #52), GitHub Release published by the coordinator on 2026-12-15 with four assets (`yang-mills-mass-gap-zenodo-v62.zip`, `RELEASE_NOTES_PEDRA62.md` as uploaded by the coordinator, `MANIFEST_v62.txt` and `SHA256SUMS.txt`; read through the GitHub API by the Stone 63 consolidating session: `draft = false`, 2026-12-15T12:59:04Z, the snapshot and the manifest with the sizes and digests of the packaging delivery 62-RELEASE-PREP), and Zenodo version DOI [10.5281/zenodo.25234588](https://doi.org/10.5281/zenodo.25234588) **reserved** (as informed by the coordinator and stated in the Release body; its publication on Zenodo was not confirmed by the consolidating session, which did not consult Zenodo); it contains Stones 52–62 and not Stone 63 — see [`docs/stone62/RESULTS.md`](docs/stone62/RESULTS.md) |
+| CI | single job `build-phase3`: clean build of `Phase3/` + a dedicated `#print axioms` check of the three capstones of Versions 49–51, green on `main` at the Stone 64 docstring correction `0bc42ed…` (run 542; previously at the Stone 64 merge `57fb426…`, run 540, at the Version 63 commit `509d79a…`, run 538, at the Stone 63 merge `4595134…`, run 534, at the Version 62 commit `57893cf…`, run 532, at the Stone 62 documentary consolidation `d3689b3…`, run 530, at the Stone 62 merge `43fc31f…`, run 528, at the Version 61 commit `ecc2e89…`, run 526, at the Stone 61 merge `fea349b…`, run 524, at the Version 60 commit `3c91be1…`, run 522, at the Stone 60 merge `58eb3d1…`, run 520, at the Stone 59 merge `1dab07a…`, run 516, at the Version 58 commit `52cc091…`, run 514, at the Stone 58 merge `69706b9…`, run 512, at the Version 57 commit `18c6ff0…`, run 510, at the Stone 57 merge `b66c255…`, run 506, at the Version 56 commit `95091fd…`, run 504, at the Stone 56 merge `ead4814…`, run 502, and at the Version 55 commit `445cc76…`, run 500); from the maintenance commit after `9358faa…`, the job resolves dependencies from the committed manifest instead of running `lake update`, and checks the manifest byte-identical before and after the build; the seven certificates of the Stone 52 capstone module, the 29 certificates of the two Stone 53 modules, the 13 certificates of the Stone 54 module, the 68 certificates of the two Stone 55 modules, the 22 certificates of the Stone 56 module, the 22 certificates of the Stone 57 module (19 theorems and 3 definitions) the 26 certificates of the Stone 58 module (22 of its 28 theorems and its 4 definitions) the 44 certificates of the Stone 59 module (its 36 theorems and 8 definitions), the 50 certificates of the Stone 60 module (its 42 theorems, 6 definitions, structure and instance) the 22 certificates of the Stone 61 module (its 19 theorems, 2 definitions and instance; its `abbrev` has no command) the 76 certificates of the three Stone 62 modules (its 63 theorems, 7 definitions, instance and 5 scoped instances; its six `abbrev`s have none) the 169 certificates of the five Stone 63 modules (its 126 theorems, 36 definitions and 7 `abbrev`s, one command per declaration) and the 175 certificates of the five Stone 64 modules (its 145 theorems, 25 definitions, 3 `abbrev`s and 2 structures, one command per declaration) are emitted during the build and visible in the CI log (856 axiom outputs per run = 853 in-file commands + the 3 of the workflow step, for 854 distinct names; every list a subset of the three standard axioms, 17 lists empty, no `sorryAx`) |
+| Released on GitHub; Zenodo DOI cited in the Release, recorded as reserved | Version 63: tag `zenodo-v63` (→ commit `509d79a3b75317bcdf9a197994815d8401d08571`, the documentary correction after the consolidation of Stone 63; Stone 63 itself integrated at `45951349…`, PR #53, consolidated at `3f2e08f7…`, PR #54, and corrected at `509d79a3…`, PR #55), GitHub Release published by the coordinator on 2026-12-16 with four assets (`yang-mills-mass-gap-zenodo-v63.zip`, 3,522,695 bytes; `RELEASE_NOTES_PEDRA63.md`, 24,463 bytes, as revised by the coordinator with the DOI; `MANIFEST_v63.txt`, 51,401 bytes; `SHA256SUMS.txt`, 275 bytes; read through the GitHub API by the Stone 64 publishing and consolidating sessions: `draft = false`, 2026-12-16T20:17:27Z; the snapshot equal in size to the packaging delivery 63-RELEASE-PREP, not a new comparison of downloaded bytes), and Zenodo version DOI [10.5281/zenodo.25293498](https://doi.org/10.5281/zenodo.25293498) cited in the Release and recorded as **reserved** (as informed by the coordinator; its publication on Zenodo was not confirmed by the consolidating session, which did not consult Zenodo); it contains Stones 52–63 and not Stone 64 — see [`docs/stone63/RESULTS.md`](docs/stone63/RESULTS.md) |
+| Released on GitHub; Zenodo DOI reserved (superseded on GitHub by Version 63) | Version 62: tag `zenodo-v62` (→ commit `57893cf2d46ef7b8c58b569c0cdc87171638f3fa`, the documentary correction after the consolidation of Stone 62; Stone 62 itself integrated at `43fc31fc…`, PR #50, consolidated at `d3689b36…`, PR #51, and corrected at `57893cf2…`, PR #52), GitHub Release published by the coordinator on 2026-12-15 with four assets (`yang-mills-mass-gap-zenodo-v62.zip`, `RELEASE_NOTES_PEDRA62.md` as uploaded by the coordinator, `MANIFEST_v62.txt` and `SHA256SUMS.txt`; read through the GitHub API by the Stone 63 consolidating session: `draft = false`, 2026-12-15T12:59:04Z, the snapshot and the manifest with the sizes and digests of the packaging delivery 62-RELEASE-PREP), and Zenodo version DOI [10.5281/zenodo.25234588](https://doi.org/10.5281/zenodo.25234588) **reserved** (as informed by the coordinator and stated in the Release body; its publication on Zenodo was not confirmed by the consolidating session, which did not consult Zenodo); it contains Stones 52–62 and not Stones 63–64 — see [`docs/stone62/RESULTS.md`](docs/stone62/RESULTS.md) |
 | Deposited | Version 61: tag `zenodo-v61` (→ commit `ecc2e892f86ee37575785ac92c654ff510534381`, the documentary consolidation of Stone 61; Stone 61 itself integrated at `fea349be…`, PR #48, and consolidated at `ecc2e892…`, PR #49), GitHub Release published by the coordinator on 2026-12-01 with four assets (`yang-mills-mass-gap-zenodo-v61.zip`, `RELEASE_NOTES_PEDRA61.md` as updated by the coordinator with the DOI after the original packaging, `MANIFEST_v61.txt` and `SHA256SUMS.txt`, the checksum file updated with the notes; read through the GitHub API by the consolidating session: `draft = false`, 2026-12-01T12:16:08Z, the snapshot and the manifest with the sizes and digests of the packaging delivery 61-RELEASE-L), and Zenodo record DOI [10.5281/zenodo.24659882](https://doi.org/10.5281/zenodo.24659882) published (as informed by the coordinator and stated in the Release body; the exact Zenodo publication date was not established by the consolidating session, which did not consult Zenodo) — the most recent Zenodo record recorded as published; it contains Stones 52–61 and not Stones 62–63 — see [`docs/stone61/RESULTS.md`](docs/stone61/RESULTS.md) |
 | Deposited | Version 60: tag `Zenodo-v60` (written with a capital Z, as created; preserved exactly, not renamed; → commit `3c91be1c44033638c9fd002ba6684ca5c736f10e`, the documentary consolidation of Stone 60; Stone 60 itself integrated at `58eb3d1b…`, PR #46, and consolidated at `3c91be1c…`, PR #47), GitHub Release published by the coordinator on 2026-11-23 with four assets (`yang-mills-mass-gap-zenodo-v60.zip`, `RELEASE_NOTES_PEDRA60.md`, `MANIFEST_v60.txt` and `SHA256SUMS.txt`; read through the GitHub API by the consolidating session: `draft = false`, 2026-11-23T13:57:16Z, sizes and digests equal to those of the packaging delivery 60-RELEASE-L), and Zenodo record DOI [10.5281/zenodo.24466952](https://doi.org/10.5281/zenodo.24466952) published (confirmed by the coordinator and stated in the Release body; the exact Zenodo publication date was not established by the consolidating session, which did not consult Zenodo); superseded by Version 61; it contains Stones 52–60 and not Stones 61–63 — see [`docs/stone60/RESULTS.md`](docs/stone60/RESULTS.md) |
 | Deposited | Version 59: tag `zenodo-v59` (→ commit `2ef6500deeb5dd7ddd70c5f208f690e9e0470353`, the documentary consolidation of Stone 59; Stone 59 itself integrated at `1dab07ab…`, PR #44, and consolidated at `2ef6500d…`, PR #45), GitHub Release published by the coordinator on 2026-10-31 with one asset (`V59_QUATRO_ARQUIVOS_PARA_UPLOAD.zip`, 2,201,008 bytes, a container of the four packaging files `yang-mills-mass-gap-zenodo-v59.zip`, `RELEASE_NOTES_PEDRA59.md`, `MANIFEST_v59.txt` and `SHA256SUMS.txt`; read through the GitHub API by the consolidating session: `draft = false`, 2026-10-31T19:04:26Z; the bytes not compared again), and Zenodo record DOI [10.5281/zenodo.23697327](https://doi.org/10.5281/zenodo.23697327) published (confirmed by the coordinator and stated in the Release body; the exact Zenodo publication date was not established by the consolidating session, which did not consult Zenodo); it contains Stones 52–59 and not Stones 60–62 — see [`docs/stone59/RESULTS.md`](docs/stone59/RESULTS.md) |
@@ -100,7 +122,7 @@ problem.
 | Deposited | Version 54: tag `zenodo-v54` (→ commit `9358faa27b44ce24b3b9fe035cba94a68448e034`, the Stone 54 snapshot with its documentation; Stone 54 itself integrated at `9c0f6fde…`, PR #30), GitHub Release with four assets published by the coordinator on 2026-09-15, and Zenodo record DOI [10.5281/zenodo.22767474](https://doi.org/10.5281/zenodo.22767474) published on Zenodo on 2026-09-15 (confirmed by the coordinator and by a capture of the record page); it contains Stones 52–54 and not `Phase3/lake-manifest.json`, added afterwards by the maintenance commit, nor Stones 55–62 — see [`docs/stone54/RESULTS.md`](docs/stone54/RESULTS.md) |
 | Deposited | Version 52: tag `zenodo-v52` (→ commit `f4015c5c8e7376a924c3ec3ab3dc7c00097e6085`), DOI [10.5281/zenodo.22738731](https://doi.org/10.5281/zenodo.22738731), Zenodo record dated 2026-09-13 (the date displayed by Zenodo, per the captures received by the coordinator; earlier repository records gave 2026-09-14 as the date on which the deposit was confirmed here); it contains Stone 52 and not Stones 53–62 |
 | Deposited | Version 53: tag `zenodo-v53` (→ commit `571b83aadb53838eb8257c015b7c02d3e57d30ad`, the Stone 53 snapshot with its documentation), GitHub Release published by the coordinator; Zenodo record DOI [10.5281/zenodo.22750453](https://doi.org/10.5281/zenodo.22750453) published on 2026-09-14 (confirmed by the coordinator and by a capture of the record page; earlier repository records listed this DOI as reserved because its publication could not be verified from those sessions); it contains Stones 52–53 and not Stones 54–62 |
-| Integrated, not deposited | Stone 63: integrated on `main` at `45951349df8d6e239084e5d4dc4dae240a1c4d8f` (PR #53, 2026-12-15), audited (QA1 reproduction; Kimi review by reading with its errata C1) and CI-verified (run 534); no tag, Release, deposit or reserved DOI of its own — cite the commit. The snapshot of a future Version 63 will be the final documentary merge, not the scientific merge — see [`docs/stone63/RESULTS.md`](docs/stone63/RESULTS.md) |
+| Integrated, not deposited | Stone 64: integrated on `main` at `57fb42602ba73ccb425b14e36aca25566dec8bf1` (PR #56, 2026-12-16; candidate `5c3ac0a7…`), audited (QA1 reproduction with its addendum A1; Kimi review by reading with its errata C1) and CI-verified (runs 539 and 540); the docstring of `IsLocal.Tf` corrected at `0bc42ed71118b24c5f4fa9423114f866cc89a2c1` (PR #57, runs 541 and 542; one comment line, no proof or type changed); no tag, Release, deposit or reserved DOI of its own — cite the commits. The snapshot of a future Version 64 will be the final documentary merge, not the scientific merge — see [`docs/stone64/RESULTS.md`](docs/stone64/RESULTS.md) |
 
 Detailed records: [`VERIFICATION_STATUS.md`](VERIFICATION_STATUS.md),
 [`RELEASE_NOTES_PEDRA51.md`](RELEASE_NOTES_PEDRA51.md),
@@ -148,6 +170,11 @@ publication record with its CI logs),
 reproduction, the Kimi review with its errata, the construction report with
 its feasibility addendum and errata, and the publication record with its CI
 logs and errata),
+[`docs/stone64/RESULTS.md`](docs/stone64/RESULTS.md) (Stone 64),
+[`docs/audits/stone64/`](docs/audits/stone64/README.md) (the Stone 64 QA1
+reproduction with its addendum A1, the Kimi review with its errata, the
+construction report with its feasibility addendum and two errata, and the
+publication record with its CI logs),
 [`formalization.yaml`](formalization.yaml) (mathlib-initiative schema v0.4).
 The release notes of Version 52 are an asset of the GitHub Release
 [`zenodo-v52`](https://github.com/consensusframework/yang-mills-mass-gap/releases/tag/zenodo-v52),
@@ -162,7 +189,10 @@ measurable function `χ` with `|χ| ≤ 1`. Results 14–16 (Stone 62) carry the
 own hypotheses: 14 imposes no restriction on `β`, 15 fixes `β = 0`, and
 16 uses the same regime as 1–13. Results 17–21 (Stone 63) use the regime of
 1–13 for their analytic bounds; the transport identity behind them holds for
-every `β` and `χ`. "Distance" is walk separation in the plaquette graph, not
+every `β` and `χ`. Results 22–29 (Stone 64) use the same regime for the
+comparison, the limit, the error and the event theorems; the transport
+identity and the translation identities behind them hold for every `β`, `χ`
+and observable. "Distance" is walk separation in the plaquette graph, not
 Euclidean distance.
 
 1. **Version 49 — cluster-expansion identity for the log partition function.**
@@ -722,6 +752,143 @@ Euclidean distance.
     and the CI/merge record:
     [`docs/stone63/RESULTS.md`](docs/stone63/RESULTS.md).
 
+22. **Stone 64 (integrated on `main` at `57fb4260…`, docstring corrected at
+    `0bc42ed…`, not deposited) — finite comparison of the means of a bounded
+    local observable between two volumes.**
+    `LatticeGauge.LocalLimit.abs_A_sub_A_le`
+    (`Phase3/LatticeGauge/LocalWindowComparison.lean`): let `Ω G = ZLink → G`
+    be the configurations of the infinite lattice (`ZLink = ℤ⁴ × Dir`, with
+    its product σ-algebra), `f : Ω G → ℝ` measurable with `|f| ≤ C`
+    (`0 ≤ C`), depending only on a finite set `s` of links whose origins lie
+    in the box `[−d, d]⁴` (`IsLocal f s C`, `InBoxZ d`), and `A_L f` its
+    Gibbs mean on the torus of extent `L` evaluated on the periodic
+    extension of the configuration (`A μm L β χ f = gibbsExpectation (f ∘
+    per L)`, `per L U = U ∘ qLink L`; a projection, never an injection). For
+    `M ≤ N` and `2(R + d) + 2 ≤ M`, under `0 ≤ β ≤ 1/40000`, `χ` measurable
+    with `|χ| ≤ 1` and the instances of the Version 50–51 theorems,
+
+    ```
+    |A_M f − A_N f| ≤ 4 · C · exp(8 |s| / 113) · exp(−(R + 1)/2).
+    ```
+
+    The constant counts the links read, not the window: recentring by
+    `R + d` places the projected support in the Stone 63 box window at depth
+    `≥ R + 1` (`sL_separated`), where the cast between the two tori is exact
+    (`castLink_jLink`; it is **false** through the seam before recentring,
+    an external control), the Stone 63 transport gives the equality of the
+    two restricted functionals for every `β`, `χ` (`restricted_g_eq`), and
+    the Version 51 bound is applied once in each volume. The Stone 63
+    constant `4·exp(64/113) + 8·exp(32/113)` is the case of two squares
+    treated by two comparisons.
+
+23. **Stone 64 — convergence of the whole sequence of means.**
+    `LatticeGauge.LocalLimit.tendsto_Aseq`, with `cauchySeq_Aseq`, `ω` and
+    `ω_unique` (`Phase3/LatticeGauge/LocalExpectationLimit.lean`): under the
+    hypotheses of Result 22 on `f`, `s`, `d`, `β`, `χ`, the sequence
+    `A_{n+1} f` over **all** positive extents is Cauchy in `ℝ` — `R` chosen
+    from the tolerance before the two extents, through
+    `exp(−(R+1)/2) ≤ 2/(R+3)` and Result 22 — and converges to
+    `ω μm β χ f`, the unique limit of that sequence. `ω` is defined for
+    **every** `f` by `limUnder` (a total definition); the convergence is a
+    theorem under these hypotheses, and `ω f` has no proved meaning outside
+    them.
+
+24. **Stone 64 — the finite-volume error.**
+    `LatticeGauge.LocalLimit.abs_A_sub_ω_le`: for `2(R + d) + 2 ≤ M`, under
+    the hypotheses of Result 22,
+
+    ```
+    |A_M f − ω f| ≤ 4 · C · exp(8 |s| / 113) · exp(−(R + 1)/2),
+    ```
+
+    by letting `N → ∞` in Result 22 with `M` fixed; the constant does not
+    double. External tests (not theorems of the tree) instantiate it: for
+    `C ≤ 1`, `|s| ≤ 8`, `R = 14` and `M ≥ 2(d + 14) + 2` the absolute error
+    is below `1/100` (the constructor, by exact rational arithmetic; for the
+    square at the origin from `M ≥ 32`); for `|s| ≤ 4`, `C ≤ 1`, radius `1`,
+    `M ≥ 32` it is below `3/1000` (QA1).
+
+25. **Stone 64 — one threshold for a class of observables.**
+    `LatticeGauge.LocalLimit.exists_M0`: fix the model, the box radius `d`, a
+    bound `n` on `|s|`, a bound `C₀ ≥ 0` on `C` and `ε > 0`; then there is
+    `M₀` such that for **every** `f`, `s`, `C` with `IsLocal f s C`,
+    `|s| ≤ n`, `C ≤ C₀`, `s` in the box of radius `d`, and every `M ≥ M₀`,
+    `|A_M f − ω f| < ε`. The threshold (`2(R + d) + 2`) is uniform over the
+    observable but depends on the geometry of the class: without a bound on
+    the diameter no threshold works for `|s| ≤ 8`, `C ≤ 1` (an obstruction
+    by two squares in the QA1's tests and by two links in Kimi's reading, both
+    external); no optimality of the threshold or of its form is claimed. The
+    quantifier order is `(d, n, C₀, ε) → M₀ → (f, s, C) → M`.
+
+26. **Stone 64 — translation invariance of the means and of the limit, for
+    every vector of `ℤ⁴`.** `LatticeGauge.LocalLimit.A_Tf` and
+    `LatticeGauge.LocalLimit.ω_Tf`: with `(Tf v f) U = f (U ∘ (· + v))` the
+    observable translated by `v ∈ ℤ⁴`, `A μm L β χ (Tf v f) = A μm L β χ f`
+    and `ω μm β χ (Tf v f) = ω μm β χ f` for **every** `v`, `β`, `χ` and `f`,
+    with only the structural instances of the statements (`Group`,
+    `MeasurableSpace`, `μm` with `SigmaFinite`) and no analytic hypothesis:
+    the periodic extension intertwines the torus translation with the step
+    `e i` of `ℤ⁴`, the Gibbs expectation is translation invariant, an
+    induction over `ℤ` and the decomposition of `v` on the four unit vectors
+    do the rest; the two sequences coincide term by term. On local
+    observables in boxes, in the regime, `ω` is also additive, homogeneous,
+    positive, normalized (`ω 1 = 1`, which needs no small-β bound), bounded
+    (`|ω f| ≤ C`) and monotone (`ω_add`, `ω_smul`, `ω_const`, `ω_one`,
+    `ω_nonneg`, `abs_ω_le`, `ω_mono`); these are identities about `ω`, not
+    the invariance of a measure, none being constructed.
+
+27. **Stone 64 — the Stone 63 covariance recovered.**
+    `LatticeGauge.LocalLimit.ω_fZ_corr`, with `A_fZ_corr`
+    (`Phase3/LatticeGauge/LocalSquareCorrelation.lean`): with `fZ χ x` the
+    elementary square at `x ∈ ℤ⁴` read through `χ` (local on its four links
+    with bound `1`; its pull-back is the Version 62 square loop at the
+    projected site), for every `L`, `β`, `χ` and `k`,
+    `A_L (fZ 0 · fZ (k e₂)) − A_L (fZ 0) · A_L (fZ (k e₂)) = c_L(k)`, the
+    Stone 63 connected correlation (the product on the **same**
+    configuration; at `k = 0` the finite-volume variance), and in the regime,
+    for `k ≥ 1`, `ω (fZ 0 · fZ (k e₂)) − ω (fZ 0) · ω (fZ (k e₂)) = c∞(k)`,
+    the Stone 63 limit `cinf`. The definition of `cinf` takes `1 ≤ k` and is
+    not extended to `k = 0`. In the two-sign example at `β = 0`, `ω (fZ) = 0`
+    and `ω (fZ · fZ) = 1`: the limit variance of the single square is `1`,
+    and `ω` is not multiplicative (`ω_sign_zero`, `ω_sign_sq`, `ω_sign_var`).
+
+28. **Stone 64 — the Version 62 bound inherited by the limit covariance.**
+    `LatticeGauge.LocalLimit.abs_ω_fZ_corr_le`: for `k ≥ 1`, in the regime,
+
+    ```
+    |ω (fZ 0 · fZ (k e₂)) − ω (fZ 0) · ω (fZ (k e₂))| ≤ 3 · exp(48/113) · exp(−(k − 1)/2),
+    ```
+
+    from Result 27 and the Stone 63 theorem `abs_cinf_le`; the exponent keeps
+    the `k − 1` of Version 62 and no optimality is claimed.
+
+29. **Stone 64 — countable additivity of the limit probability on a common
+    finite support.** `LatticeGauge.LocalLimit.hasSum_P_iUnion`, with
+    `P_union_disjoint`, `P_compl` and `tendsto_P_antitone_empty`
+    (`Phase3/LatticeGauge/LocalEventProbability.lean`): for a measurable set
+    `A ⊆ Ω G` whose membership depends only on the links of a finite `s`
+    (`IsLocalEvent A s`), `P A := ω (1_A)`. In the regime, for local events in
+    boxes: `P ∅ = 0`, `P univ = 1`, `0 ≤ P A ≤ 1`, `P Aᶜ = 1 − P A`,
+    `P (A ∪ B) = P A + P B` for disjoint `A`, `B` (their supports may differ),
+    `P (B_n) → 0` for `B_n ↓ ∅` all local on one `s` (a volume fixed first,
+    then dominated convergence), and for pairwise disjoint `B_n` all local on
+    **one** finite `s`,
+
+    ```
+    HasSum (fun n => P (B_n)) (P (⋃ n, B_n)).
+    ```
+
+    "For each `n` there is some `s_n`" does not supply the hypothesis: a
+    family of one-link cylinder events on an injective sequence of links has
+    no common finite support (an external test of QA1 proposed by the
+    coordination), and nothing is asserted about additivity for such a
+    family. Not asserted: a `MeasureTheory.Measure` on `Ω G`, an identification
+    of σ-algebras, an infinite-volume Gibbs state or its uniqueness, a
+    continuum limit, a spectral gap, any statement about `HasLatticeMassGap`.
+    Details, the modules, the audit and review records, the CI/merge record
+    and the docstring correction:
+    [`docs/stone64/RESULTS.md`](docs/stone64/RESULTS.md).
+
 Kernel certificates: the three capstones of Versions 49–51 are re-checked by a
 dedicated CI step on every run; the seven declarations of the Stone 52 capstone
 module, the 29 declarations of the two Stone 53 modules, the 13 declarations
@@ -735,17 +902,21 @@ instance of the Stone 60 module (50 commands), the 19 theorems, 2
 definitions and instance of the Stone 61 module (22 commands; its `abbrev`
 has none), the 63 theorems, 7 definitions, instance and 5 scoped
 instances of the three Stone 62 modules (76 commands; its six `abbrev`s have
-none) and the 126 theorems, 36 definitions and 7 `abbrev`s of the five
-Stone 63 modules (169 commands, one per declaration) carry in-file
+none), the 126 theorems, 36 definitions and 7 `abbrev`s of the five
+Stone 63 modules (169 commands, one per declaration) and the 145 theorems,
+25 definitions, 3 `abbrev`s and 2 structures of the five Stone 64 modules
+(175 commands, one per declaration) carry in-file
 `#print axioms` certificates emitted during the build. All of them through
 Stone 61 report `[propext, Classical.choice, Quot.sound]`; of the 76 Stone
 62 outputs, 55 report that triple, 18 report `[propext, Quot.sound]`, 1
 reports `[propext]` and 2 (the definitions `c3` and `cd`) depend on no
 axiom; of the 169 Stone 63 outputs, 117 report the triple, 35 report
 `[propext, Quot.sound]`, 9 report `[propext]` and 8 (definitions) depend on
+no axiom; of the 175 Stone 64 outputs, 156 report the triple, 11 report
+`[propext, Quot.sound]`, 1 reports `[propext]` and 7 (definitions) depend on
 no axiom — every list a subset of the three, none with `sorryAx`; the three
-principal Stone 62 declarations and the five principal Stone 63
-declarations report the triple.
+principal Stone 62 declarations, the five principal Stone 63 declarations
+and the eight principal Stone 64 declarations report the triple.
 
 ## Reproduce
 
@@ -754,7 +925,7 @@ git clone https://github.com/consensusframework/yang-mills-mass-gap
 cd yang-mills-mass-gap/Phase3
 lake env true          # materializes the dependencies at the revisions of lake-manifest.json (no `lake update`)
 lake exe cache get     # optional: Mathlib build cache
-lake build             # 130 modules; ~10 min on 2 vCPU with the cache
+lake build             # 135 modules; ~10–15 min on 2 vCPU with the cache
 sha256sum lake-manifest.json   # c376bbe9…1227 before and after: the manifest is not rewritten
 ```
 
@@ -826,6 +997,8 @@ docs/stone62/RESULTS.md         Stone 62: torus periodicity and the characteriza
 docs/audits/stone62/            Stone 62: QA1 reproduction package with its addendum, Kimi review with its errata, construction report with its recovery addendum and two errata, publication record with its CI logs
 docs/stone63/RESULTS.md         Stone 63: the two-volume comparison of the connected correlation of two translated squares through a common window and its scalar limit, statement, route, interfaces, audit and review records, CI and merge record
 docs/audits/stone63/            Stone 63: QA1 reproduction package, Kimi review with its errata, construction report with its feasibility addendum and errata, publication record with its CI logs and errata
+docs/stone64/RESULTS.md         Stone 64: the two-volume comparison of the means of bounded local observables of Z^4, the limit functional (linear, positive, normalized, translation invariant), the Stone 63 covariance recovered, the probability of local events with countable additivity on a common finite support; statement, route, interfaces, audit and review records, CI, merge and docstring-correction record
+docs/audits/stone64/            Stone 64: QA1 reproduction package with its addendum A1 and package, Kimi review with its errata, construction report with its feasibility addendum and two errata, publication record with its CI logs
 LICENSE, LICENSE-DOCUMENTATION  Apache-2.0 (code) / CC BY 4.0 (documentation)
 .github/workflows/lean-ci.yml   CI (job build-phase3)
 ```
@@ -943,8 +1116,19 @@ the GitHub API; Zenodo version DOI
 [10.5281/zenodo.25234588](https://doi.org/10.5281/zenodo.25234588)
 **reserved**, as informed by the coordinator and stated in the Release body,
 not confirmed as published by the consolidating session, which did not
-consult Zenodo). Stone 63, integrated later at `45951349…`, has no release
-or deposit of its own and no reserved DOI.
+consult Zenodo). Version 63 has the GitHub Release
+[`zenodo-v63`](https://github.com/consensusframework/yang-mills-mass-gap/releases/tag/zenodo-v63)
+(a simple tag pointing to commit `509d79a3b75317bcdf9a197994815d8401d08571`,
+root tree `0923e85a…`, `Phase3/` tree `f39cd2bf…`; four assets — the
+snapshot ZIP, `RELEASE_NOTES_PEDRA63.md`, `MANIFEST_v63.txt` and
+`SHA256SUMS.txt` — published by the coordinator on 2026-12-16, read through
+the GitHub API; Zenodo version DOI
+[10.5281/zenodo.25293498](https://doi.org/10.5281/zenodo.25293498) cited in
+the Release and recorded as **reserved**, as informed by the coordinator, not
+confirmed as published by the consolidating session, which did not consult
+Zenodo). Stone 64, integrated later at `57fb4260…` and corrected in one
+docstring at `0bc42ed…`, has no release or deposit of its own and no reserved
+DOI.
 Previous versions:
 Version 51 — [10.5281/zenodo.22305341](https://doi.org/10.5281/zenodo.22305341)
 (tag `zenodo-v51`); Version 50 — [10.5281/zenodo.22162464](https://doi.org/10.5281/zenodo.22162464)
@@ -1086,6 +1270,22 @@ blind) with one errata by the reviewer to its own report prompted by the
 coordination's tape, publication by the constructing instance from a fresh
 clone with one errata to its publication report, all preserved in
 [`docs/audits/stone63/`](docs/audits/stone63/README.md); no Gemini review
+and no third-bench execution were received for this stone. Stone 64
+(scientific architecture and review by GPT Astra / Can: the feasibility,
+construction, integration, docstring-correction and consolidation tapes,
+with Lean controls on projections and events proposed to the constructor and
+to the auditor) followed the same chain: a feasibility study with disposable
+Lean tests on the Version 63 base and an addendum by the constructor to its
+feasibility report, construction by the same Claude Fable 5.1 instance with
+two errata (one after the audit, one before the publication), one QA1
+reproduction by execution by a separate Claude instance (session model id
+`claude-fable-5-2`, same model family, not blind) with an addendum A1 of its
+own, one adversarial review by reading by Kimi (no Lean execution, not
+blind) with one errata by the reviewer to its own report prompted by the
+coordination's tape, publication by the constructing instance from a fresh
+clone, then the correction of one docstring in a separate pull request by
+the same instance, all preserved in
+[`docs/audits/stone64/`](docs/audits/stone64/README.md); no Gemini review
 and no third-bench execution were received for this stone.
 The Consensus Framework was the winner of the UN Tourism Global Artificial
 Intelligence Challenge 2025; that recognition concerns the methodology and is
@@ -1108,11 +1308,11 @@ cumulative.
 
 - **Jucelha Carvalho (Smart Tour Brasil)** — coordination, scope and epistemological decisions, provenance, custody, integration supervision, release authorization.
 - **GPT-5.6 "Sol" (AI model)** — theorem and stone architecture, formal specifications, scope control, mathematical review, audit methodology (including the scientific architecture of Stone 52).
-- **GPT Astra (AI model)** — review of the Stone 52 integration, custody checks on GitHub, architecture and review of the Stone 52 documentary consolidation; scientific architecture of Stones 53 to 63 (feasibility, construction, publication and consolidation tapes; for Stones 57 to 63 under the name Can; for Stone 63 also the two exploratory essays on a common and a growing window between two volumes) and review of their sources, Git objects, evidence, packages and logs, without a Lean build of its own; review of the Version 52 to 62 release packages; for Stone 62, also the rescue package after the constructor's container replacement and the control scripts of the certificate maps used by the publication; for Stone 63, the comparator and reference files of the certificate maps used by the publication and the consolidation; for Stone 59, also the documentary conference of the CI logs and the portable log-reading script preserved in `docs/audits/stone59/tools/`.
+- **GPT Astra (AI model)** — review of the Stone 52 integration, custody checks on GitHub, architecture and review of the Stone 52 documentary consolidation; scientific architecture of Stones 53 to 64 (feasibility, construction, publication and consolidation tapes; for Stones 57 to 64 under the name Can; for Stone 63 also the two exploratory essays on a common and a growing window between two volumes; for Stone 64 also the Lean controls on projections and events proposed to the constructor and to the auditor, and the one-line patch of the docstring correction) and review of their sources, Git objects, evidence, packages and logs, without a Lean build of its own; review of the Version 52 to 62 release packages; for Stone 62, also the rescue package after the constructor's container replacement and the control scripts of the certificate maps used by the publication; for Stones 63 and 64, the comparator, reference files and validation scripts of the certificate maps used by the publications, the correction and the consolidations; for Stone 59, also the documentary conference of the CI logs and the portable log-reading script preserved in `docs/audits/stone59/tools/`.
 - **Claude Fable 5 (AI model)** — Lean 4 implementation and debugging of the Phase 3 stones through 50, CI integration, initial Stone 51 iterations.
-- **Claude Fable 5.1 (AI model)** — Lean implementation of Stones 51, 52 and 53, publication and integration operations, hygiene audits, post-51 reorganization; for Stone 52, also the seven stage audits (a separate instance from the implementer, same model) and the publication operations in Claude Code; for Stones 53 to 63, construction and publication in one Claude Code instance with an executable Lean bench (for Stone 61 with one errata by the constructor to its own construction report; for Stone 62 with a recovery addendum after the replacement of the session's container and two errata to its own report; for Stone 63 with the two exploratory essays, an addendum to its feasibility report, one errata to its construction report and that addendum, and one errata to its publication report), the QA1 reproductions by a separate instance (same model, not blind; for Stone 56 with an errata by that instance to its own record; for Stones 60 to 63 the auditing instance declares the session model id `claude-fable-5-2`, and for Stones 60 and 62 issued an addendum A1 to its own record), the documentary consolidations, the maintenance after the Version 54 snapshot, and the packaging of the Version 52 to 62 release assets.
-- **Kimi 3 (AI model)** — external adversarial mathematical review of Stones 47–51 (audits, not build reproductions); for Stone 52, the final adversarial mathematical and code review of the integrated state `00600e0…` with two corrective addenda (reading only, no Lean execution), preserved in `docs/audits/stone52/kimi/`; for Stone 53, the final adversarial review of the candidate `abad166…` with one errata (reading only, no Lean execution, not blind), preserved in `docs/audits/stone53/kimi/`; for Stone 54, the adversarial review of the scientific merge `9c0f6fd…` (reading and mathematical analysis, no Lean execution, not blind), preserved in `docs/audits/stone54/kimi/`; for Stone 55, the adversarial review of the candidate `0c50b6d…` and the scientific merge `d6ce3d7…` with one errata on the attribution of the tests (reading and mathematical analysis, no Lean execution, not blind), preserved in `docs/audits/stone55/kimi/`; for Stone 56, the adversarial review of the candidate `a2fcf8e…` and the scientific merge `ead4814…` (reading and mathematical analysis, no Lean execution, not blind), preserved in `docs/audits/stone56/kimi/`; for Stone 57, the adversarial review of the candidate `c936d46…` and the scientific merge `b66c255…` (reading and mathematical analysis with own custody checks, no Lean execution, not blind), preserved in `docs/audits/stone57/kimi/`, where the review identifies itself as "Kimi K3"; for Stone 58, the adversarial review of the integrated merge `69706b9…` and the candidate `d942edd…` with one errata C1 by the reviewer to its own report (reading and mathematical analysis with own custody checks, no Lean execution, not blind), preserved in `docs/audits/stone58/kimi/`, where the documents identify the reviewer as "Kimi (Moonshot AI)"; for Stone 59, the adversarial review of the candidate `dcd6e6b…` against the public base `52cc091…` with one errata C1 by the reviewer to its own report (reading and mathematical analysis with own custody checks on the packaged files and the public Git objects, no Lean execution, not blind; the commit object not yet published at the time), preserved in `docs/audits/stone59/kimi/`, again as "Kimi (Moonshot AI)"; for Stone 60, the adversarial review of the candidate `778e2c7…` against the public base `2ef6500…` with two errata C1 and C2 by the reviewer to its own report (reading and mathematical analysis with own custody checks, no Lean execution, not blind), preserved in `docs/audits/stone60/kimi/`, where the documents identify the reviewer as "Kimi (K-ADV)"; for Stone 61, the adversarial review of the candidate `bbff850…` against the public base `3c91be1…` with one errata C1 by the reviewer to its own report prompted by the coordination's observations (reading and mathematical analysis with own custody checks cross-checked against Git, no Lean execution, not blind), preserved in `docs/audits/stone61/kimi/`, again as "Kimi (K-ADV)"; for Stone 62, the adversarial review of the candidate `c262bfc…` against the public base `ecc2e89…` with one errata C1 by the reviewer to its own report prompted by the coordination's observations (reading and mathematical analysis with own custody checks cross-checked against Git, no Lean execution, not blind), preserved in `docs/audits/stone62/kimi/`, again as "Kimi (K-ADV)"; for Stone 63, the adversarial review of the candidate `50dec45…` against the public base `57893cf…` on six axes, the passage to the limit as the special target, with one errata C1 by the reviewer to its own report prompted by the coordination's tape (reading and mathematical analysis with own custody checks cross-checked against Git, no Lean execution, not blind), preserved in `docs/audits/stone63/kimi/`, again as "Kimi (K-ADV)".
-- **Gemini (AI model; web interface, model version not exposed)** — for Stone 59, an adversarial review of the candidate `dcd6e6b…` by reading and mathematical analysis (no Lean execution, no hash recomputation, not blind) with one errata C1 to its own report, preserved in `docs/audits/stone59/gemini/` (the first part as received; the continuation and the errata as transcriptions by the coordination). The review identifies itself only as an instance of Gemini in the web interface; it is recorded under that identity and not attributed to the "Gemini 3 Pro" of the early phases or to any other version. Gemini did not take part in the Stone 60, 61, 62 and 63 rounds.
+- **Claude Fable 5.1 (AI model)** — Lean implementation of Stones 51, 52 and 53, publication and integration operations, hygiene audits, post-51 reorganization; for Stone 52, also the seven stage audits (a separate instance from the implementer, same model) and the publication operations in Claude Code; for Stones 53 to 64, construction and publication in one Claude Code instance with an executable Lean bench (for Stone 61 with one errata by the constructor to its own construction report; for Stone 62 with a recovery addendum after the replacement of the session's container and two errata to its own report; for Stone 63 with the two exploratory essays, an addendum to its feasibility report, one errata to its construction report and that addendum, and one errata to its publication report; for Stone 64 with a feasibility essay of seven private files, an addendum to its feasibility report, two errata to its construction record, and the correction of one docstring in a separate pull request after the publication), the QA1 reproductions by a separate instance (same model, not blind; for Stone 56 with an errata by that instance to its own record; for Stones 60 to 64 the auditing instance declares the session model id `claude-fable-5-2`, and for Stones 60, 62 and 64 issued an addendum A1 to its own record), the documentary consolidations, the maintenance after the Version 54 snapshot, and the packaging of the Version 52 to 63 release assets.
+- **Kimi 3 (AI model)** — external adversarial mathematical review of Stones 47–51 (audits, not build reproductions); for Stone 52, the final adversarial mathematical and code review of the integrated state `00600e0…` with two corrective addenda (reading only, no Lean execution), preserved in `docs/audits/stone52/kimi/`; for Stone 53, the final adversarial review of the candidate `abad166…` with one errata (reading only, no Lean execution, not blind), preserved in `docs/audits/stone53/kimi/`; for Stone 54, the adversarial review of the scientific merge `9c0f6fd…` (reading and mathematical analysis, no Lean execution, not blind), preserved in `docs/audits/stone54/kimi/`; for Stone 55, the adversarial review of the candidate `0c50b6d…` and the scientific merge `d6ce3d7…` with one errata on the attribution of the tests (reading and mathematical analysis, no Lean execution, not blind), preserved in `docs/audits/stone55/kimi/`; for Stone 56, the adversarial review of the candidate `a2fcf8e…` and the scientific merge `ead4814…` (reading and mathematical analysis, no Lean execution, not blind), preserved in `docs/audits/stone56/kimi/`; for Stone 57, the adversarial review of the candidate `c936d46…` and the scientific merge `b66c255…` (reading and mathematical analysis with own custody checks, no Lean execution, not blind), preserved in `docs/audits/stone57/kimi/`, where the review identifies itself as "Kimi K3"; for Stone 58, the adversarial review of the integrated merge `69706b9…` and the candidate `d942edd…` with one errata C1 by the reviewer to its own report (reading and mathematical analysis with own custody checks, no Lean execution, not blind), preserved in `docs/audits/stone58/kimi/`, where the documents identify the reviewer as "Kimi (Moonshot AI)"; for Stone 59, the adversarial review of the candidate `dcd6e6b…` against the public base `52cc091…` with one errata C1 by the reviewer to its own report (reading and mathematical analysis with own custody checks on the packaged files and the public Git objects, no Lean execution, not blind; the commit object not yet published at the time), preserved in `docs/audits/stone59/kimi/`, again as "Kimi (Moonshot AI)"; for Stone 60, the adversarial review of the candidate `778e2c7…` against the public base `2ef6500…` with two errata C1 and C2 by the reviewer to its own report (reading and mathematical analysis with own custody checks, no Lean execution, not blind), preserved in `docs/audits/stone60/kimi/`, where the documents identify the reviewer as "Kimi (K-ADV)"; for Stone 61, the adversarial review of the candidate `bbff850…` against the public base `3c91be1…` with one errata C1 by the reviewer to its own report prompted by the coordination's observations (reading and mathematical analysis with own custody checks cross-checked against Git, no Lean execution, not blind), preserved in `docs/audits/stone61/kimi/`, again as "Kimi (K-ADV)"; for Stone 62, the adversarial review of the candidate `c262bfc…` against the public base `ecc2e89…` with one errata C1 by the reviewer to its own report prompted by the coordination's observations (reading and mathematical analysis with own custody checks cross-checked against Git, no Lean execution, not blind), preserved in `docs/audits/stone62/kimi/`, again as "Kimi (K-ADV)"; for Stone 63, the adversarial review of the candidate `50dec45…` against the public base `57893cf…` on six axes, the passage to the limit as the special target, with one errata C1 by the reviewer to its own report prompted by the coordination's tape (reading and mathematical analysis with own custody checks cross-checked against Git, no Lean execution, not blind), preserved in `docs/audits/stone63/kimi/`, again as "Kimi (K-ADV)"; for Stone 64, the adversarial review of the candidate `5c3ac0a…` against the public base `509d79a…` on six axes, with one errata C1 by the reviewer to its own report prompted by the coordination's tape (reading and mathematical analysis with own custody checks cross-checked against Git, no Lean execution, not blind), preserved in `docs/audits/stone64/kimi/`, again as "Kimi (K-ADV)".
+- **Gemini (AI model; web interface, model version not exposed)** — for Stone 59, an adversarial review of the candidate `dcd6e6b…` by reading and mathematical analysis (no Lean execution, no hash recomputation, not blind) with one errata C1 to its own report, preserved in `docs/audits/stone59/gemini/` (the first part as received; the continuation and the errata as transcriptions by the coordination). The review identifies itself only as an instance of Gemini in the web interface; it is recorded under that identity and not attributed to the "Gemini 3 Pro" of the early phases or to any other version. Gemini did not take part in the Stone 60, 61, 62, 63 and 64 rounds.
 - **Manus AI 1.6 (AI model)** — DevOps and operations; reproducibility and release reviews of Stones 48–50; reproduction of gate 51-A. (The Stone 57 complementary execution was performed on the "Manus Sandbox" platform, whose model identifier was not exposed; it is recorded as a re-execution of the auditor's tests in `docs/audits/stone57/`, not attributed to this or any model by inference.)
 - **Codex v2 (AI model)** — custody, reproduction and reading audit of Stone 51, independent from the Lean implementer but not from the architect's model family; not a human peer review.
 - **Claude Opus 4.5 (AI model)**, **Claude Opus 4.6 (AI model)**, **Claude Opus 4.7 (AI model)** — formal-verification work, incomplete-proof reduction, historical-code recovery, forensic inventory, dependency mapping.
@@ -1158,9 +1358,13 @@ concept DOI 10.5281/zenodo.17397622 for all versions). Version 62 (commit
 `57893cf2…`, GitHub Release `zenodo-v62` of 2026-12-15) has the Zenodo DOI
 10.5281/zenodo.25234588 **reserved**, as informed by the coordinator and
 stated in the Release body; until its Zenodo record is confirmed as
-published, cite Version 62 by its GitHub Release and commit. Stone 63
-(integrated at commit `45951349…`) has no deposit of its own and no reserved
-DOI: cite the commit. The Version 60 citation
+published, cite Version 62 by its GitHub Release and commit. Version 63
+(commit `509d79a3…`, GitHub Release `zenodo-v63` of 2026-12-16) cites the
+Zenodo DOI 10.5281/zenodo.25293498, recorded here as **reserved** as informed
+by the coordinator; until its Zenodo record is confirmed as published, cite
+Version 63 by its GitHub Release and commit. Stone 64 (integrated at commit
+`57fb4260…`, docstring corrected at `0bc42ed…`) has no deposit of its own and
+no reserved DOI: cite the commits. The Version 60 citation
 (DOI [10.5281/zenodo.24466952](https://doi.org/10.5281/zenodo.24466952),
 published as confirmed by the coordinator), the Version 59 citation
 (DOI [10.5281/zenodo.23697327](https://doi.org/10.5281/zenodo.23697327),
