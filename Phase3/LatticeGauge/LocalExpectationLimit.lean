@@ -432,7 +432,7 @@ theorem ω_Tf (β : ℝ) (χ : G → ℝ) (v : ZSite) (f : Ω G → ℝ) : ω μ
   unfold Aseq
   exact A_Tf μm (n + 1) β χ v f
 
-/-- The translate of a local observable is local (support translated by `−v`, same bound). -/
+/-- The translate of a local observable is local (support translated by `+v`, same bound). -/
 theorem IsLocal.Tf [MeasurableMul₂ G] [MeasurableInv G] {f : Ω G → ℝ} {s : Finset ZLink} {C : ℝ}
     (hf : IsLocal f s C) (v : ZSite) :
     IsLocal (Tf v f) (s.image (fun l => (l.1 + v, l.2))) C where
