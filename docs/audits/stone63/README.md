@@ -323,13 +323,16 @@ the margin chosen from the tolerance before the two extents, no
 "bounded implies convergent", no monotonicity, no infinite-volume measure;
 the finite-volume error by continuity with `M` and `k` fixed; the Version 62
 bound passed to the limit on the tail); E6, the scope. Classified findings:
-no defect on any axis; four observations without impact (O1: the
-confidence in compilation without Lean execution, the structural `rfl`s and
-the instance resolution read on paper; O2: a cosmetic suggestion on a
-hypothesis of `sqLoop_agree_B` that may not carry weight; O3: in `R = 0` the
-bound `K·e^{−1/2}` exceeds the trivial `|c_M − c_N| ≤ 2`, the content
-beginning at larger `R`; O4: the transport is proved for an arbitrary
-`Good` window while the chain uses the box). What could not be confirmed:
+no defect on any axis; six observations without impact (§10). O1 records
+confidence from reading, not a Lean run. O2 asks whether `hw2` in
+`sqLoop_agree_B` could be dispensed with; it occurs in the proof and no
+such removal is asserted. O3 distinguishes the walk parameter, nontrivial
+from `R = 1`, from the numerical bound `K·E(R) < 2`, first true at `R = 4`
+(on paper; see C1). O4 contrasts arbitrary `Good` windows with the boxes
+used here. O5 concerns the same stability estimate introduced in Version 51
+and available in Version 61. O6 specifies uniqueness of the scalar limit,
+not of a state. These six observations are distinct from the corrections
+in C1. What could not be confirmed:
 no Lean execution (the 169 commands not executed, the absence of axioms
 beyond the standard triple verified at source level only); the Mathlib
 lemmas read by name and use; the SSH signature not verified. Verdict `PASS
@@ -373,8 +376,9 @@ by the emitter. Two reading precisions were formulated by the
 **coordination** when conferring the reviews — on the torus the Version 62
 `iff` requires `m > 0` and the vanishing of all the quantified correlations,
 so that `χ ≡ 0` satisfies the predicate for `m > 0` and the sign witness
-excludes it for every `m`; and the control `c_M(M) = 1`, `c_{2M}(M) = 0`
-refutes a uniform extension to every `k` without establishing the necessity
+excludes it for every `m`; and in the two-sign example at `β = 0`, `M ≥ 2`,
+the control `c_M(M) = 1`, `c_{2M}(M) = 0` rules out convergence uniform
+over all shifts in general without establishing the necessity
 or optimality of `2k ≤ M` — and are the coordination's, not attributed to a
 further errata of the reviewer.
 

@@ -35,7 +35,7 @@ Version 63.
 > steps in direction 2 — the connected correlation `c_L(k)` of Version 62
 > changes by at most `K·exp(−(R+1)/2)` between two volumes that both contain
 > a window of margin `R` around the pair, and for each fixed `k ≥ 1` the
-> whole sequence of positive extents converges to a real number `c∞(k)`,
+> correlations converge along all positive extents to a real number `c∞(k)`,
 > with a quantitative finite-volume error and with the Version 62 decay
 > bound inherited in the limit. The analytic part is in the small-β
 > (strong-coupling, Wilson convention) regime `0 ≤ β ≤ 1/40000`, for a
@@ -117,7 +117,7 @@ cover the whole half-turn range.
 
 **Result 19 — convergence of the whole sequence (V, `cauchySeq_cseq`,
 `cinf`, `tendsto_cseq`, `cinf_unique`).** For a fixed `k ≥ 1` (`hk : 1 ≤ k`
-is an argument of `cinf`; nothing is defined at `k = 0`), the sequence
+is an argument of `cinf`; only the finite-volume correlation is specified here at `k = 0`), the sequence
 `cseq n := c_{n+1}(k)` over **all** positive extents `n + 1` is a Cauchy
 sequence in `ℝ`: given `ε > 0`, `R` is chosen with `K·E(R) < ε`
 (`exists_R_of_pos`, from `E(R) ≤ 2/(R+3)`, itself from `exp y ≥ 1 + y`), and
@@ -154,14 +154,14 @@ the Cauchy argument.
 
 | Hypothesis | Where | Meaning |
 |---|---|---|
-| `[NeZero L]` (`M`, `N`, `n + 1`) | everywhere | the tori have positive extent; `cseq` indexes the extents by `n + 1`, so every term is defined |
-| `[Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G]`, `μm : Measure G`, `[SigmaFinite μm] [IsProbabilityMeasure μm]` | Results 17–21 (the analytic bounds) | the data and instances of the Version 50 and 51 theorems; the transport identities of module I use only the group, the measurable space and `SigmaFinite μm`, omitting the others where the linter showed them unused |
+| `[NeZero L]` (`M`, `N`, `n + 1`) | where a finite volume occurs | the tori have positive extent; `cseq` indexes the extents by `n + 1`, so every term is defined |
+| `[Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G]`, `μm : Measure G`, `[SigmaFinite μm] [IsProbabilityMeasure μm]` | Results 17–21 **and** `activityRestrictedExpectation_transport` | The final transport identity retains these instances. It compares `M ≤ N` under the window and agreement hypotheses below, for arbitrary `β` and `χ`. Individual auxiliary lemmas may need fewer instances. |
 | `hβ : 0 ≤ β`, `hsmall : β ≤ 1/40000` | Results 17–21 | the small-β regime of the Version 51 stability bound, applied once in each volume |
 | `mχ : Measurable χ`, `hχabs : ∀ g, \|χ g\| ≤ 1` | Results 17–21 | `χ : G → ℝ` bounded measurable; no character, Haar or invariance hypothesis; **not** required by the transport identity (`activityRestrictedExpectation_transport` takes `χ` as an explicit argument without measurability) |
-| `1 ≤ k` | Results 17–21 | the copy is a genuine shift; the distance is positive in every statement about the limit |
+| `1 ≤ k` | Results 17–21 | the shift count is positive; on a small torus it can wrap around |
 | `2R + k + 2 ≤ M ≤ N` | Result 17 | the box window of margin `R` around both squares fits the smaller torus with the seam margin `B + 2 ≤ M` |
-| `4R + 3 ≤ M ≤ N`, `2k ≤ M` | Results 18 and 20 | the uniform range: the margin `4R + 3` is independent of `k` and covers the whole half-turn range |
-| `2k ≤ L` | Result 21 | the domain of the Version 62 bound (the tail of the sequence) |
+| `4R + 3 ≤ M`, `2k ≤ M` | Results 18 and 20 | the same margin covers the half-turn range; **only Result 18** also takes a second extent `N ≥ M` |
+| `2k ≤ L` | proof of Result 21 | the Version 62 estimate applies eventually as `L` grows; this is not a hypothesis of the limit theorem |
 | `Good W`, `AgreeOnWindow` | module I | the window's link origins stay away from the seam of the smaller torus (no coordinate equal to `M − 1`), and the two observables agree on configurations agreeing on the window |
 
 Not required anywhere: an inclusion of one torus in the other (only the
@@ -248,7 +248,7 @@ hypothesis that no proof used, and 31 lost unused section instances by
   `|gibbsExpectation f − activityRestrictedExpectation f s r| ≤
   2·Cf·exp(8·D_s/113)·exp(−n/2)` in each volume (`D_s = 4`, `n = R + 1`) and
   the equality of the two restricted values.
-- **Recentring and the centred product (IV).** `shiftAll R x` shifts a site
+- **Recentring and the product of repositioned loops (IV).** `shiftAll R x` shifts a site
   by `R` in each of the four directions and `transAll R` translates a
   configuration accordingly; `shiftAll_origin` and `shiftAll_shift2_origin`
   send the origin to `baseA R` and the `k`-fold shift in direction 2 to
@@ -342,9 +342,9 @@ Principal declarations and the lines they occupy:
 | IV | 75, 79, 83 | noncomputable def | `u`, `p`, `c` | mean, product, connected correlation |
 | IV | 102 | theorem | `c_eq_p_sub_u_sq` | `c = p − u²` |
 | IV | 202 | theorem | `gibbsExpectation_transAll` | translation invariance iterated in four directions |
-| IV | 235 | theorem | `gibbs_H` | the mean of the centred product is `p_L(k)` |
+| IV | 235 | theorem | `gibbs_H` | the mean of the product of repositioned loops is `p_L(k)` |
 | IV | 361 | theorem | `restricted_H_eq` | the restricted values of `H` coincide |
-| IV | 393 | theorem | `abs_gibbs_H_sub_gibbs_H_le` | the centred product in two volumes |
+| IV | 393 | theorem | `abs_gibbs_H_sub_gibbs_H_le` | the product of repositioned loops in two volumes |
 | IV | 430, 431 | noncomputable def | `E`, `K` | the error factor and the constant |
 | IV | 447 | theorem | `abs_c_sub_c_le` | **Result 17** |
 | IV | 475, 479 | theorem | `janela_da_meia_volta`, `abs_c_sub_c_le_uniform` | **Result 18** |
@@ -401,11 +401,11 @@ instance only. The tests were kept outside the tree (`T63L_api_tests.lean`,
 | the even half-turn through the uniform range | constructor's `test_R1_M8_N9_k4_U` | `R = 1`, `M = 8`, `N = 9`, `k = 4`: `4R + 3 = 7 ≤ 8`, `2k = 8 ≤ 8` |
 | the Version 62 bound and the limit at one instance | constructor's `test_M8_k4_v62`, `test_M8_k4_limit` | `\|c_8(4)\| ≤ 3·e^{48/113}·e^{−3/2}`; `\|c_8(4) − c∞(4)\| ≤ K·E(1)` |
 | exclusions | constructor's `test_R1_M6_k3_excluded`, `test_k_eq_M_excluded` | `R = 1`, `M = 6`, `k = 3`: the window condition fails (`7 > 6`) although `2k = M`; `k = M`: `2k ≤ M` fails for `M > 0` — refutations of the hypotheses, not of the inequalities |
-| the periodic return | constructor's `test_k_eq_M_return` (only `μm`, `β`, `χ`) | `c_M(M) = c_M(0)` by the Version 62 periodicity: `k = M` is outside the domain of every result here |
+| the periodic return | constructor's `test_k_eq_M_return` (only `μm`, `β`, `χ`) | `c_M(M) = c_M(0)` by the Version 62 periodicity: the comparison and error bounds exclude that shift at extent `M`; a fixed positive `k` still has a limit as the extent grows |
 | what the limit is a limit of | auditor's T3, T4, T5; Kimi E3, E5 | both faces on the same configuration, `c = p − u²`; the quantifier order of the comparison and of the limit; the Cauchy argument on the whole sequence re-derived without the capstones, with the margin fixed before the two extents; no "bounded implies convergent", no monotonicity, no infinite-volume measure |
-| a uniform extension to every `k` is false for the class | coordination's control, verified on paper by Kimi (errata §2); not a theorem of this stone | in the two-sign law at `β = 0`, `c_M(M) = 1` (the variance, by the periodic return) and `c_{2M}(M) = 0` (disjoint supports under the product measure) for `M ≥ 2`; this refutes a bound uniform in **all** `k` for the class and does **not** prove that `2k ≤ M` is necessary or optimal |
+| convergence need not be uniform over all shifts | coordination's control, verified on paper by Kimi (errata §2); not a theorem of this stone | in the two-sign law at `β = 0`, `c_M(M) = 1` (the variance, by the periodic return) and `c_{2M}(M) = 0` (disjoint supports under the product measure) for `M ≥ 2`; this rules out a Cauchy estimate tending to zero uniformly in **all** `k` in general and does **not** prove that `2k ≤ M` is necessary or optimal |
 | the Version 62 predicate | coordination's precision; Kimi errata §1 | on the torus the predicate holds iff `m > 0` and every quantified correlation vanishes; with `χ ≡ 0` it holds for every `m > 0`; the sign witness excludes it for every `m`; Stone 63 does not touch it |
-| quantitative controls | constructor's `eps_threshold`, `M59_within_one_percent`, `M59_KE14`; auditor's T6 (`T6_KE14`, `T6_uniform`, `T6_M59`, `T6_M59_two`) | the constructor: for every `ε > 0` a threshold `M₀ = 4R + 3` independent of `k` with `\|c_M(k) − c∞(k)\| < ε` on the window `1 ≤ k`, `2k ≤ M`; and at `M = 59` (`R = 14`), for `1 ≤ k ≤ 29`, `\|c_59(k) − c∞(k)\| < 1/100`, from `K·E(14) < 1/100` proved with `exp 1 > 2.718…` and `exp t ≥ 1 + t`; the auditor re-obtained and **extended** the second control to every `M ≥ 59` and to two finite volumes `M ≤ N` both `≥ 59`. These are **absolute** errors, not relative ones, and bound the finite-volume error, not the correlation; they are external tests on the published API, not theorems of the repository |
+| quantitative controls | constructor's `eps_threshold`, `M59_within_one_percent`, `M59_KE14`; auditor's T6 (`T6_KE14`, `T6_uniform`, `T6_M59`, `T6_M59_two`) | the constructor: for every `ε > 0` a threshold `M₀ = 4R + 3` independent of `k` with `\|c_M(k) − c∞(k)\| < ε` on the window `1 ≤ k`, `2k ≤ M`; and at `M = 59` (`R = 14`), for `1 ≤ k ≤ 29`, `\|c_59(k) − c∞(k)\| < 1/100`, from `K·E(14) < 1/100` proved with `exp 1 > 2.718…` and `exp t ≥ 1 + t`; the auditor re-obtained and **extended** the second control to every `M ≥ 59` and to two finite volumes `N ≥ M ≥ 59`, in both cases for `1 ≤ k ≤ ⌊M/2⌋`. These are **absolute** errors, not relative ones, and bound the finite-volume error, not the correlation; they are external tests on the candidate API, not theorems of the repository |
 | the axiom set of `agree_iff` | auditor's second pass and T7 | the set changed from the full triple (first directed build) to `[propext, Quot.sound]` when unused section instances were omitted; the auditor's private experiment located the binder; a weakening of the axiom set, not of the theorem; no causality beyond that is inferred |
 | arithmetic aside (not a theorem) | auditor's O-3; Kimi O3 | `K ≈ 17.7`; `K·E(R)` is below the trivial `2` only from `R = 4`, that is `M ≥ 19` on the uniform range |
 
@@ -509,15 +509,16 @@ support of a local observable changes its Gibbs expectation by at most
 proved, for the pair of translated squares in one torus, a decay bound in
 `k` with a prefactor independent of the extent, and recorded explicitly that
 it gave no convergence in the volume for a fixed shift. Stone 63 adds the
-missing piece: the restricted functional of Version 51, when the suppression
-is to the exterior of a window that both tori share, takes **the same value**
-in the two tori (an exact combinatorial identity, module I), so the
-difference of the two full expectations is bounded by twice the Version 51
-error, with the separation measured from the exterior of a box of margin `R`
-(module II) — once for one square (module III) and once for the centred
-product (module IV). The resulting comparison `|c_M(k) − c_N(k)| ≤ K·E(R)`
-is uniform in `k` on the half-turn range once `4R + 3 ≤ M`, which is what
-makes the sequence of extents Cauchy for each fixed `k` (module V); the
+missing piece: set to zero the activities of polymers touching the exterior
+of the common window. For observables agreeing on that window, the restricted
+functional of Version 51 takes **the same value** in the two tori (module I).
+Applying the stability estimate once in each volume bounds the difference
+of the full expectations by twice the Version 51 error. The margin `R`
+separates the squares from the exterior (module II). Comparing one square
+(module III) and the product of both repositioned loops (module IV) gives
+`|c_M(k) − c_N(k)| ≤ K·E(R)` throughout the half-turn range once
+`4R + 3 ≤ M ≤ N`. For each fixed positive `k` this makes the sequence of
+correlations Cauchy (module V). The
 Version 62 bound then passes to the limit. Versions 51 and 62 are consumed
 (one application of the stability theorem in each volume, one application of
 the square bound along the tail); the earlier stability chain 52–61 is not
@@ -597,17 +598,17 @@ and Gemini did not participate.
   logs not consulted (excluded by its tape). Six axes (the transport; the
   depth; what is measured; the constants; the limit, as the special target of
   its tape, re-derived as an explicit Cauchy modulus; the scope), no
-  mathematical defect, no custody finding, four observations without impact
-  (compilation confidence without execution; a cosmetic suggestion on a
-  hypothesis of `sqLoop_agree_B`; the numerical content beginning at larger
-  `R`; the generality of the transport beyond the box). Verdict `PASS NO
+  mathematical defect, no custody finding, six observations without impact
+  (O1–O6: confidence from reading, the role of `hw2`, geometric versus
+  numerical thresholds, general windows versus boxes, the provenance of
+  the stability estimate, and uniqueness of the scalar limit). Verdict `PASS NO
   ESCOPO` (2026-12-16, time stamps in UTC+8 as declared). One errata (C1,
   2026-12-16, by the same instance, prompted by the coordination's tape)
   accepts six corrections of the **report** and keeps the verdict: the
   Version 62 predicate fails in the witness instance, not in every torus (with
   `χ ≡ 0` it holds for every `m > 0`); the whole sequence of sides, its tail
   and the diagonal, with the coordination's control `c_M(M) = 1`,
-  `c_{2M}(M) = 0` in the two-sign law verified on paper (refuting a uniform
+  `c_{2M}(M) = 0` for the two-sign example at `β = 0`, `M ≥ 2`, verified on paper (refuting a uniform
   extension to every `k`, not proving the necessity of `2k ≤ M`); the
   transport's conditions and what the formal identity does not imply; the
   window of links and the depth tests; the disjointness in the domain even

@@ -38,18 +38,18 @@ Stone 62 bounds the absolute connected correlation by
 including `0 ≤ β ≤ 1/40000`, `1 ≤ k` and `2k ≤ N`. The prefactor is
 independent of the lattice size, and the bound includes the half-turn.
 
-Stone 63 compares two periodic volumes for that same pair of squares. The
-polymer functional of Version 51, restricted to the exterior of a window of
-links shared by the two tori, takes the same value in both; hence, for
-`M ≤ N`, `k ≥ 1` and `2R + k + 2 ≤ M`, the connected correlations differ by
-at most `K · exp(−(R + 1)/2)` with `K = 4·exp(64/113) + 8·exp(32/113)`, a
-bound that covers the whole half-turn range once `4R + 3 ≤ M`. For each
-fixed `k ≥ 1` the whole sequence of extents converges to a real number
-`c∞(k)`, with that finite-volume error and with the Stone 62 bound in the
-limit. This is a scalar limit for one family of observables: no
-infinite-volume Gibbs state, no mass gap.
+Stone 63 asks what happens to this correlation as the torus grows.
+Under the analytic assumptions of Result 17, compare two side lengths
+`M ≤ N`. For `k ≥ 1` and `2R + k + 2 ≤ M`, the correlations differ by at
+most `K · exp(−(R + 1)/2)`, with `K = 4·exp(64/113) + 8·exp(32/113)`.
+Once `4R + 3 ≤ M`, the estimate holds for every `1 ≤ k ≤ ⌊M/2⌋` at once.
+For each fixed `k ≥ 1` the correlations converge along **all** positive
+side lengths to a real number `c∞(k)`. The same estimate controls the
+finite-volume error on that half-turn range. The limit inherits the
+Stone 62 decay bound.
 
-> **Scope.** Every verified result is a finite-lattice theorem. The repository
+> **Scope.** The limit concerns one family of scalar correlations at
+> fixed lattice spacing. It does not construct a Gibbs state. The repository
 > is **not a proof, partial proof or claimed solution** of the Yang–Mills
 > Existence and Mass Gap Millennium Problem; see "What this is not".
 
@@ -67,20 +67,16 @@ declarations depend only on `propext`, `Classical.choice` and `Quot.sound`.
 
 ## What this is not
 
-The project does **not** construct continuum Yang–Mills theory or its
-measure, does not construct a thermodynamic limit or any infinite-volume
-object, does not prove a continuum limit or a general spatial-mixing result,
-does not prove a mass gap, and does not prove the continuum Yang–Mills
-existence or mass-gap statement required by the Clay Millennium Problem. The
-finite-volume bounds below have local prefactors, but they are theorems about
-finite lattices only. A lattice mass-gap target (`HasLatticeMassGap`) is
-stated in `Translation.lean` and explicitly marked open; Stone 62 proves
-that, on the periodic lattice, the target holds if and only if `m > 0`
-and every correlation it quantifies over vanishes. It also exhibits a
-two-sign instance in which the target fails — a theorem about the predicate as defined, which is not
-changed, and not about the physical mass gap, which remains open. Stone 63
-proves a scalar limit of one connected correlation as the volume grows; it
-does not construct an infinite-volume state and does not touch the target.
+Stone 63 takes a limit of numbers computed on finite lattices. It does
+**not** construct an infinite-volume Gibbs measure or prove uniqueness of
+a state. The project does not establish general spatial mixing, take a
+continuum limit, construct continuum Yang–Mills theory or prove a mass gap.
+
+Stone 62 characterizes the lattice target `HasLatticeMassGap` in
+`Translation.lean`: on the periodic lattice it holds exactly when `m > 0`
+and every correlation it quantifies over vanishes. In the two-sign example
+the target fails for every `m`. This is a result about that predicate, not
+the physical mass gap. Stone 63 leaves the predicate unchanged.
 Nothing here should be cited as a solution or partial solution of the Clay
 problem.
 
@@ -660,16 +656,18 @@ Euclidean distance.
     |c_M(k) − c_N(k)| ≤ K · exp(−(R + 1)/2),      K = 4·exp(64/113) + 8·exp(32/113).
     ```
 
-    The route: the Version 51 polymer functional restricted to the exterior
-    of a window of links shared by the two tori takes **the same value** in
-    both (`ActivityWindow.activityRestrictedExpectation_transport`, an exact
-    identity for every `β` and `χ`, the window's origins kept off the seam,
-    no inclusion of one torus in the other); the box window `[0, B]^4` with
+    The proof compares observables that agree on a common window of links.
+    Set the activities of polymers touching its exterior to zero. The
+    Version 51 restricted functional then has **the same value** on both
+    tori (`ActivityWindow.activityRestrictedExpectation_transport`, for
+    arbitrary `β` and `χ`, with window origins off the seam). This does not
+    embed one torus in the other. The box window `[0, B]^4` with
     `B = 2R + max 1 k` and `B + 2 ≤ L` separates the two squares from its
     exterior with walk parameter `R + 1` (`SquareWindow.boxSeparated`, the
     step across the seam included); the Version 51 stability bound in each
-    volume then controls one square (`4·exp(32/113)`) and the centred
-    product (`4·exp(64/113)`, support of the union at most `8`). The
+    volume controls one square (`4·exp(32/113)`) and the product of the
+    two repositioned loops on the same configuration (`4·exp(64/113)`,
+    with at most eight links in the union of their supports). The
     right-hand side does not depend on `k`, `M` or `N`; the window condition
     is not the half-turn condition.
 
@@ -677,20 +675,21 @@ Euclidean distance.
     `LatticeGauge.SquareCorrelation.abs_c_sub_c_le_uniform`: for `M ≤ N`
     and `4R + 3 ≤ M`, the same bound holds simultaneously for every `k`
     with `1 ≤ k` and `2k ≤ M`. Results 17 and 18 do not have the same
-    hypotheses. In the two-sign model at `β = 0`, `c_M(M) = 1` and
-    `c_{2M}(M) = 0` (a control on paper, not a theorem here), so no bound
-    uniform in **all** `k` holds for the class; the necessity or optimality
-    of `2k ≤ M` is not claimed.
+    hypotheses. In the two-sign example at `β = 0`, for `M ≥ 2` the shift
+    `k = M` gives `c_M(M) = 1` and `c_{2M}(M) = 0` (a check on paper).
+    The difference stays at one as `M` grows. This rules out a Cauchy
+    estimate tending to zero uniformly over **all** shifts in general.
+    It does not establish that the half-turn cutoff is necessary or optimal.
 
-19. **Stone 63 — convergence of the whole sequence of extents.**
+19. **Stone 63 — convergence of correlations along all positive side lengths.**
     `LatticeGauge.SquareCorrelation.tendsto_cseq`, with `cauchySeq_cseq`,
     `cinf` and `cinf_unique` (`Phase3/LatticeGauge/SquareCorrelationLimit.lean`):
     for each fixed `k ≥ 1`, the sequence `c_{n+1}(k)` over **all** positive
     extents is Cauchy in `ℝ` — the margin `R` is chosen from the tolerance
     before the two extents, through `exp(−(R+1)/2) ≤ 2/(R+3)` and Result 18
     — and converges to a real number `c∞(k)`, the unique limit of that
-    sequence. The definition of `c∞` takes `1 ≤ k`; nothing is defined at
-    `k = 0`. The limit is a number, not a state.
+    sequence. The definition of `c∞` requires `1 ≤ k`; the finite-volume
+    correlation `c_L(0)` is still defined.
 
 20. **Stone 63 — the finite-volume error.**
     `LatticeGauge.SquareCorrelation.abs_c_sub_cinf_le`: for `4R + 3 ≤ M`,
@@ -703,9 +702,9 @@ Euclidean distance.
     by letting `N → ∞` in Result 18 with `M` and `k` fixed; the same margin
     controls the whole half-turn range of `M`. External tests (not theorems
     of the tree) instantiate it: for every `ε > 0` the threshold
-    `M₀ = 4R + 3` is independent of `k`; at `M = 59` the absolute error is
-    below `1/100` for `1 ≤ k ≤ 29` (constructor), and for every `M ≥ 59`
-    (auditor).
+    `M₀ = 4R + 3` is independent of `k` once `K·exp(−(R+1)/2) < ε`.
+    The constructor checked absolute error below `1/100` for `M = 59` and
+    `1 ≤ k ≤ 29`. QA1 extended the check to all `M ≥ 59` and `1 ≤ k ≤ ⌊M/2⌋`.
 
 21. **Stone 63 — the Stone 62 bound in the limit.**
     `LatticeGauge.SquareCorrelation.abs_cinf_le`: for `k ≥ 1`,

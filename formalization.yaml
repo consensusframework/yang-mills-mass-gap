@@ -254,9 +254,9 @@ project:
     the origin and its translate by k ≥ 1 steps in direction 2, with c_L(k)
     the Version 62 truncated correlation of the pair (both faces on the
     same configuration; c = p − u² by translation invariance): (17) the
-    activity-restricted functional of Version 51, suppressed to the
-    exterior of a window of links shared by the two tori whose origins
-    stay off the seam, takes the same value in both tori for observables
+    Version 51 functional, with the activities of polymers touching the
+    exterior of a common window set to zero and link origins in the
+    window kept off the seam, takes the same value in both tori for observables
     agreeing on the window — an exact identity for arbitrary β and χ,
     transporting polymers, families, weights, numerator and denominator,
     with no inclusion of one torus into the other and nothing inferred
@@ -279,16 +279,16 @@ project:
     passed to the limit along the tail L ≥ 2k (abs_cinf_le). A scalar
     limit for this family at fixed lattice spacing: no infinite-volume
     Gibbs state or measure constructed or shown unique, no convergence
-    uniform over all shifts (in the two-sign law c_M(M) = 1 and
-    c_{2M}(M) = 0, a control on paper, not a theorem here), no limit for
+    uniform over all shifts in general (in the two-sign example at β = 0,
+    M ≥ 2, c_M(M) = 1 and c_{2M}(M) = 0, a check on paper only), no limit for
     general loops, no continuum limit, no spectral gap, no change of or
     statement about HasLatticeMassGap, no necessity or optimality of
     2k ≤ M claimed.
-    Every result in the verified Phase 3 library is a finite-lattice statement:
-    no thermodynamic or continuum
-    limit and no mass-gap theorem is claimed, and the project does not prove
-    the continuum Yang–Mills existence or mass-gap statement required by the
-    Clay Millennium Problem. Phases 1 and 2 are exploratory legacy material with
+    Phase 3 treats finite lattices and the scalar limit above. It does not
+    construct an infinite-volume state, take a continuum limit or prove a
+    mass gap. It does not establish the continuum Yang–Mills existence or
+    mass-gap statement required by the Clay Millennium Problem.
+    Phases 1 and 2 are exploratory legacy material with
     explicit named hypotheses and are not part of the verified Phase 3 library.
   authors:
     # Coordinator's rule: AI models are coauthors, identified as AI models;
@@ -450,14 +450,15 @@ status:
     tag zenodo-v62, GitHub Release, Zenodo DOI 10.5281/zenodo.25234588
     reserved), and, for that pair of translated squares, the comparison of
     two periodic volumes through a common window of links — the
-    Version 51 restricted functional taking the same value in both tori, the
-    difference of the full expectations bounded by K·exp(−(R+1)/2) with
-    K = 4·exp(64/113) + 8·exp(32/113), uniformly on the half-turn range
-    once 4R + 3 ≤ M — and, for each fixed positive shift, the convergence
-    of the whole sequence of extents to a unique real limit with that
-    finite-volume error and with the Version 62 bound inherited in the
-    limit (Stone 63, integrated at commit 45951349…, not deposited). Out of scope:
-    thermodynamic limit, continuum limit, second Gibbs measures or boundary
+    Version 51 restricted functional taking the same value for observables
+    agreeing on the window, and the difference between the two connected
+    correlations bounded by K·exp(−(R+1)/2), K = 4·exp(64/113) + 8·exp(32/113),
+    uniformly on 1 ≤ k ≤ ⌊M/2⌋ once 4R + 3 ≤ M ≤ N. For each fixed positive
+    shift these correlations converge along all positive side lengths to
+    a unique real limit, with that finite-volume error on the uniform range
+    and the Version 62 decay bound in the limit (Stone 63, integrated at
+    commit 45951349…, not deposited). Out of scope: construction or uniqueness
+    of an infinite-volume Gibbs state, continuum limit, second Gibbs measures or boundary
     conditions, per-link profiles, spatial-mixing theorems, monotonicity of
     the damped functional in θ or in the profile or a derivative in them,
     optimality or priority of the constants, optimization of the regions or
@@ -804,27 +805,27 @@ alignment:
       lean: "LatticeGauge.SquareCorrelation.abs_c_sub_c_le"
       module: "Phase3/LatticeGauge/SquareCorrelationComparison.lean"
       status: "proved"
-      note: "With G a group with measurable structure and measurable operations ([Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G]), μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], β with 0 ≤ β ≤ 1/40000, χ : G → ℝ measurable with |χ| ≤ 1, and c_L(k) := truncatedCorrelation μm β χ (F χ (origin L)) (F χ (origin L) ∘ τ^[k]) the Version 62 connected correlation of the elementary 0–1 square at the origin and its translate by k steps in direction 2 (F = sqLoop, τ = translate dir2; both faces on the same configuration; c = p − u² by translation invariance, c_eq_p_sub_u_sq): for M ≤ N (NeZero M, NeZero N), 1 ≤ k and 2R + k + 2 ≤ M, |c_M(k) − c_N(k)| ≤ K·E(R) with E(R) = exp(−(R+1)/2) and K = 4·exp(64/113) + 8·exp(32/113). Route: the activity-restricted functional of Version 51, suppressed to the exterior of the box window boxW B = [0,B]^4 of links (B = 2R + max 1 k, B + 2 ≤ M), takes the same value in the two tori for observables agreeing on the window (activityRestrictedExpectation_transport — an exact identity for arbitrary β and χ, with the window's origins off the seam (Good), the agreement and the support transported; no inclusion of one torus in the other; nothing inferred about the denominator or integrability); the depth potential separates the two squares from the exterior with WalkBarrierSeparated parameter R + 1 (boxSeparated, the seam step included); the Version 51 stability bound in each volume gives the one-square comparison 4·exp(32/113)·E(R) and, after recentring by the iterated translation invariance (gibbsExpectation_transAll, gibbs_H), the centred-product comparison 4·exp(64/113)·E(R) with the support of the union ≤ 8; |u_M² − u_N²| ≤ 2·|u_M − u_N| closes K. The right-hand side does not depend on k, M or N; the window condition 2R + k + 2 ≤ M is not the half-turn condition. Finite volume, one pair of squares, the analytic part in the stated regime; no infinite-volume state, no general loops, no continuum limit, no spectral gap, no statement about HasLatticeMassGap, no optimality claimed."
+      note: "With G a group with measurable structure and measurable operations ([Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G]), μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], β with 0 ≤ β ≤ 1/40000, χ : G → ℝ measurable with |χ| ≤ 1, and c_L(k) := truncatedCorrelation μm β χ (F χ (origin L)) (F χ (origin L) ∘ τ^[k]) the Version 62 connected correlation of the elementary 0–1 square at the origin and its translate by k steps in direction 2 (F = sqLoop, τ = translate dir2; both faces on the same configuration; c = p − u² by translation invariance, c_eq_p_sub_u_sq): for M ≤ N (NeZero M, NeZero N), 1 ≤ k and 2R + k + 2 ≤ M, |c_M(k) − c_N(k)| ≤ K·E(R) with E(R) = exp(−(R+1)/2) and K = 4·exp(64/113) + 8·exp(32/113). Route: the activity-restricted functional of Version 51, with activities set to zero for polymers touching the exterior of the box window boxW B = [0,B]^4 of links (B = 2R + max 1 k, B + 2 ≤ M), takes the same value in the two tori for observables agreeing on the window (activityRestrictedExpectation_transport — an exact identity for arbitrary β and χ, with the window's origins off the seam (Good), the agreement and the support transported; no inclusion of one torus in the other; nothing inferred about the denominator or integrability); the depth potential separates the two squares from the exterior with WalkBarrierSeparated parameter R + 1 (boxSeparated, the seam step included); the Version 51 stability bound in each volume gives the one-square comparison 4·exp(32/113)·E(R) and, after recentring by the iterated translation invariance (gibbsExpectation_transAll, gibbs_H), the comparison of products of repositioned loops 4·exp(64/113)·E(R) with the support of the union ≤ 8; |u_M² − u_N²| ≤ 2·|u_M − u_N| closes K. The right-hand side does not depend on k, M or N; the window condition 2R + k + 2 ≤ M is not the half-turn condition. Finite volume, one pair of squares, the analytic part in the stated regime; no infinite-volume state, no general loops, no continuum limit, no spectral gap, no statement about HasLatticeMassGap, no optimality claimed."
     - source: "Stone 63 — the uniform range of the two-volume comparison (project source entry; integrated at commit 45951349df8d6e239084e5d4dc4dae240a1c4d8f)"
       lean: "LatticeGauge.SquareCorrelation.abs_c_sub_c_le_uniform"
       module: "Phase3/LatticeGauge/SquareCorrelationComparison.lean"
       status: "proved"
-      note: "Under the hypotheses of abs_c_sub_c_le, for M ≤ N and 4R + 3 ≤ M: for every k with 1 ≤ k and 2k ≤ M, |c_M(k) − c_N(k)| ≤ K·E(R), the same right-hand side for the whole half-turn range of M (janela_da_meia_volta: 4R + 3 ≤ M, 1 ≤ k, 2k ≤ M imply 2R + k + 2 ≤ M). The two statements do not have the same hypotheses: the half-turn alone does not replace the margin 4R + 3 ≤ M, and the window condition alone does not cover the whole half-turn range. In the two-sign law at β = 0 one has c_M(M) = 1 and c_{2M}(M) = 0 for M ≥ 2 (a control of the coordination verified on paper by the reviewer, not a theorem of this stone), so no bound uniform in all k holds for the class; this does not prove that 2k ≤ M is necessary or optimal, which is not claimed."
+      note: "With the group, measure, β and χ assumptions of Result 17, for M ≤ N and 4R + 3 ≤ M: for every k with 1 ≤ k and 2k ≤ M, |c_M(k) − c_N(k)| ≤ K·E(R), the same right-hand side for the whole half-turn range of M (janela_da_meia_volta: 4R + 3 ≤ M, 1 ≤ k, 2k ≤ M imply 2R + k + 2 ≤ M). The two statements do not have the same hypotheses: the half-turn alone does not replace the margin 4R + 3 ≤ M, and the window condition alone does not cover the whole half-turn range. In the two-sign example at β = 0 one has c_M(M) = 1 and c_{2M}(M) = 0 for M ≥ 2 (a control of the coordination verified on paper by the reviewer, not a theorem of this stone), so a Cauchy estimate tending to zero uniformly in all k fails in general; this does not prove that 2k ≤ M is necessary or optimal, which is not claimed."
     - source: "Stone 63 — convergence of the connected correlation as the extent grows, for each fixed positive shift (project source entry; integrated at commit 45951349df8d6e239084e5d4dc4dae240a1c4d8f)"
       lean: "LatticeGauge.SquareCorrelation.tendsto_cseq"
       module: "Phase3/LatticeGauge/SquareCorrelationLimit.lean"
       status: "proved"
-      note: "Under the hypotheses of abs_c_sub_c_le and for a fixed k with hk : 1 ≤ k, cseq μm β χ k n := c_{n+1}(k) (every extent n + 1 positive) is a Cauchy sequence in ℝ (cauchySeq_cseq): given ε > 0, R is chosen with K·E(R) < ε (exists_R_of_pos, from E(R) ≤ 2/(R+3), itself from exp y ≥ 1 + y) before the two extents, and any two extents ≥ max(4R + 3, 2k) are compared by abs_c_sub_c_le_uniform. cinf μm hβ mχ hχabs hsmall hk is the limit by completeness of ℝ (cauchySeq_tendsto_of_complete, classical choice), tendsto_cseq states Filter.Tendsto (cseq μm β χ k) atTop (nhds cinf), and cinf_unique that any limit of the sequence equals cinf (tendsto_nhds_unique). The limit is a real number for each fixed k ≥ 1, the uniqueness that of the limit of a sequence; nothing is defined at k = 0 (the hypothesis hk is an argument of cinf); the convergence is of the whole sequence of positive extents, not of a subsequence. No infinite-volume Gibbs state or measure is constructed or shown unique; no convergence uniform over all shifts; no limit for general loops; no continuum limit; no spectral gap; HasLatticeMassGap untouched."
+      note: "With the group, measure, β and χ assumptions of Result 17 and for a fixed k with hk : 1 ≤ k, cseq μm β χ k n := c_{n+1}(k) (every extent n + 1 positive) is a Cauchy sequence in ℝ (cauchySeq_cseq): given ε > 0, R is chosen with K·E(R) < ε (exists_R_of_pos, from E(R) ≤ 2/(R+3), itself from exp y ≥ 1 + y) before the two extents, and any two extents ≥ max(4R + 3, 2k) are compared by abs_c_sub_c_le_uniform. cinf μm hβ mχ hχabs hsmall hk is the limit by completeness of ℝ (cauchySeq_tendsto_of_complete, classical choice), tendsto_cseq states Filter.Tendsto (cseq μm β χ k) atTop (nhds cinf), and cinf_unique that any limit of the sequence equals cinf (tendsto_nhds_unique). The limit is a real number for each fixed k ≥ 1, the uniqueness that of the limit of a sequence; cinf does not cover k = 0, although c_L(0) is defined (the hypothesis hk is an argument of cinf); the correlations converge along all positive extents. No infinite-volume Gibbs state or measure is constructed or shown unique; no convergence uniform over all shifts; no limit for general loops; no continuum limit; no spectral gap; HasLatticeMassGap untouched."
     - source: "Stone 63 — the finite-volume error of the limit on the half-turn range (project source entry; integrated at commit 45951349df8d6e239084e5d4dc4dae240a1c4d8f)"
       lean: "LatticeGauge.SquareCorrelation.abs_c_sub_cinf_le"
       module: "Phase3/LatticeGauge/SquareCorrelationLimit.lean"
       status: "proved"
-      note: "Under the hypotheses of abs_c_sub_c_le, for M (NeZero M) with 4R + 3 ≤ M, 1 ≤ k and 2k ≤ M: |c_M(k) − cinf μm hβ mχ hχabs hsmall hk| ≤ K·E(R), by letting the second volume go to the limit with M and k fixed (le_of_tendsto on n ↦ |c_M(k) − c_{n+1}(k)|, eventually ≤ K·E(R) for n + 1 ≥ M by abs_c_sub_c_le_uniform). The same margin R controls the whole half-turn range of M; the right-hand side does not depend on k. External tests, not theorems of the tree, instantiate it: the constructor's ε-threshold M₀ = 4R + 3 independent of k, and the absolute error < 1/100 at M = 59 (R = 14) for 1 ≤ k ≤ 29, from K·E(14) < 1/100; the QA1 extended the latter to every M ≥ 59 and to two finite volumes both ≥ 59. These bound the finite-volume error, not the correlation, and are absolute, not relative."
+      note: "With the group, measure, β and χ assumptions of Result 17, for M (NeZero M) with 4R + 3 ≤ M, 1 ≤ k and 2k ≤ M: |c_M(k) − cinf μm hβ mχ hχabs hsmall hk| ≤ K·E(R), by letting the second volume go to the limit with M and k fixed (le_of_tendsto on n ↦ |c_M(k) − c_{n+1}(k)|, eventually ≤ K·E(R) for n + 1 ≥ M by abs_c_sub_c_le_uniform). The same margin R controls the whole half-turn range of M; the right-hand side does not depend on k. External tests, not theorems of the tree, instantiate it: the constructor's ε-threshold M₀ = 4R + 3 independent of k, and the absolute error < 1/100 at M = 59 (R = 14) for 1 ≤ k ≤ 29, from K·E(14) < 1/100; the QA1 extended the latter to every M ≥ 59 and to two finite volumes N ≥ M ≥ 59, in both cases for 1 ≤ k ≤ ⌊M/2⌋. These bound the finite-volume error, not the correlation, and are absolute, not relative."
     - source: "Stone 63 — the Version 62 exponential bound inherited by the limit (project source entry; integrated at commit 45951349df8d6e239084e5d4dc4dae240a1c4d8f)"
       lean: "LatticeGauge.SquareCorrelation.abs_cinf_le"
       module: "Phase3/LatticeGauge/SquareCorrelationLimit.lean"
       status: "proved"
-      note: "Under the hypotheses of abs_c_sub_c_le and for k ≥ 1: |cinf μm hβ mχ hχabs hsmall hk| ≤ 3·exp(48/113)·exp(−(k − 1)/2). The Version 62 theorem abs_truncatedCorrelation_sqLoop_le_uniform holds for c_L(k) at the origin in every extent L with 2k ≤ L (abs_c_le) and passes to the limit along the tail n + 1 ≥ 2k (le_of_tendsto). The unit in the exponent is kept from Version 62; no optimality is claimed; the bound in the limit is inherited and is not a substitute for the Cauchy argument. Nothing about an infinite-volume state, uniqueness, the continuum or a spectral gap."
+      note: "With the group, measure, β and χ assumptions of Result 17 and for k ≥ 1: |cinf μm hβ mχ hχabs hsmall hk| ≤ 3·exp(48/113)·exp(−(k − 1)/2). The Version 62 theorem abs_truncatedCorrelation_sqLoop_le_uniform holds for c_L(k) at the origin in every extent L with 2k ≤ L (abs_c_le) and passes to the limit along the tail n + 1 ≥ 2k (le_of_tendsto). The unit in the exponent is kept from Version 62; no optimality is claimed; the bound in the limit is inherited and is not a substitute for the Cauchy argument. Nothing about an infinite-volume state, uniqueness, the continuum or a spectral gap."
     - source: "Stone 62 — periodic return and the characterization of the lattice mass-gap predicate (project source entry; integrated at commit 43fc31fc1cc5581f21deeeb0035625d92eed9bb6; Version 62, tag zenodo-v62, GitHub Release of 2026-12-15, Zenodo DOI 10.5281/zenodo.25234588 reserved)"
       lean: "LatticeGauge.TorusPeriodicity.hasLatticeMassGap_iff"
       module: "Phase3/LatticeGauge/TorusPeriodicity.lean"
