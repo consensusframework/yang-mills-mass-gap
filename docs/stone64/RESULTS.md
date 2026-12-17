@@ -22,7 +22,8 @@ the **docstring correction** `0bc42ed71118b24c5f4fa9423114f866cc89a2c1` (the mer
 differs from the candidate's by one comment line of one module, with its own
 CI; the proofs and types untouched; **not** a new revision by the auditors, who
 examined `5c3ac0a7…`), the **documentary consolidation** (this document and
-the audit records, merged after it) and a future **deposit**. At
+the audit records, PR #58, merged as `6d8d3e74eb63a972d6c7fa0be83885c92a18bfe5`
+with runs 543 and 544 successful) and a future **deposit**. At
 consolidation time (2026-12-16) Stone 64 was integrated on `main`, audited,
 reviewed and CI-verified, but not part of any release and without a deposit
 of its own: the most recent GitHub Release is **Version 63** (commit
@@ -35,8 +36,8 @@ on Zenodo; the most recent Zenodo record recorded as published is Version 61,
 DOI [10.5281/zenodo.24659882](https://doi.org/10.5281/zenodo.24659882);
 concept DOI 10.5281/zenodo.17397622 of all versions; see §8 for the source of
 each status). Stone 64 is later than the Version 63 snapshot and is not in it;
-it is cited by its commits. No DOI has been reserved or communicated for a
-future Version 64.
+it is cited by its commits. No version DOI for Stone 64 had been communicated to
+the consolidating session as of 2026-12-16.
 
 > **Scope.** Everything below is a theorem about finite periodic
 > four-dimensional lattices and about limits of real numbers computed on
@@ -60,9 +61,9 @@ future Version 64.
 > `0 ≤ β ≤ 1/40000`, for a probability base measure and a bounded measurable
 > `χ` with `|χ| ≤ 1`; the transport identity behind it and the translation
 > identities need no regime. No infinite-volume Gibbs state or measure on the
-> configuration space is constructed or shown unique; no σ-algebra is
-> identified; nothing extends to events whose supports grow without a common
-> bound; no continuum limit, no spectral mass gap, no recovery or restatement
+> configuration space is constructed or shown unique. Countable additivity
+> without a common finite support is left open here. There is no continuum
+> limit, no spectral mass gap, no recovery or restatement
 > of the periodic predicate `HasLatticeMassGap` (unchanged, `not-formalized`)
 > and no bibliographic priority is claimed. The physical Yang–Mills problem
 > remains open. Nothing of the chain 49–63 is reopened.
@@ -91,7 +92,7 @@ scientific merge `57fb4260…`; after the docstring correction `0bc42ed71118b24c
 of the infinite lattice is `Ω G := ZLink → G` with `ZSite := ℤ × ℤ × ℤ × ℤ`
 and `ZLink := ZSite × Dir` (a link is a site and one of the four positive
 directions, the convention of the torus library); `Ω G` carries the product
-measurable structure of Mathlib (`MeasurableSpace.pi`) and nothing else is
+measurable structure of Mathlib (`MeasurableSpace.pi`) and no limiting measure is
 constructed on it. Fixed throughout: the group `G` with its measurable
 structure and measurable operations (`[Group G] [MeasurableSpace G]
 [MeasurableMul₂ G] [MeasurableInv G]`), the base measure `μm : Measure G`
@@ -116,9 +117,12 @@ Aseq μm β χ f n = A μm (n + 1) β χ f          (the sequence over all posit
 K64 C n        = 4·C·exp(8·n/113),   E R = exp(−(R+1)/2)   (E is the Stone 63 `SquareCorrelation.E`)
 ```
 
-The periodization is a projection and never an injection: distinct links of
-`ℤ⁴` may read the same torus link (in extent `1` every site reads the
-origin), and no theorem below inverts it. The object that has a limit is the
+The projection `qLink L` can send distinct lattice links to the same torus
+link. It is onto: each torus link has a representative with coordinates in
+`[0,L)` and the same direction. Thus the map on configurations goes the other
+way: `per L` is injective, since reading one such period recovers `U`.
+This observation explains the two maps in module I; it is not a separate
+Lean claim in this release. The object that has a limit is the
 real number `A μm L β χ f` for a **fixed observable**, as `L` runs through all
 positive extents; the limit is a real number, not a state, and `ω` is
 defined for every `f` by `limUnder` — the convergence is a theorem under the
@@ -133,13 +137,13 @@ and the instances above,
 |A_M f − A_N f| ≤ K64 C |s| · E R = 4·C·exp(8|s|/113)·exp(−(R+1)/2) .
 ```
 
-The right-hand side depends on the number `|s|` of links read, not on the
-window, the box or the volumes; the condition `2(R + d) + 2 ≤ M` places the
+The prefactor uses `C` and the support size `|s|`, not the number of
+links in the window or either volume. The decay factor depends on `R`. The condition `2(R + d) + 2 ≤ M` places the
 recentred support inside the box `[0, 2(R+d)]⁴` at depth at least `R + 1`
 with the seam margin of Stone 63 (`B + 2 ≤ M`). The identification of the two
-tori is **not** the direct one through the seam: a link of negative
-coordinate projects to `L − 1` in each torus and the cast between the two
-tori is false there (`Check64L.seam_before`, a control outside the tree,
+tori is **not** the direct one through the seam: a coordinate of `−1` projects to
+`L − 1` in extent `L`, so the direct cast need not agree with reduction
+in the larger torus (`Check64L.seam_before`, a control outside the tree,
 and the auditor's `U1_cast_fails`); the proof first recentres by `R + d`
 (`jLink`, `shiftAll_qSite`, `g_apply`), where the cast is exact
 (`castLink_jLink`).
@@ -211,9 +215,10 @@ translation `translate i` with `T (e i)` (`per_translate`, through
 identity for each generator `e i` and its inverse, an induction over `ℤ`
 extends it to `n • e i`, and the decomposition `v = v₀ e₀ + v₁ e₁ + v₂ e₂ +
 v₃ e₃` (`vec_decomp`) to every `v`; `ω_Tf` follows because the two sequences
-`Aseq (Tf v f)` and `Aseq f` coincide term by term. This is an identity between
-limits of sequences; it is not the invariance of a measure, none being
-constructed. `IsLocal.Tf`: the translate of an observable local on `s` is
+`Aseq (Tf v f)` and `Aseq f` coincide term by term. The `limUnder` values thus agree even without a convergence
+hypothesis. No measure invariance is claimed. In particular, the scope
+note in module III concerns general convergence: constants have their own
+proof without the small-β upper bound. `IsLocal.Tf`: the translate of an observable local on `s` is
 local on the image of `s` under `l ↦ (l.1 + v, l.2)` — the support translated
 by `+v`, since `Tf v f` reads the configuration at `z + v`; that map is a
 bijection of `ZLink` (inverse `l ↦ (l.1 − v, l.2)`), so the image has the same
@@ -225,10 +230,12 @@ module header say `+v`; the comment was corrected in `0bc42ed71118b24c5f4fa94231
 
 **Result 27 — the Stone 63 covariance recovered (IV, `A_fZ_corr`,
 `ω_fZ_corr`).** With `fZ χ x U := χ (U (x,0) · U (x+e₀,1) · U (x+e₁,0)⁻¹ ·
-U (x,1)⁻¹)` the elementary square at `x ∈ ℤ⁴` read through `χ` (local on its
-four links `sqZ x`, bound `1`: `isLocal_fZ`; `pull L (fZ χ x) = sqLoop χ
-(qSite L x)`, the Version 62 square loop at the projected site: `pull_fZ`;
-`fZ χ (x + v) = Tf v (fZ χ x)`: `fZ_add`), for **every** `L`, `β`, `χ`, `k`,
+U (x,1)⁻¹)` the elementary square at `x ∈ ℤ⁴` read through `χ`, `isLocal_fZ`
+gives locality on `sqZ x` with bound `1` for measurable group operations and
+measurable `χ` with `|χ| ≤ 1`. The identities `pull L (fZ χ x) = sqLoop χ
+(qSite L x)` (the Version 62 square loop, `pull_fZ`) and
+`fZ χ (x + v) = Tf v (fZ χ x)` (`fZ_add`) need no such bound or
+measurability. For **every** positive `L` and every `β`, `χ`, `k`,
 
 ```
 A_L (fZ χ 0 · fZ χ (k e₂)) − A_L (fZ χ 0) · A_L (fZ χ (k e₂)) = SquareCorrelation.c μm L β χ k
@@ -236,7 +243,8 @@ A_L (fZ χ 0 · fZ χ (k e₂)) − A_L (fZ χ 0) · A_L (fZ χ (k e₂)) = Squa
 
 (the product of the two squares on the **same** configuration, equal to the
 Stone 63 connected correlation `c_L(k)` at every `k`, `k = 0` included, where
-it is the finite-volume variance), and in the regime, for `k ≥ 1`,
+the expression is the finite-volume variance under the probability and
+integrability hypotheses). In the regime, for `k ≥ 1`,
 
 ```
 ω (fZ χ 0 · fZ χ (k e₂)) − ω (fZ χ 0) · ω (fZ χ (k e₂)) = cinf μm hβ mχ hχabs hsmall hk
@@ -299,20 +307,23 @@ HasSum (fun n => P (B_n)) (P (⋃ n, B_n))
 the tails `⋃_{i≥N} B_i` decrease to `∅`). The hypothesis is one finite
 support for the **whole** sequence; "for each `n` there is some `s_n`" does
 not supply it (a family of one-link cylinder events on an injective sequence
-of links has no common finite support, as the auditor's `U6A1_no_common_events`
+of links, testing the same measurable set separating two values, has no
+common finite support, as the auditor's `U6A1_no_common_events`
 shows; this does not disprove additivity for such a family and does not
 prove it — it is outside the theorem). A finite union of supports is covered
 when it fits in one `s`. No `MeasureTheory.Measure` on `Ω G` is constructed,
-no σ-algebra is identified, no extension to supports growing without bound
+and no extension to supports growing without bound
 is claimed.
 
 ### Hypotheses, exactly as elaborated
 
 | Hypothesis | Where | Meaning |
 |---|---|---|
-| `[Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G]`, `μm : Measure G`, `[SigmaFinite μm] [IsProbabilityMeasure μm]` | Results 22–25, 27–29, the functional identities under the regime, `restricted_g_eq` | the instances of the Version 50–51 theorems; the transport identity `restricted_g_eq` retains them and takes `β`, `χ` as explicit arguments without any analytic hypothesis; `ω`, `A_Tf`, `ω_Tf`, `A_smul`, `ω_congr`, `A_fZ_corr` need only `[Group G] [MeasurableSpace G]` and `μm` (with `[SigmaFinite μm]` where `A` or `ω` occur) |
-| `hβ : 0 ≤ β`, `hsmall : β ≤ 1/40000` | Results 22–25, 27–29, `ω_add`, `ω_smul`, `ω_nonneg`, `abs_ω_le`, `ω_mono` | the small-β regime of the Version 51 stability bound, applied once in each volume; `ω_const`/`ω_one` and `A_const` need `0 ≤ β` only |
-| `mχ : Measurable χ`, `hχabs : ∀ g, \|χ g\| ≤ 1` | the same | `χ : G → ℝ` bounded measurable; no character, Haar or invariance hypothesis; not required by `restricted_g_eq`, `A_Tf`, `ω_Tf`, `A_fZ_corr` |
+| `[Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G]`, `μm : Measure G`, `[SigmaFinite μm] [IsProbabilityMeasure μm]` | Results 22–25, 27–29, the functional identities under the regime, `restricted_g_eq` | the instances of the Version 50–51 theorems; the transport identity `restricted_g_eq` retains these instances and the support and window hypotheses for arbitrary `β`, `χ` |
+| `[Group G] [MeasurableSpace G]`, `μm : Measure G` | `A`, `Aseq`, `ω`, `P`, `A_smul`, `ω_congr`, `A_fZ_corr` | no `[SigmaFinite μm]` binder; retain `[NeZero L]` for a specified torus |
+| same, plus `[SigmaFinite μm]` | `A_Tf`, `ω_Tf`, `ω_fZ_translate` | no small-β, locality or convergence hypothesis; `A_Tf` also takes `[NeZero L]` |
+| `hβ : 0 ≤ β`, `hsmall : β ≤ 1/40000` | Results 22–25, 27–29, `ω_add`, `ω_smul`, `ω_nonneg`, `abs_ω_le`, `ω_mono` | the small-β regime of the Version 51 stability bound; `ω_const`, `ω_one`, `A_const`, `P_empty` and `P_univ` keep `0 ≤ β`, measurability and the bound on `χ`, but omit `hsmall` |
+| `mχ : Measurable χ`, `hχabs : ∀ g, \|χ g\| ≤ 1` | the analytic results above, including the constant identities | `χ : G → ℝ` bounded measurable; no character, Haar or invariance hypothesis; not required by `restricted_g_eq`, `A_Tf`, `ω_Tf`, `A_fZ_corr` |
 | `IsLocal f s C` | Results 22–25, the functional, `IsLocal.mono`, `IsLocal.Tf` | `f` measurable, `0 ≤ C`, `\|f\| ≤ C`, `f` depends only on the links of the finite set `s` |
 | `∀ l ∈ s, InBoxZ d l` | Results 22–25, 29 and the functional (for each support) | the origins of the links of `s` have all coordinates of absolute value `≤ d`; `exists_box` gives such a `d` for any finite `s`; two presentations `(s, C, d)` of one observable give two valid bounds and the same `ω f` |
 | `2(R + d) + 2 ≤ M` (and `M ≤ N` in Result 22) | Results 22, 24; the threshold of Results 23, 25 | the box `[0, 2(R+d)]⁴` fits the smaller torus with the seam margin `B + 2 ≤ M` of Stone 63; the recentred support has depth `≥ R + 1` |
@@ -321,12 +332,12 @@ is claimed.
 | `IsLocalEvent A s`, `Antitone`, `⋂ = ∅`, `Pairwise (Disjoint on Bs)` | Result 29 and the event lemmas | measurable events whose membership depends only on `s`; one `s` for the whole sequence in the two sequential statements |
 | `[NeZero L]` (`M`, `N`, `n + 1`) | where a finite volume occurs | the tori have positive extent; `Aseq` indexes the extents by `n + 1`, so every term is defined |
 
-Not required anywhere: injectivity of the periodization, an inclusion of one
+Not assumed: global injectivity of `qLink L`, an inclusion of one
 torus in the other, a cast through the seam, positivity of the restricted
 denominator or integrability as hypotheses of the transport identity, a Haar
 measure, a character, `MeasurableSingletonClass G` (used only in a one-link
-cylinder test outside the tree), minimality of the support, the existence of
-the limit as an assumption, or any infinite-volume object.
+cylinder test outside the tree), minimality of the support, a pre-existing
+limit measure or convergence of the means in the proof of existence.
 
 ## 2. The route, as formalized
 
@@ -500,7 +511,7 @@ correction `0bc42ed71118b24c5f4fa9423114f866cc89a2c1`, which replaced line 435 o
 | the seam before recentring | coordination's `seam_before` (executed by the constructor in `T64L_Projecoes`); auditor's `U1_cast_fails`, `U1_cast_recentred` | the cast `8 → 9` applied to the projection of `((−1,0,0,0), 0)` is **false**; after recentring by `R + d` it is exact (`castLink_jLink`): the reason for the recentring |
 | the recentred window | constructor's T2 (`d = 1`, `R = 2`, `B = 6`, `M = 8`, `N = 9`: origins `−1`, `+1` recentre to `2`, `4`; depth `3`; separation `3`; cast exact); auditor's U2 (`L = 10`, `R = d = 2`, a non-centred support with a negative extreme) | `sL_separated` and `castLink_jLink` on concrete data |
 | the smallest volume | constructor's T3 (`R = d = 0`, `M = 2`); `not_good_boxW` (the box window of Stone 63 is not `Good` when `L ≤ B + 1`) | `2(R+d)+2 = 2` is admissible; the seam margin `B + 2 ≤ L` is really used |
-| collapse at extent `1` | constructor's T4 (`qSite 1 z = qSite 1 z'`); Kimi errata §1b | every site reads the origin, directions are kept: the square becomes the character of a commutator, trivial in the abelian two-sign instance (hence `2 ≤ L` in `A_sign_zero`); no theorem depends on injectivity |
+| collapse at extent `1` | constructor's T4 (`qSite 1 z = qSite 1 z'`); Kimi errata §1b | every site reads the origin, directions are kept: the square reads `χ` of a commutator of two link values; in the two-sign instance this gives `signChar 1 = 1` (hence `2 ≤ L` in `A_sign_zero`); no global injectivity of `qLink L` is needed |
 | constants | constructor's T4 (`IsLocal (fun _ => c) ∅ \|c\|`, `A_1 c = c`); auditor's `A1_const_beta_one` | the empty support; `ω (const) = c` without the small-β bound, checked at `β = 1` |
 | two presentations of one observable | constructor's T5, T10c; `IsLocal.mono`; coordination's `compatible_observable`, `compatible_event`, `posed`, `project` (constructor's `two_liftings_same_limit`, `two_liftings_local`) | `s ⊆ t` gives two valid bounds and the same `ω f`; an observable of the coordinates on `s`, lifted to `Ω` directly or through the coordinates on `t ⊇ s` by projection, is one function with two local presentations, and both sequences converge to the same value |
 | linearity and translation | constructor's T6 (`ω (−2 f) = −2 ω f`; `ω (Tf (−1,2,−3,0) f) = ω f`; `fZ (−1,0,0,0) → fZ (1,0,0,0)`), `translate_support`, `translate_support_concrete`, `translate_reads_ahead`; auditor's U1 (`U1_Tf_support`, `U1_Tf_not_minus`, `A_Tf` re-derived for a mixed-sign vector from the two generator lemmas at `β = 7`) | a negative scalar; a translation crossing the origin; the translate reads at `l + v` and its support is the image under `+v`, never `−v` |
@@ -756,7 +767,7 @@ participate.
   form `2(R+d)+2`; the Version 62 parameter is used as it stands, with no
   optimality); the mechanism of `limUnder` (Mathlib's `Classical.epsilon`,
   read in the fixed Mathlib revision) and the structural instances retained
-  by `ω_Tf`, `ω_fZ_translate` and `restricted_g_eq`; the alcance of its
+  by `ω_Tf`, `ω_fZ_translate` and `restricted_g_eq`; the scope of its
   examples (a computed two-link model is not a theorem) and of the Version 62
   predicate (not a spectral statement). The hashes of the review and of the
   errata were measured by the coordination on reception.
@@ -795,5 +806,5 @@ the sessions not having consulted Zenodo. The Version 63 DOI is recorded as
 |---|---|
 | Version 61 (the most recent Zenodo record recorded as published) | commit `ecc2e892f86ee37575785ac92c654ff510534381` (merge of PR #49, the documentary consolidation of Stone 61), tag `zenodo-v61`, GitHub Release published on 2026-12-01 (`published_at` 2026-12-01T12:16:08Z, four assets), Zenodo version DOI [10.5281/zenodo.24659882](https://doi.org/10.5281/zenodo.24659882) published as informed by the coordinator and stated in the Release body (see `docs/stone62/RESULTS.md` §8 for the full record). The deposit contains Stones 52–61 |
 | Version 62 | commit `57893cf2d46ef7b8c58b569c0cdc87171638f3fa` (merge of PR #52), tag `zenodo-v62`, GitHub Release published by the coordinator on 2026-12-15 (`published_at` 2026-12-15T12:59:04Z, four assets), Zenodo version DOI [10.5281/zenodo.25234588](https://doi.org/10.5281/zenodo.25234588) **reserved** as informed by the coordinator and stated in the Release body, not confirmed as published by the documentary sessions (see `docs/stone63/RESULTS.md` §8). The snapshot contains Stones 52–62 and not Stones 63–64 |
-| Version 63 (the most recent GitHub Release) | commit `509d79a3b75317bcdf9a197994815d8401d08571` (merge of PR #55, the documentary correction after the consolidation of Stone 63 at `3f2e08f7…`, PR #54; Stone 63 itself integrated at `45951349…`, PR #53), tag **`zenodo-v63`** (simple tag → `509d79a3…`), **GitHub Release** [`zenodo-v63`](https://github.com/consensusframework/yang-mills-mass-gap/releases/tag/zenodo-v63) published by the coordinator on 2026-12-16 (`draft = false`, `published_at` 2026-12-16T20:17:27Z; read through the GitHub API by the publishing session of Stone 64, which had observed it as a draft earlier that day) with four assets (`yang-mills-mass-gap-zenodo-v63.zip`, 3,522,695 bytes; `RELEASE_NOTES_PEDRA63.md`, 24,463 bytes, as uploaded by the coordinator; `MANIFEST_v63.txt`, 51,401 bytes; `SHA256SUMS.txt`, 275 bytes; sizes as reported by the API, the snapshot and the manifest equal in size to those of the packaging delivery 63-RELEASE-PREP, the notes and the manifest as revised by the coordinator with the DOI; not a new comparison of downloaded bytes); **Zenodo** version DOI [10.5281/zenodo.25293498](https://doi.org/10.5281/zenodo.25293498) (concept DOI 10.5281/zenodo.17397622) cited in the Release and recorded as **reserved**, as informed by the coordinator — its publication on Zenodo was not confirmed by the materials of this consolidation and is not inferred from the Release. The snapshot contains Stones 52–63 and the committed dependency manifest, and not Stone 64 |
-| Stone 64 | **integrated** on `main` at `57fb4260…` (2026-12-16, PR #56), audited (QA1 2026-12-16, with its addendum A1), reviewed (Kimi, 2026-12-17 UTC+8, with its errata C1) and CI-verified (runs 539 and 540); the docstring of `IsLocal.Tf` corrected at `0bc42ed71118b24c5f4fa9423114f866cc89a2c1` (PR #57, runs 541 and 542); **publication state: no tag, no Release, no deposit and no reserved DOI of its own** (no `zenodo-v64` tag or Release exists at consolidation time, as read through the GitHub API; no Version 64 DOI has been communicated); Version 63 is the most recent GitHub Release and Version 61 the most recent Zenodo record recorded as published. Stone 64 is cited by its commits. A future Version 64, if deposited, will be packaged from the definitive documentary merge in a step of its own |
+| Version 63 (the most recent GitHub Release) | commit `509d79a3b75317bcdf9a197994815d8401d08571` (merge of PR #55, the documentary correction after the consolidation of Stone 63 at `3f2e08f7…`, PR #54; Stone 63 itself integrated at `45951349…`, PR #53), tag **`zenodo-v63`** (simple tag → `509d79a3…`), **GitHub Release** [`zenodo-v63`](https://github.com/consensusframework/yang-mills-mass-gap/releases/tag/zenodo-v63) published by the coordinator on 2026-12-16 (`draft = false`, `published_at` 2026-12-16T20:17:27Z; read through the GitHub API by the publishing session of Stone 64, which had observed it as a draft earlier that day) with four assets (`yang-mills-mass-gap-zenodo-v63.zip`, 3,522,695 bytes; `RELEASE_NOTES_PEDRA63.md`, 24,463 bytes, as uploaded by the coordinator; `MANIFEST_v63.txt`, 51,401 bytes; `SHA256SUMS.txt`, 275 bytes; sizes as reported by the API, the snapshot equal in size to the packaging delivery 63-RELEASE-PREP, the notes and manifest revised by the coordinator with the DOI (the original manifest was 51,361 bytes); not a new comparison of downloaded bytes); **Zenodo** version DOI [10.5281/zenodo.25293498](https://doi.org/10.5281/zenodo.25293498) (concept DOI 10.5281/zenodo.17397622) cited in the Release and recorded as **reserved**, as informed by the coordinator — its publication on Zenodo was not confirmed by the materials of this consolidation and is not inferred from the Release. The snapshot contains Stones 52–63 and the committed dependency manifest, and not Stone 64 |
+| Stone 64 | **integrated** on `main` at `57fb4260…` (2026-12-16, PR #56), audited (QA1 2026-12-16, with its addendum A1), reviewed (Kimi, 2026-12-17 UTC+8, with its errata C1) and CI-verified (runs 539 and 540); the docstring of `IsLocal.Tf` corrected at `0bc42ed71118b24c5f4fa9423114f866cc89a2c1` (PR #57, runs 541 and 542); **at consolidation on 2026-12-16: no tag or Release, no deposit or version DOI reported** (no `zenodo-v64` tag or Release exists at consolidation time, as read through the GitHub API; no Version 64 DOI has been communicated); Version 63 is the most recent GitHub Release and Version 61 the most recent Zenodo record recorded as published. Stone 64 is cited by its commits. A future Version 64, if deposited, will be packaged from the definitive documentary merge in a step of its own |

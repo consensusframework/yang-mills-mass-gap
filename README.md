@@ -58,7 +58,7 @@ sequence of means converges to a real number `ω(f)` with the same error at
 finite volume, and one threshold serves every observable once the model,
 the accuracy, the box radius, a bound on `|s|` and a bound on `C` are fixed.
 On that domain `ω` is linear, positive, normalized and invariant under every
-translation of `ℤ⁴`; for the elementary square it recovers the Stone 63
+translation of `ℤ⁴`; the covariance of two squares recovers the Stone 63
 limit `c∞(k)` for `k ≥ 1`; for measurable local events, the limit of the
 indicator means is finitely additive and countably additive for disjoint
 sequences on one common finite support.
@@ -122,7 +122,7 @@ problem.
 | Deposited | Version 54: tag `zenodo-v54` (→ commit `9358faa27b44ce24b3b9fe035cba94a68448e034`, the Stone 54 snapshot with its documentation; Stone 54 itself integrated at `9c0f6fde…`, PR #30), GitHub Release with four assets published by the coordinator on 2026-09-15, and Zenodo record DOI [10.5281/zenodo.22767474](https://doi.org/10.5281/zenodo.22767474) published on Zenodo on 2026-09-15 (confirmed by the coordinator and by a capture of the record page); it contains Stones 52–54 and not `Phase3/lake-manifest.json`, added afterwards by the maintenance commit, nor Stones 55–62 — see [`docs/stone54/RESULTS.md`](docs/stone54/RESULTS.md) |
 | Deposited | Version 52: tag `zenodo-v52` (→ commit `f4015c5c8e7376a924c3ec3ab3dc7c00097e6085`), DOI [10.5281/zenodo.22738731](https://doi.org/10.5281/zenodo.22738731), Zenodo record dated 2026-09-13 (the date displayed by Zenodo, per the captures received by the coordinator; earlier repository records gave 2026-09-14 as the date on which the deposit was confirmed here); it contains Stone 52 and not Stones 53–62 |
 | Deposited | Version 53: tag `zenodo-v53` (→ commit `571b83aadb53838eb8257c015b7c02d3e57d30ad`, the Stone 53 snapshot with its documentation), GitHub Release published by the coordinator; Zenodo record DOI [10.5281/zenodo.22750453](https://doi.org/10.5281/zenodo.22750453) published on 2026-09-14 (confirmed by the coordinator and by a capture of the record page; earlier repository records listed this DOI as reserved because its publication could not be verified from those sessions); it contains Stones 52–53 and not Stones 54–62 |
-| Integrated, not deposited | Stone 64: integrated on `main` at `57fb42602ba73ccb425b14e36aca25566dec8bf1` (PR #56, 2026-12-16; candidate `5c3ac0a7…`), audited (QA1 reproduction with its addendum A1; Kimi review by reading with its errata C1) and CI-verified (runs 539 and 540); the docstring of `IsLocal.Tf` corrected at `0bc42ed71118b24c5f4fa9423114f866cc89a2c1` (PR #57, runs 541 and 542; one comment line, no proof or type changed); no tag, Release, deposit or reserved DOI of its own — cite the commits. The snapshot of a future Version 64 will be the final documentary merge, not the scientific merge — see [`docs/stone64/RESULTS.md`](docs/stone64/RESULTS.md) |
+| Integrated, not deposited | Stone 64: integrated on `main` at `57fb42602ba73ccb425b14e36aca25566dec8bf1` (PR #56, 2026-12-16; candidate `5c3ac0a7…`), audited (QA1 reproduction with its addendum A1; Kimi review by reading with its errata C1) and CI-verified (runs 539 and 540); the docstring of `IsLocal.Tf` corrected at `0bc42ed71118b24c5f4fa9423114f866cc89a2c1` (PR #57, runs 541 and 542; one comment line, no proof or type changed); documentation merged in PR #58 at `6d8d3e74…` (runs 543 and 544). At consolidation (2026-12-16), no tag or Release existed and no deposit or version DOI had been reported. The snapshot of a future Version 64 will be the final documentary merge, not the scientific merge — see [`docs/stone64/RESULTS.md`](docs/stone64/RESULTS.md) |
 
 Detailed records: [`VERIFICATION_STATUS.md`](VERIFICATION_STATUS.md),
 [`RELEASE_NOTES_PEDRA51.md`](RELEASE_NOTES_PEDRA51.md),
@@ -190,9 +190,10 @@ own hypotheses: 14 imposes no restriction on `β`, 15 fixes `β = 0`, and
 16 uses the same regime as 1–13. Results 17–21 (Stone 63) use the regime of
 1–13 for their analytic bounds; the transport identity behind them holds for
 every `β` and `χ`. Results 22–29 (Stone 64) use the same regime for the
-comparison, the limit, the error and the event theorems; the transport
-identity and the translation identities behind them hold for every `β`, `χ`
-and observable. "Distance" is walk separation in the plaquette graph, not
+comparison, general limit, error and countable additivity. The transport
+identity holds for every `β` and `χ` under its support and window hypotheses.
+The translation identities hold for every `β`, `χ` and observable with the
+structural instances of Result 26. "Distance" is walk separation in the plaquette graph, not
 Euclidean distance.
 
 1. **Version 49 — cluster-expansion identity for the log partition function.**
@@ -763,7 +764,9 @@ Euclidean distance.
     in the box `[−d, d]⁴` (`IsLocal f s C`, `InBoxZ d`), and `A_L f` its
     Gibbs mean on the torus of extent `L` evaluated on the periodic
     extension of the configuration (`A μm L β χ f = gibbsExpectation (f ∘
-    per L)`, `per L U = U ∘ qLink L`; a projection, never an injection). For
+    per L)`, `per L U = U ∘ qLink L`). The link map `qLink L` can identify
+    distinct links. In contrast, the extension `per L` retains the whole
+    torus configuration: restrict it to one period to recover `U`. For
     `M ≤ N` and `2(R + d) + 2 ≤ M`, under `0 ≤ β ≤ 1/40000`, `χ` measurable
     with `|χ| ≤ 1` and the instances of the Version 50–51 theorems,
 
@@ -790,8 +793,8 @@ Euclidean distance.
     `exp(−(R+1)/2) ≤ 2/(R+3)` and Result 22 — and converges to
     `ω μm β χ f`, the unique limit of that sequence. `ω` is defined for
     **every** `f` by `limUnder` (a total definition); the convergence is a
-    theorem under these hypotheses, and `ω f` has no proved meaning outside
-    them.
+    theorem under these hypotheses. The definition alone does not imply
+    convergence. Some identities, including Result 26, hold more generally.
 
 24. **Stone 64 — the finite-volume error.**
     `LatticeGauge.LocalLimit.abs_A_sub_ω_le`: for `2(R + d) + 2 ≤ M`, under
@@ -822,7 +825,7 @@ Euclidean distance.
 
 26. **Stone 64 — translation invariance of the means and of the limit, for
     every vector of `ℤ⁴`.** `LatticeGauge.LocalLimit.A_Tf` and
-    `LatticeGauge.LocalLimit.ω_Tf`: with `(Tf v f) U = f (U ∘ (· + v))` the
+    `LatticeGauge.LocalLimit.ω_Tf`: with `(Tf v f) U = f (fun (z, i) => U (z + v, i))` the
     observable translated by `v ∈ ℤ⁴`, `A μm L β χ (Tf v f) = A μm L β χ f`
     and `ω μm β χ (Tf v f) = ω μm β χ f` for **every** `v`, `β`, `χ` and `f`,
     with only the structural instances of the statements (`Group`,
@@ -840,12 +843,13 @@ Euclidean distance.
 27. **Stone 64 — the Stone 63 covariance recovered.**
     `LatticeGauge.LocalLimit.ω_fZ_corr`, with `A_fZ_corr`
     (`Phase3/LatticeGauge/LocalSquareCorrelation.lean`): with `fZ χ x` the
-    elementary square at `x ∈ ℤ⁴` read through `χ` (local on its four links
-    with bound `1`; its pull-back is the Version 62 square loop at the
-    projected site), for every `L`, `β`, `χ` and `k`,
+    elementary square at `x ∈ ℤ⁴` read through `χ`, its pull-back is the
+    Version 62 square loop at the projected site. Locality with bound `1`
+    uses measurable group operations and measurable `χ` with `|χ| ≤ 1`.
+    The finite identity holds for every positive `L` and every `β`, `χ`, `k`:
     `A_L (fZ 0 · fZ (k e₂)) − A_L (fZ 0) · A_L (fZ (k e₂)) = c_L(k)`, the
     Stone 63 connected correlation (the product on the **same**
-    configuration; at `k = 0` the finite-volume variance), and in the regime,
+    configuration; at `k = 0` the finite-volume variance in the regime), and in the regime,
     for `k ≥ 1`, `ω (fZ 0 · fZ (k e₂)) − ω (fZ 0) · ω (fZ (k e₂)) = c∞(k)`,
     the Stone 63 limit `cinf`. The definition of `cinf` takes `1 ≤ k` and is
     not extended to `k = 0`. In the two-sign example at `β = 0`, `ω (fZ) = 0`
@@ -879,9 +883,9 @@ Euclidean distance.
     ```
 
     "For each `n` there is some `s_n`" does not supply the hypothesis: a
-    family of one-link cylinder events on an injective sequence of links has
-    no common finite support (an external test of QA1 proposed by the
-    coordination), and nothing is asserted about additivity for such a
+    family of one-link cylinder events testing the same measurable set
+    that separates two values has no common finite support when the link
+    sequence is injective (an external QA1 test proposed by the coordination), and nothing is asserted about additivity for such a
     family. Not asserted: a `MeasureTheory.Measure` on `Ω G`, an identification
     of σ-algebras, an infinite-volume Gibbs state or its uniqueness, a
     continuum limit, a spectral gap, any statement about `HasLatticeMassGap`.
@@ -1127,8 +1131,8 @@ the GitHub API; Zenodo version DOI
 the Release and recorded as **reserved**, as informed by the coordinator, not
 confirmed as published by the consolidating session, which did not consult
 Zenodo). Stone 64, integrated later at `57fb4260…` and corrected in one
-docstring at `0bc42ed…`, has no release or deposit of its own and no reserved
-DOI.
+docstring at `0bc42ed…`, had no release, reported deposit or communicated
+version DOI at the documentary consolidation (2026-12-16).
 Previous versions:
 Version 51 — [10.5281/zenodo.22305341](https://doi.org/10.5281/zenodo.22305341)
 (tag `zenodo-v51`); Version 50 — [10.5281/zenodo.22162464](https://doi.org/10.5281/zenodo.22162464)
@@ -1363,8 +1367,8 @@ published, cite Version 62 by its GitHub Release and commit. Version 63
 Zenodo DOI 10.5281/zenodo.25293498, recorded here as **reserved** as informed
 by the coordinator; until its Zenodo record is confirmed as published, cite
 Version 63 by its GitHub Release and commit. Stone 64 (integrated at commit
-`57fb4260…`, docstring corrected at `0bc42ed…`) has no deposit of its own and
-no reserved DOI: cite the commits. The Version 60 citation
+`57fb4260…`, docstring corrected at `0bc42ed…`) had no reported deposit or version
+DOI at consolidation (2026-12-16): cite the commits for that stage. The Version 60 citation
 (DOI [10.5281/zenodo.24466952](https://doi.org/10.5281/zenodo.24466952),
 published as confirmed by the coordinator), the Version 59 citation
 (DOI [10.5281/zenodo.23697327](https://doi.org/10.5281/zenodo.23697327),
