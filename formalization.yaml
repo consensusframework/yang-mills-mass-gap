@@ -364,7 +364,7 @@ project:
     proj s the restriction, cyl s S the cylinder, fill s x a section of
     proj s, base s A the base of a local event; w A = ENNReal.ofReal (P A)
     the Stone 64 weight; ν s the marginal of the window s
-    (Measure.ofMeasurable, ν s S = w (cyl s S)); q the covering cost (w on
+    (Measure.ofMeasurable, ν s S = w (cyl s S) for measurable S); q the covering cost (w on
     local events, ⊤ elsewhere), mstar = OuterMeasure.ofFunction q,
     lam = mstar.toMeasure the Carathéodory measure, defined for every G;
     Cover: every countable cover of Ω G by local events has total weight
@@ -384,7 +384,7 @@ project:
     regularity, the open cylinders covering the compact product because the
     decoder is total, a finite subcover pulled back to a finite cover by
     local events, finite subadditivity giving 1 ≤ W + ∑ δ < 1; neither G nor
-    the image of b compact; weights may be zero); (33) with Code G, exactly
+    the image of b is assumed compact; weights may be zero); (33) with Code G, exactly
     one probability measure on Ω G gives every local event its Stone 64 value
     (existsUnique_of_code; existence lam, uniqueness Mathlib's
     IsProjectiveLimit.unique; no Borel instance in its dependency closure);
@@ -409,7 +409,7 @@ project:
     Stone 63 limit cinf k (integral_muInf_fZ_corr), the Version 62 bound
     transferring by this equality; k = 0 not covered. Uniqueness is of the
     extension of all finite-window laws, not among Gibbs states; the
-    one-link laws do not determine it. No DLR equations, no Gibbs state in
+    one-link laws alone need not determine a joint law. No DLR equations, no Gibbs state in
     the DLR sense, no independence of boundary conditions, no gauge
     invariance of the measure, no continuum limit, no spectral gap, no new
     statement about HasLatticeMassGap; existence without a code or a
@@ -1084,7 +1084,7 @@ alignment:
       lean: "LatticeGauge.LocalLimit.Ext.isProjectiveMeasureFamily_ν"
       module: "Phase3/LatticeGauge/LocalWindowMarginals.lean"
       status: "proved"
-      note: "With G a group with measurable structure and measurable operations ([Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G]), μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], and hR : Regime β χ (the structure 0 ≤ β, Measurable χ, ∀ g, |χ g| ≤ 1, β ≤ 1/40000); Ω G := ZLink → G with Mathlib's product σ-algebra (nothing else constructed on it); Win G s := (i : s) → G for a finite set s of links, proj s := s.restrict, cyl s S := cylinder s S = proj s ⁻¹' S, fill s x the configuration equal to x on s and to 1 outside (proj s (fill s x) = x), base s A := fill s ⁻¹' A (A = cyl s (base s A) for A local on s); w μm β χ A := ENNReal.ofReal (P μm β χ A) the Stone 64 weight; ν μm hR s : Measure (Win G s) := Measure.ofMeasurable (fun S _ => w (cyl s S)) with ν s S = w (cyl s S) for measurable S (countable additivity on one window from hasSum_P_iUnion of Stone 64 passed to ℝ≥0∞, w_iUnion_same): each ν s is a probability measure (ν_isProbabilityMeasure) and for J ⊆ I, ν J = (ν I).map (Finset.restrict₂ hJI), that is IsProjectiveMeasureFamily (ν μm hR). Each ν s is the joint law of the window s, not a product of one-link laws; projectivity is compatibility under restriction. Companions: local events are exactly the measurable cylinders (loc_iff_mem_measurableCylinders), which generate the product σ-algebra (generateFrom_loc); ν s (base s A) = w A (ν_base): the weight of an event does not depend on the window through which it is read. Nothing is said yet about a measure on Ω G."
+      note: "With G a group with measurable structure and measurable operations ([Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G]), μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], and hR : Regime β χ (the structure 0 ≤ β, Measurable χ, ∀ g, |χ g| ≤ 1, β ≤ 1/40000); Ω G := ZLink → G with Mathlib's product σ-algebra; Win G s := (i : s) → G for a finite set s of links, proj s := s.restrict, cyl s S := cylinder s S = proj s ⁻¹' S, fill s x the configuration equal to x on s and to 1 outside (proj s (fill s x) = x), base s A := fill s ⁻¹' A (A = cyl s (base s A) for A local on s); w μm β χ A := ENNReal.ofReal (P μm β χ A) the Stone 64 weight; ν μm hR s : Measure (Win G s) := Measure.ofMeasurable (fun S _ => w (cyl s S)) with ν s S = w (cyl s S) for measurable S (countable additivity on one window from hasSum_P_iUnion of Stone 64 passed to ℝ≥0∞, w_iUnion_same): each ν s is a probability measure (ν_isProbabilityMeasure) and for J ⊆ I, ν J = (ν I).map (Finset.restrict₂ hJI), that is IsProjectiveMeasureFamily (ν μm hR). Each ν s is the joint law of the window s; independence of links is neither assumed nor ruled out; projectivity is compatibility under restriction. Companions: local events are exactly the measurable cylinders (loc_iff_mem_measurableCylinders), which generate the product σ-algebra (generateFrom_loc); ν s (base s A) = w A (ν_base): the weight of an event does not depend on the window through which it is read. Nothing is said yet about a measure on Ω G."
     - source: "Stone 65 — the covering criterion for the Carathéodory extension of the window laws (project source entry; integrated at commit d947cf40140bf0917a95efa8166fb162e266ab65 from the candidate 7beefe015f4cec81b0cb653385d5e12acacb77be; three comment lines corrected at e971784bf4a530aed3578d9367e078b8dd65e409; no release, reported deposit or communicated DOI at consolidation on 2026-12-18)"
       lean: "LatticeGauge.LocalLimit.Ext.cover_iff_exists_projectiveLimit"
       module: "Phase3/LatticeGauge/LocalMeasureExtension.lean"
@@ -1099,7 +1099,7 @@ alignment:
       lean: "LatticeGauge.LocalLimit.Ext.existsUnique_of_code"
       module: "Phase3/LatticeGauge/LocalInfiniteMeasure.lean"
       status: "proved"
-      note: "With G a group with measurable structure and measurable operations ([Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G]), μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], and hR : Regime β χ (the structure 0 ≤ β, Measurable χ, ∀ g, |χ g| ≤ 1, β ≤ 1/40000) and Code G: ∃! μ : Measure (Ω G), IsProbabilityMeasure μ ∧ ∀ (A : Set (Ω G)) (s : Finset ZLink), IsLocalEvent A s → μ A = ENNReal.ofReal (P μm β χ A). Existence: lam μm hR through cover_of_code and the criterion (hasLocalLaw_lam_of_code, isProjectiveLimit_lam_of_code). Uniqueness: HasLocalLaw μm β χ μ (μ A = w A on every local event) is equivalent to IsProjectiveLimit μ (ν μm hR) (hasLocalLaw_iff_isProjectiveLimit), and Mathlib's IsProjectiveLimit.unique gives HasLocalLaw.unique. No StandardBorelSpace instance enters this route (absent from the complete dependency closure, the auditor's a1_precisions.lean). Uniqueness is of the extension of all the finite-window laws; the one-link laws do not determine it (a pure Mathlib control of the auditor: two laws on Bool × Bool with the same one-coordinate marginals disagree on the equality event). Not a Gibbs state in the DLR sense, not a uniqueness among Gibbs states."
+      note: "With G a group with measurable structure and measurable operations ([Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G]), μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], and hR : Regime β χ (the structure 0 ≤ β, Measurable χ, ∀ g, |χ g| ≤ 1, β ≤ 1/40000) and Code G: ∃! μ : Measure (Ω G), IsProbabilityMeasure μ ∧ ∀ (A : Set (Ω G)) (s : Finset ZLink), IsLocalEvent A s → μ A = ENNReal.ofReal (P μm β χ A). Existence: lam μm hR through cover_of_code and the criterion (hasLocalLaw_lam_of_code, isProjectiveLimit_lam_of_code). Uniqueness: HasLocalLaw μm β χ μ (μ A = w A on every local event) is equivalent to IsProjectiveLimit μ (ν μm hR) (hasLocalLaw_iff_isProjectiveLimit), and Mathlib's IsProjectiveLimit.unique gives HasLocalLaw.unique. No StandardBorelSpace instance enters this route (absent from the complete dependency closure, the auditor's a1_precisions.lean). Uniqueness is of the extension of all the finite-window laws; one-link laws alone need not determine a joint law (a pure Mathlib control of the auditor: two laws on Bool × Bool with the same one-coordinate marginals disagree on the equality event). Not a Gibbs state in the DLR sense, not a uniqueness among Gibbs states."
     - source: "Stone 65 — existence and uniqueness of the infinite-lattice probability measure with the Stone 64 local laws for a standard Borel group (project source entry; integrated at commit d947cf40140bf0917a95efa8166fb162e266ab65 from the candidate 7beefe015f4cec81b0cb653385d5e12acacb77be; three comment lines corrected at e971784bf4a530aed3578d9367e078b8dd65e409; no release, reported deposit or communicated DOI at consolidation on 2026-12-18)"
       lean: "LatticeGauge.LocalLimit.Ext.existsUnique_measure"
       module: "Phase3/LatticeGauge/LocalInfiniteMeasure.lean"
