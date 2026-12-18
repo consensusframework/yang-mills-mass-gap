@@ -1,0 +1,50 @@
+# RELATÓRIO 65-P — integração científica da Pedra 65
+
+Instância construtora/publicadora (Claude Fable 5.1, ambiente Claude Code). Data: 2026-12-18 (UTC). Fita: `00_FITA_65-P.md` com `NOTA_COORDENACAO.md`, do transporte `PEDRA65_PARA_FABLE_65-P.zip` (956.892 bytes, SHA-256 `33611063ae9422017861ce6ec757e05ca6900c674cc0bba061d5bdd627b8f6ff`). Autorização expressa de Ju para a 65-P exclusivamente sobre C = `7beefe015f4cec81b0cb653385d5e12acacb77be`; sem D-1 nem consolidação documental. HARD STOP após a integração científica e a verificação de `main`.
+
+## 0. Etapa Zero (nenhuma escrita remota)
+
+- **Transporte** em pasta vazia fora de Git: CRC íntegro, caminhos seguros e distintos, `SHA256SUMS.txt` 22/22 com cobertura exata e sem auto-inclusão. `CUSTODIA.tsv` 14/14 (bytes e SHA-256 recalculados; os quatro hashes marcados "observado pela coordenação" não têm confirmação avulsa do emissor, e assim ficam registrados). Os seis arquivos de `CONSTRUCAO/` são byte-idênticos aos que entreguei (65-L e 65-L-C1).
+- **Leituras**: L + A-C1 + L-C1 (construtor), QA1 + A1 (auditor, mesma família, não cego, rebuild próprio 140/0, PASS NO ESCOPO global e por eixo, mantido no A1), K-ADV + C1 (Kimi, leitura sem Lean, PASS NO ESCOPO, MANTIDO na errata); todos sobre o mesmo C com pai único X. ZIPs internos 118/118, 79/79 e 33/33 sem auto-inclusão; cópias soltas iguais às internas (A-C1, bundle e diff na L; parecer, matrizes e diff reconstruído na QA1; adendo no A1). Precisões da nota registradas (§5).
+- **Controles externos** (Python 3.13, `-I -B`): `conferir_a1.py` **PASS** (14/14; cópias e diff; U8 38 + 4 + 13; precisões 4; o marcador `exit=0` não integra o prefixo); `conferir65.py pre` **PASS** (546: 135/0, 114 blocos, 853+3 saídas, 854 nomes; L e QA1: 140/0, 114 blocos, 1017+0 saídas, 1017 nomes). O log de referência `run546.log` (SHA-256 `7ec592e0…1d84`) é byte-idêntico à minha cópia do job 154227612972 do run 546. As três saídas dedicadas vêm do passo "Kernel certificates" do workflow (`.github/workflows/lean-ci.yml`, linhas 60–62).
+- **Remoto** (só leitura, clone isolado novo; destinos de fetch e push `https://github.com/consensusframework/yang-mills-mass-gap.git`, sem credencial exposta): `main` = X; PR #59 merged em X; run push 546 (id 50030766417) `success` em X; tag `zenodo-v64` → X e Release publicada (2026-12-17T11:48:24Z); `Zenodo-v60` com essa grafia; 20 tags; 0 PRs abertos; nenhuma branch `stone65*`; nenhuma tag ou Release v65. Ruleset 22341147 ativo: PR obrigatório, só `merge`, resolução de threads, check `build-phase3` obrigatório com política estrita, 0 aprovações exigidas; o endpoint de branch protection responde 403 à credencial da sessão (limitação registrada; evidência equivalente pelas regras efetivas).
+- **Bundle** em cópia limpa com X: `verify` OK, `list-heads` = C em `refs/heads/stone65`; `FETCH_HEAD` = C; pai único X; árvores raiz `10d83078…`, `Phase3` `816b73db…`, `LatticeGauge` `9fe44887…`, `.github` `657f1fd0…` iguais à tabela da fita; assinatura SSH presente, não autenticada. `git diff --abbrev=7 --no-ext-diff --no-textconv --binary X C` = 94.260 B, byte-idêntico ao avulso e ao `diff_reconstruido_65.patch` da QA1; +1.601/−1; seis caminhos (cinco novos 100644 + a linha de globs com os cinco nomes anexados ao fim); fontes iguais a `src/` da evidência L; 331 → 336 arquivos; 135 módulos anteriores intactos; Lean 4.15.0, manifesto `c376bbe9…1227`, 9 pins. Censo pelo método do README: 140 / 47.296 / 2.534 / 1.017; novos 393/303/247/290/367 linhas e 50/36/20/27/31. Sem `lake update` nem rebuild local.
+
+## 1. Integração
+
+| Passo | Valor |
+|---|---|
+| Reconfirmação pré-push | `main` = X, nenhuma `stone65` remota (2026-12-18T12:56:36Z) |
+| Push | só `C:refs/heads/stone65` (`push.followTags=false`, `--no-follow-tags`); `stone65` remota = C |
+| PR | **#60**, não-draft, `stone65` → `main`, título e corpo da fita (2026-12-18T12:56:39Z) |
+| Run do PR | **547** (id 50299846716), `pull_request`, checkout do merge provisório **G = `9c4a8ed771a6b4061dca3ee634e02f3691f94a43`** (pais X e C nessa ordem; árvore = árvore de C `10d83078…`; diff C→G vazio) |
+| Job | `build-phase3` id 155150811951; log bruto 308.548 bytes, SHA-256 `806a4d146d7574b6d850da4770eb1c5e65349c6e20d8a408a37624c5878f222b`; `git log -1 --format=%H` do job = G |
+| Conclusão / log | `success`; `conferir65.py ci LOG_PR G ANALISE_PR`: **PASS 140/0; 114 blocos; 1017+3 saídas, 1018 nomes** |
+| Reconfirmação pré-merge | 2026-12-18T13:09:56Z: destino conferido, PR #60 único e não-draft, base `main` = X, head da branch e do PR = C, `mergeable_state = clean`, check `build-phase3` `success` em C |
+| Merge | `merge_method=merge`, `sha=C` → **H = `d947cf40140bf0917a95efa8166fb162e266ab65`** |
+| Verificação de H | pais X e C nessa ordem; árvores raiz `10d83078…`, `Phase3` `816b73db…`, `LatticeGauge` `9fe44887…`, `.github` `657f1fd0…` = C; diff C→H vazio; `diff --abbrev=7 --no-ext-diff --no-textconv --binary X H` byte-idêntico ao anexo; merged 2026-12-18T13:09:59Z; committer GitHub (assinatura PGP do GitHub presente, não autenticada aqui) |
+| Run de `main` | **548** (id 50302043323), `push`, checkout `-B main refs/remotes/origin/main` com `git log -1` = H |
+| Job | `build-phase3` id 155158249589; log bruto 307.887 bytes, SHA-256 `a044316f4ffd42689d2231698e99b84781120f3078542804c78a292e5b1fa62a` |
+| Conclusão / log | `success`; `conferir65.py ci LOG_MAIN H ANALISE_MAIN`: **PASS 140/0; 114 blocos; 1017+3 saídas, 1018 nomes** |
+
+## 2. Nos dois jobs
+
+Leitura própria dos dois logs brutos (sem normalização além de ler os carimbos ISO UTC e ANSI; identidade do job e do objeto testado confirmada pelas linhas de checkout e `git log -1`): Lean 4.15.0 (`v4.15.0/lean-4.15.0-linux.tar.zst`); manifesto `c376bbe9…1227` impresso e `lake-manifest.json: OK` duas vezes; 9/9 revisões `nome @ sha`; **140 `Built` distintos do projeto, 0 `Replayed`, 0 erros de Lean** (as únicas linhas com `error:` são o eco dos comandos do workflow); **114 linhas `warning:` com caminho `LatticeGauge/`, 0 nos cinco módulos novos** (os demais avisos do log são das dependências replayed, separados); **1.020 saídas de axiomas** = 1.017 em arquivo (853 herdadas + 164 novas, 50/36/20/27/31) + 3 do passo dedicado (um nome adicional `logPartition_eq_tsum_unrooted` e duas repetições) = **1.018 nomes**; 164 novos com 142 triplas / 20 pares / 2 vazias; nenhum `sorryAx` em certidão (só no eco do teste do workflow e na sua mensagem de sucesso); **29/29 resultados principais do YAML da v64 com a tripla** (leitura própria consciente das listas multilinha); comparação por nome, módulo e linha, não por ordem global. `mapa.tsv` e `avisos.json` **byte-idênticos entre os dois jobs**; as 854 linhas do mapa do run 546 estão todas contidas no mapa novo (1.018 = 854 + 164) e `avisos.json` é idêntico ao do run 546.
+
+## 3. Estado final
+
+`main` = **H = `d947cf40140bf0917a95efa8166fb162e266ab65`**; `stone65` = C preservada; tags: 20, inclusive `zenodo-v64` → X e `Zenodo-v60` com essa grafia; nenhuma tag ou Release v65; Releases `zenodo-v64` e anteriores inalteradas; 0 PRs abertos (#60 merged); runs 547 e 548 `success`. Nenhuma outra escrita: sem segundo push, sem remoção de branch, sem alteração de regras, workflow ou documentos; D-1 e DOC não feitos.
+
+## 4. Precisões da nota, preservadas
+
+- As leis das janelas são leis **conjuntas**, limites da 64, não dados de um volume finito; a unicidade fixa todos os valores locais, não só as marginais de um elo. A união de eventos locais disjuntos com suportes variáveis é avaliada pela **medida**, não por `P`; nenhum valor numérico nem independência inferidos para ela; `cinf` só para `k ≥ 1`. Nenhuma DLR, unicidade de Gibbs, gap ou contínuo.
+- `muCorr` é um controle artificial da QA1 (proposto pela coordenação, executado pela QA1), não a lei de C; `A1_preserves_rectangle` é condicional e a hipótese de não fatoração não foi instanciada para `β > 0`. Reparo de elaboração em duas linhas (294–295) da tentativa 2, sem mexer nos alvos; os dois `sorryAx` do log falho não são provas. O prefixo das 38 saídas vale **retirando apenas a linha final `exit=0`** do log antigo; as 13 + 4 inspeções adicionais da QA1 não se somam às 164. O rastreador ampliado (34.549 constantes, 1.494 do projeto) não encontra `lam`, `mstar`, `muInf`, `HasLocalLaw`, `IsProjectiveLimit`, `StandardBorelSpace` ou `exists_code` no fecho de `cover_of_code`; "contains sorryAx: false" não é uso de `sorryAx`. A1 não repetiu o rebuild.
+- Kimi + C1: `proj ∘ fill` é a identidade da janela (`fill` inversa à direita); `r ∘ b` é a identidade (`r` inversa à esquerda); a subcobertura finita é dos abertos ampliados; data/fuso retificados pelo revisor (2026-12-18 UTC+8 = 2026-12-17 23:11 UTC). `HasLocalLaw.eq_w` "sem instância analítica adicional"; `HasLocalLaw.map_T` com `SigmaFinite μm` e sem `Regime`; `integral_eq_ω` assume uma solução.
+- Construtor + L-C1: leitor por índice global com dois `False` (268 posições na L, 76 na QA1-65), todas as 853 correspondendo por nome, módulo, linha e axiomas, ordem interna dos 54 módulos preservada; gerador histórico do mapa derivado não preservado; `tree=` no dirigido é X; a tentativa integral interrompida é só declaração.
+- Censos: sonda 248 = 164 + 73 + 11; 19 ocorrências de `StandardBorelSpace` em tipos (17 núcleo; nos testes uma exige e uma fornece); `muInf` não a exige; distinto das 19 listas vazias entre os 1.017 comandos.
+- **D-1 da coordenação** (comentários em `LocalMeasureExtension:31` e `LocalCoverCompactness:25, :202`) **pendente e não aplicado**; distinto do apontamento da QA1 sobre o README (DOC). O texto do README em H ainda reflete a v64; não editado.
+- Os PASS são dos autores (QA1 não cega, mesma família; Kimi sem Lean); a assinatura do commit não foi autenticada criptograficamente.
+
+## 5. Entregáveis
+
+`RELATORIO_65-P.md` (avulso) e `STONE65P_evidence.zip` (custódia dos insumos, reconstrução, controles e saídas, PR, refs antes/depois, regras, objetos, logs integrais dos dois jobs, mapas e comparações); bytes e SHA-256 na mensagem. HARD STOP: sem D-1, DOC, workflow, tag, Release, DOI, Zenodo ou Pedra 66.

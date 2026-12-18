@@ -39,6 +39,24 @@ each status). Stone 64 is later than the Version 63 snapshot and is not in it;
 it is cited by its commits. No version DOI for Stone 64 had been communicated to
 the consolidating session as of 2026-12-16.
 
+> **Note of 2026-12-18 (added by the Stone 65 consolidation).** The record
+> above describes the state at the Stone 64 consolidation (2026-12-16) and is
+> kept as written. Since then: the editorial correction of this record was
+> merged at `465911cca8bee600cb3a301a08a70068d2f22e0a` (PR #59), tagged
+> **`zenodo-v64`** and published as the GitHub Release **Version 64** by the
+> coordinator on 2026-12-17 (`published_at` 2026-12-17T11:48:24Z, four
+> assets, read through the GitHub API); the Zenodo version DOI
+> [10.5281/zenodo.25322874](https://doi.org/10.5281/zenodo.25322874) is cited
+> in that Release and recorded as **reserved**, not confirmed as published.
+> Stone 65 (integrated at `d947cf40140bf0917a95efa8166fb162e266ab65`, PR #60,
+> from the candidate `7beefe01…`; three comment lines corrected at
+> `e971784bf4a530aed3578d9367e078b8dd65e409`, PR #61) constructs, from the
+> finite-window laws of this stone and under its stated hypotheses, the
+> unique probability measure on the configuration space with those laws; the
+> sentences below saying that no measure on `Ω G` is constructed describe
+> Stone 64 alone and remain true of it. See
+> [`docs/stone65/RESULTS.md`](../stone65/RESULTS.md).
+
 > **Scope.** Everything below is a theorem about finite periodic
 > four-dimensional lattices and about limits of real numbers computed on
 > them, proved against the definitions of this repository. Stone 64 takes any
@@ -800,7 +818,9 @@ kept apart: the **GitHub** state was read through the GitHub API by the
 publishing and consolidating sessions; the **Zenodo** state is recorded as
 stated in the body of the GitHub Release and as informed by the coordinator,
 the sessions not having consulted Zenodo. The Version 63 DOI is recorded as
-**reserved**, not as a published deposit.
+**reserved**, not as a published deposit. The table describes the state at
+the Stone 64 consolidation (2026-12-16); the last row records, as added by the
+Stone 65 consolidation on 2026-12-18, the Version 64 Release that followed.
 
 | Step | Record |
 |---|---|
@@ -808,3 +828,4 @@ the sessions not having consulted Zenodo. The Version 63 DOI is recorded as
 | Version 62 | commit `57893cf2d46ef7b8c58b569c0cdc87171638f3fa` (merge of PR #52), tag `zenodo-v62`, GitHub Release published by the coordinator on 2026-12-15 (`published_at` 2026-12-15T12:59:04Z, four assets), Zenodo version DOI [10.5281/zenodo.25234588](https://doi.org/10.5281/zenodo.25234588) **reserved** as informed by the coordinator and stated in the Release body, not confirmed as published by the documentary sessions (see `docs/stone63/RESULTS.md` §8). The snapshot contains Stones 52–62 and not Stones 63–64 |
 | Version 63 (the most recent GitHub Release) | commit `509d79a3b75317bcdf9a197994815d8401d08571` (merge of PR #55, the documentary correction after the consolidation of Stone 63 at `3f2e08f7…`, PR #54; Stone 63 itself integrated at `45951349…`, PR #53), tag **`zenodo-v63`** (simple tag → `509d79a3…`), **GitHub Release** [`zenodo-v63`](https://github.com/consensusframework/yang-mills-mass-gap/releases/tag/zenodo-v63) published by the coordinator on 2026-12-16 (`draft = false`, `published_at` 2026-12-16T20:17:27Z; read through the GitHub API by the publishing session of Stone 64, which had observed it as a draft earlier that day) with four assets (`yang-mills-mass-gap-zenodo-v63.zip`, 3,522,695 bytes; `RELEASE_NOTES_PEDRA63.md`, 24,463 bytes, as uploaded by the coordinator; `MANIFEST_v63.txt`, 51,401 bytes; `SHA256SUMS.txt`, 275 bytes; sizes as reported by the API, the snapshot equal in size to the packaging delivery 63-RELEASE-PREP, the notes and manifest revised by the coordinator with the DOI (the original manifest was 51,361 bytes); not a new comparison of downloaded bytes); **Zenodo** version DOI [10.5281/zenodo.25293498](https://doi.org/10.5281/zenodo.25293498) (concept DOI 10.5281/zenodo.17397622) cited in the Release and recorded as **reserved**, as informed by the coordinator — its publication on Zenodo was not confirmed by the materials of this consolidation and is not inferred from the Release. The snapshot contains Stones 52–63 and the committed dependency manifest, and not Stone 64 |
 | Stone 64 | **integrated** on `main` at `57fb4260…` (2026-12-16, PR #56), audited (QA1 2026-12-16, with its addendum A1), reviewed (Kimi, 2026-12-17 UTC+8, with its errata C1) and CI-verified (runs 539 and 540); the docstring of `IsLocal.Tf` corrected at `0bc42ed71118b24c5f4fa9423114f866cc89a2c1` (PR #57, runs 541 and 542); **at consolidation on 2026-12-16: no tag or Release, no deposit or version DOI reported** (no `zenodo-v64` tag or Release exists at consolidation time, as read through the GitHub API; no Version 64 DOI has been communicated); Version 63 is the most recent GitHub Release and Version 61 the most recent Zenodo record recorded as published. Stone 64 is cited by its commits. A future Version 64, if deposited, will be packaged from the definitive documentary merge in a step of its own |
+| Version 64 (added 2026-12-18 by the Stone 65 consolidation) | commit `465911cca8bee600cb3a301a08a70068d2f22e0a` (merge of PR #59, the editorial correction after the consolidation of this stone at `6d8d3e74…`, PR #58), tag **`zenodo-v64`** (simple tag → `465911cc…`), **GitHub Release** [`zenodo-v64`](https://github.com/consensusframework/yang-mills-mass-gap/releases/tag/zenodo-v64) published by the coordinator on 2026-12-17 (`draft = false`, `published_at` 2026-12-17T11:48:24Z; read through the GitHub API by the Stone 65 construction, publishing and consolidating sessions) with four assets (`yang-mills-mass-gap-zenodo-v64.zip`, 4,038,246 bytes, digest `sha256:18047fc7…36e4`; `RELEASE_NOTES_PEDRA64.md`, 29,542 bytes, `1b067e87…fe63`; `MANIFEST_v64.txt`, 55,776 bytes, `35838b74…04a4`; `SHA256SUMS.txt`, 275 bytes, `710a2e8e…0de9`; sizes and digests as reported by the API, equal to those of the packaging delivery 64-RELEASE-PREP); **Zenodo** version DOI [10.5281/zenodo.25322874](https://doi.org/10.5281/zenodo.25322874) cited in the Release and recorded as **reserved**, as informed by the coordinator — not confirmed as published by the Stone 65 consolidation, which did not consult Zenodo. The snapshot contains Stones 52–64 and not Stone 65 (see `docs/stone65/RESULTS.md` §8) |
