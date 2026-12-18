@@ -395,14 +395,14 @@ tree.
 
 | Module | Lines | Declarations | README regex | `#print axioms` |
 |---|---:|---:|---:|---:|
-| `LocalWindowMarginals` (I) | 393 | 50 (33 `theorem`, 9 `def`, 3 `noncomputable def`, 3 `abbrev`, 1 `structure`, 1 `instance`) | 50 | 50 |
-| `LocalMeasureExtension` (II) | 303 | 36 (32 `theorem`, 2 `def`, 2 `noncomputable def`) | 36 | 36 |
-| `LocalCoverCompactness` (III) | 247 | 20 (13 `theorem`, 4 `def`, 1 `noncomputable def`, 1 `abbrev`, 1 `structure`, 1 `instance`; counting `exists_code` and `cover_of_standardBorel` among the theorems) | 20 | 20 |
+| `LocalWindowMarginals` (I) | 393 | 50 (40 `theorem`, 3 `def`, 2 `noncomputable def`, 3 `abbrev`, 1 `structure`, 1 `instance`) | 50 | 50 |
+| `LocalMeasureExtension` (II) | 303 | 36 (31 `theorem`, 2 `def`, 3 `noncomputable def`) | 36 | 36 |
+| `LocalCoverCompactness` (III) | 247 | 20 (12 `theorem`, 4 `def`, 1 `noncomputable def`, 1 `abbrev`, 1 `structure`, 1 `instance`; `exists_code` and `cover_of_standardBorel` are among the theorems) | 20 | 20 |
 | `LocalInfiniteMeasure` (IV) | 290 | 27 (24 `theorem`, 1 `def`, 1 `noncomputable def`, 1 `instance`) | 27 | 27 |
-| `LocalIntegralRepresentation` (V) | 367 | 31 (26 `theorem`, 2 `def`, 2 `noncomputable def`, 1 `abbrev` … see the matrix for the exact kinds) | 31 | 31 |
+| `LocalIntegralRepresentation` (V) | 367 | 31 (28 `theorem`, 1 `def`, 2 `noncomputable def`) | 31 | 31 |
 | total | 1,600 | 164 | 164 | 164 |
 
-The per-module kinds above are read from the sources; the authoritative
+The per-module kinds above are counted in the sources (one declaration keyword per line) and agree with the QA1 matrix; the authoritative
 per-declaration record (name, kind, file and line, printed type, axioms,
 audit modality) is the QA1 declaration matrix
 [`docs/audits/stone65/reports/65_QA1_DECLARATION_MATRIX.tsv`](../audits/stone65/reports/65_QA1_DECLARATION_MATRIX.tsv)
