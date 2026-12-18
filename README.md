@@ -930,16 +930,18 @@ Euclidean distance.
     corrected at `e971784…`, not deposited) — the window laws are a
     projective family.**
     `LatticeGauge.LocalLimit.Ext.isProjectiveMeasureFamily_ν`
-    (`Phase3/LatticeGauge/LocalWindowMarginals.lean`): with the group,
-    measure, `β` and `χ` hypotheses of Result 22 packed as `Regime β χ`
+    (`Phase3/LatticeGauge/LocalWindowMarginals.lean`): with the group and
+    measure hypotheses of Result 22 and the `β`, `χ` hypotheses packed as
+    `Regime β χ`
     (`0 ≤ β ≤ 1/40000`, `χ` measurable, `|χ| ≤ 1`), for every finite set `s`
     of links the window `Win G s = (i : s) → G` carries the probability
-    measure `ν s` with `ν s S = ENNReal.ofReal (P (cyl s S))`, the Stone 64
+    measure `ν s`. For measurable `S`, `ν s S = ENNReal.ofReal (P (cyl s S))`,
+    the Stone 64
     value of the cylinder event (`Measure.ofMeasurable`; countable additivity
     on one window is `hasSum_P_iUnion` passed to `ℝ≥0∞`), and for `J ⊆ I`,
     `ν J = (ν I).map (restrict₂)`: `IsProjectiveMeasureFamily (ν μm hR)`. Each
-    `ν s` is the joint law of the window, not a product of one-link laws;
-    local events are exactly the measurable cylinders, which generate the
+    `ν s` is the joint law of the window. No independence of the links is
+    assumed or ruled out. Local events are exactly the measurable cylinders, which generate the
     product σ-algebra, and the weight of an event does not depend on the
     window through which it is read (`ν_base`).
 

@@ -50,7 +50,7 @@ communicated to the consolidating session as of 2026-12-18.
 > events reading **one** common finite window. Stone 65 shows that these
 > finite-window data are the marginals of **exactly one probability measure
 > on the product σ-algebra of `Ω G = ZLink → G`**: the data of each finite
-> window form a joint probability law (not independent one-link laws), the
+> window form a joint probability law (independence is not assumed), the
 > family of these laws is projective, and under the Stone 64 regime
 > `0 ≤ β ≤ 1/40000`, `χ` measurable with `|χ| ≤ 1`, for a standard Borel
 > group `G` (or for any `G` with an explicit measurable code by binary
@@ -91,7 +91,7 @@ nor does it construct an infinite configuration by sampling.
 ### Setting, exactly as elaborated
 
 `Ω G := ZLink → G` with `ZLink = ZSite × Dir`, `ZSite = ℤ⁴`, and Mathlib's
-product measurable structure; nothing else is constructed on `Ω G`. The
+product measurable structure. The
 group `G` carries `[Group G] [MeasurableSpace G] [MeasurableMul₂ G]
 [MeasurableInv G]`; the base measure `μm : Measure G` carries
 `[SigmaFinite μm] [IsProbabilityMeasure μm]` wherever the statements say so.
@@ -109,7 +109,7 @@ cyl s S        = cylinder s S = proj s ⁻¹' S            (Mathlib's cylinder)
 fill s x       = fun l => if l ∈ s then x ⟨l, _⟩ else 1  a section of proj s (proj_fill : proj s (fill s x) = x)
 base s A       = fill s ⁻¹' A                           the base of a local event (eq_cyl_base : A = cyl s (base s A))
 w μm β χ A     = ENNReal.ofReal (P μm β χ A)            the Stone 64 weight, in ℝ≥0∞
-ν μm hR s      : Measure (Win G s),  ν s S = w (cyl s S) the marginal of the window s (Measure.ofMeasurable)
+ν μm hR s      : Measure (Win G s),  ν s S = w (cyl s S) for measurable S (ν_apply)
 Loc A          = ∃ s, IsLocalEvent A s
 q μm β χ A     = if Loc A then w A else ⊤               the covering cost (⊤ is a cost, not a probability)
 mstar μm hR    = OuterMeasure.ofFunction (q μm β χ)     the outer measure of the cost
@@ -433,10 +433,10 @@ the construction package and re-executed by the auditor):
 | the whole torus sequence and the finite-volume error | P2, P3 | `Aseq f → ∫ f ∂μ∞` (no box hypothesis in the statement); `\|A_M f − ∫ f ∂μ\| ≤ K64 C \|s\| · E R` under any local law, the Stone 64 bound with no extra factor |
 
 Limits of the stone, as stated by the modules and the audits: existence is
-proved under a measurable code or a standard Borel instance; without both,
+proved under a measurable code or a standard Borel instance; with neither,
 only the criterion of Result 31 remains and no impossibility is claimed.
-Uniqueness is of the extension of all local laws; the one-link laws do not
-determine it (T3). Translation invariance concerns the lattice translations;
+Uniqueness is of the extension of all local laws; one-link laws alone need not
+determine a joint law (T3). Translation invariance concerns the lattice translations;
 nothing about gauge transformations. The integral representation is for
 bounded measurable local observables; the covariance identity is for
 `k ≥ 1`. No DLR equations, no uniqueness of a Gibbs state, no independence
