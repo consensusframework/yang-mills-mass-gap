@@ -28,7 +28,7 @@ inequality about countable covers, without assuming that such a probability exis
 
 ## What is and is not claimed
 
-The existence question is reduced exactly to `Cover`; `Cover` is not assumed anywhere in this module and is proved in
+We construct `lam` without `Cover`. Five conditional lemmas assume `Cover`, which is proved in
 Stone 65 (III) under a measurable code or for a standard Borel group. `lam` is a measure on the product σ-algebra for
 every `G`; it is called a probability only under `Cover`. No Gibbs or DLR property, no uniqueness of a state, no
 spectral gap, no continuum limit.
