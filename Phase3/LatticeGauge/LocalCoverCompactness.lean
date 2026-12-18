@@ -22,7 +22,7 @@ windows and no limit measure is available yet?
   `ρ (O n) < w (A n) + δ n` (outer regularity of a finite measure on a metrizable space); the open cylinders cover the
   compact product `ZLink → Bits` because `r` is total; a finite subcover pulled back through `b` is a finite cover of
   `Ω G` by local events of total weight below `1`, contradicting the finite subadditivity of Stone 65 (II).
-* `isProjectiveLimit_lam_of_code`. **`exists_code`**: a standard Borel space has a code (Mathlib's countable
+* `isProjectiveLimit_lam_of_code`. **`exists_code`**: a nonempty standard Borel space has a code (Mathlib's countable
   separation and `Function.extend`); **`cover_of_standardBorel`**: for `[StandardBorelSpace G]`, `Cover` holds.
 
 ## What is and is not claimed
@@ -199,7 +199,7 @@ end CoverOfCode
 section StandardBorel
 variable {G : Type*} [MeasurableSpace G]
 
-/-- A code for a standard Borel space, from Mathlib's countable separation (the prototype
+/-- A code for a nonempty standard Borel space, from Mathlib's countable separation (the prototype
 `C1_Cantor.code` of the coordination, kept as a construction). -/
 theorem exists_code [StandardBorelSpace G] (g₀ : G) : Nonempty (Code G) := by
   classical
