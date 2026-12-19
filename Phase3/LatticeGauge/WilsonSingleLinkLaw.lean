@@ -439,7 +439,7 @@ theorem integral_mul_eq_integral_mul_K (hR : Regime β χ) {μ : Measure (Ω G)}
   exact K_mul_left μm ℓ hr' f U
 
 /-- **Events.** For local events `A` and an exterior local event `B` (not reading `ℓ`):
-`μ (A ∩ B) = ofReal (∫ 1_B · K ℓ 1_A dμ)`. -/
+`(μ (A ∩ B)).toReal = ∫ U, ind B U * K μm β χ ℓ (ind A) U ∂μ`. -/
 theorem measure_inter_eq_integral_K (hR : Regime β χ) {μ : Measure (Ω G)} (hμ : HasLocalLaw μm β χ μ)
     (ℓ : ZLink) {A B : Set (Ω G)} {s t : Finset ZLink} (hA : IsLocalEvent A s) (hB : IsLocalEvent B t)
     (hℓt : ℓ ∉ t) :
