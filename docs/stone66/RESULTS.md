@@ -37,8 +37,8 @@ on Zenodo; the most recent Zenodo record recorded as published is Version 61,
 DOI [10.5281/zenodo.24659882](https://doi.org/10.5281/zenodo.24659882);
 concept DOI 10.5281/zenodo.17397622 of all versions; see §8 for the source of
 each status). Stone 66 is later than the Version 65 snapshot and is not in
-it; it is cited by its commits. No version DOI for a Version 66 had been
-communicated at consolidation, and none is listed here.
+it; it is cited by its commits. The coordination had reserved a Version 66 DOI; it was not part of the
+consolidation package. The identifier belongs in the external release materials.
 
 The audits and the review examined the candidate `74a4ed73…`: the QA1
 reproduction by execution with its addendum A1, and the adversarial review
@@ -98,7 +98,7 @@ API (`LatticeGauge.LocalIntegralRepresentation`, `LocalGeometry`,
   1 − χ (word p U)`, `0 ≤ h ≤ 2` when `|χ| ≤ 1`; `incident ℓ` the explicit
   six-element finset of admissible faces whose four links contain `ℓ`
   (`mem_incident`, `card_incident`); `star ℓ` their links; `Hloc χ ℓ U =
-  ∑_{p ∈ incident ℓ} h χ p U`, `0 ≤ Hloc ≤ 12`; `toTorus L` the projection of
+  ∑_{p ∈ incident ℓ} h χ p U`, `0 ≤ Hloc ≤ 12` when `|χ| ≤ 1`; `toTorus L` the projection of
   a face to the torus of side `L`.
 - Replacement (module II, `WilsonProductResampling`): `updF e U g` replaces
   the coordinates in the range of `e : ι → X` by `g : ι → G` and keeps the
@@ -126,8 +126,9 @@ API (`LatticeGauge.LocalIntegralRepresentation`, `LocalGeometry`,
   product σ-algebra.
 
 `Regime β χ` is the structure `0 ≤ β`, `Measurable χ`, `|χ| ≤ 1`, `β ≤
-1/40000` (Stone 65). `HasLocalLaw μm β χ μ` says `μ A = ENNReal.ofReal (P A)`
-on every local event `A`. The structural instances (`[Group G]
+1/40000` (Stone 65). `HasLocalLaw μm β χ μ` says `μ A = ENNReal.ofReal (LocalLimit.P μm β χ A)`
+on every local event `A`. This event functional is distinct from the replacement
+operator `W66.P`. The structural instances (`[Group G]
 [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G]`, `μm : Measure G`
 with `[SigmaFinite μm] [IsProbabilityMeasure μm]`) are separate hypotheses
 and vary from lemma to lemma; `Regime` is not a hypothesis of module I, and
@@ -147,10 +148,12 @@ plaquette for every `L` (`word_per`), and the other local actions cancel
 `χ`, no measure. The action is global; its increment is local.
 
 **Result 40 — product resampling (`measurePreserving_updF`, module II).**
-For finite `X`, finite `ι`, injective `e : ι → X` and σ-finite `μm`, `(V, g)
+For finite `X`, finite `ι`, injective `e : ι → X` and a σ-finite probability
+measure `μm` on a measurable space `G`, `(V, g)
 ↦ updF e V g` carries `(Measure.pi fun _ : X => μm).prod (piLaw μm ι)` to
 `Measure.pi fun _ : X => μm`; hence `integral_updF`. On the infinite lattice,
-`P μm e` is measurable, bounded by the bound of `f`, linear, monotone,
+on bounded measurable functions, `P μm e` preserves measurability and the
+bound of `f`, is linear and monotone,
 preserves constants, pulls out factors not reading the replaced links
 (`P_mul_left`) and is local on `s.filter (· ∉ range e)` when `f` is local on
 `s` (`isLocal_P`, a sufficient support). The window coincidence
@@ -208,7 +211,8 @@ V = HΛ χ e (per …) − HΛ χ e (per L V)`; `image_toTorus_FΛ`,
 `toTorus_injOn_FΛ` (the faces of `FΛ` reach the bases `x − e_j`, hence `2d +
 3` and not `2d + 1`; `inBoxZ_sub_e`). Injectivity of `e` is not needed by
 this lemma. The threshold is sufficient; no optimality is claimed. For
-`two`: `card_FΛ_two = 11`, `Hloc_add_Hloc_two`.
+`two`: `card_FΛ_two = 11`, `Hloc_add_Hloc_two`. The separate bounds
+`0 ≤ HΛ ≤ 12 · |ι|` use `|χ| ≤ 1` (`HΛ_nonneg`, `HΛ_le`).
 
 **Result 45 — the block law (`integral_eq_integral_KΛ`, module V).** With
 the hypotheses of Result 41, finite `ι`, injective `e` and `IsLocal f s C`:
@@ -224,8 +228,7 @@ every `U`, `ker μm β χ e U` is a probability measure; a theorem used by
 e U) = KΛ e f U` for measurable `f`, an identity of Bochner integrals, no
 integrability claimed), `ker_apply_eq`.
 
-**Result 47 — invariance (`bind_ker_eq`, module VI).** With the hypotheses
-of Result 45: `μ.bind (ker μm β χ e) = μ`. `hasLocalLaw_bind_ker` gives the
+**Result 47 — invariance (`bind_ker_eq`, module VI).** With `Regime`, `HasLocalLaw` and an injective finite block: `μ.bind (ker μm β χ e) = μ`. `hasLocalLaw_bind_ker` gives the
 local laws of the bound measure from Result 45 on indicators; the uniqueness
 of Stone 65 (`HasLocalLaw.unique`) gives the equality. `measure_eq_lintegral_ker`:
 `μ B = ∫⁻ U, ker e U B ∂μ` for every measurable `B`.
@@ -238,7 +241,7 @@ for `E` exterior. The printed type does not show the σ-algebra; the source
 has `Measurable[extσ e]`.
 
 **Result 49 — the DLR identity (`measure_inter_eq_lintegral_ker`, module
-VI).** With the hypotheses of Result 45, for every `E` with
+VI).** With `Regime`, `HasLocalLaw` and an injective finite block, for every `E` with
 `MeasurableSet[extσ e] E` and every measurable `B`: `μ (E ∩ B) = ∫⁻ U in E,
 ker μm β χ e U B ∂μ`. `E` and `B` are not interchangeable; `B` is any
 measurable event; the Stone 65 measure satisfies the identity for every
@@ -256,14 +259,14 @@ construction.
 
 | Hypothesis | Where it enters | Where it does not |
 |---|---|---|
-| `[Group G]` | everywhere (`word`, `Hloc`, `updF` on `G`) | — |
-| `[MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G]` | `measurable_word`, `measurable_Hloc`, `measurable_P`, everything from module II on | module I's combinatorics and `wilsonAction_update_sub` |
-| `μm : Measure G`, `[SigmaFinite μm]`, `[IsProbabilityMeasure μm]` | `piLaw`, `P`, `K`, `KΛ`, `ker` | module I |
-| `Regime β χ` (`0 ≤ β ≤ 1/40000`, `Measurable χ`, `|χ| ≤ 1`) | `Z_pos`, `A_aW_mul_eq`, Results 41, 45, 46, 47, 49, 50 | Results 39, 40, 44 (every `β`, `χ`); Result 48 needs only `Measurable χ` |
+| `[Group G]` | Wilson words, energies and theorems 39 and 41–50 (specialized to signs in 42–43) | `updF` and Result 40 |
+| Measurable structure on `G` | Result 40 needs `[MeasurableSpace G]`; Results 41, 45–50 also use measurable multiplication and inversion, as does the sign model | the increment identities 39 and 44 |
+| `μm : Measure G`, `[SigmaFinite μm]`, `[IsProbabilityMeasure μm]` | Result 40, the Wilson integral and kernel results and consistency (the sign model fixes its base law) | the algebraic identities 39 and 44; the definition of `piLaw` does not itself require normalization |
+| `Regime β χ` | Results 41, 45, 46, 47, 49, 50; Results 42–43 use positive β up to 1/40000 in the sign model | Results 39, 40, 44; Result 48 requires measurability of χ, not the full regime |
 | `HasLocalLaw μm β χ μ` | Results 41, 42, 43, 45, 47, 49 | Results 39, 40, 44, 46, 48, 50 |
-| injectivity of the block | Results 40, 45, 47, 49, 50 | Results 44, 46 |
-| `2 ≤ L`, `2d + 1 ≤ L`, `2(d + 1) + 1 ≤ L` | the finite-volume identities only (Results 39, 40, 41, 44, 45) | the identities under `μ` (no torus) |
-| `[StandardBorelSpace G]` / `Code G` | the specializations to `muInf` / `lam` only | every identity for a given `μ` with the local law |
+| injectivity of the family | Results 40, 45, 47, 49, 50 | Results 44, 46, 48 |
+| torus side `L` | `2 ≤ L` in 39, `2d + 3 ≤ L` in 44; `2d + 1 ≤ L` for the auxiliary window coincidence | no side-length parameter in 40 or in the limiting identities |
+| `[StandardBorelSpace G]` / `Code G` | specializations to the Stone 65 measures `muInf` / `lam` | the identities for a given `μ` with the local law |
 | the sign model (`ℤˣ`, `signLaw`, `signChar`) | module IV only (Results 42, 43) | modules I–III, V, VI |
 
 ## 2. The route, as formalized
@@ -371,15 +374,15 @@ verified unchanged by the constructor's probe.
   block in `L = 4`); the reviewer's arithmetic in Python. None of these is a
   theorem of the repository.
 - **Limits of the model (as stated by the auditors and the coordination):**
-  everything is conditioned on `Regime`; the identities are for measures
-  with the Stone 65 local laws; the sign model is a witness, not a general
+  the Wilson DLR conclusion assumes `Regime` and the prescribed local laws;
+  the individual hypotheses vary as in §1. The sign model is a witness, not a general
   statement; no uniqueness among DLR solutions, no independence of boundary
   conditions, no mixing or forgetting rate, no dynamics, no gauge statement,
   no spectral gap, no continuum limit; `HasLatticeMassGap` unchanged
   (`not-formalized`); the Stone 62 periodic obstruction unchanged; the
-  thresholds `2 ≤ L`, `2d + 1 ≤ L`, `2d + 3 ≤ L` are sufficient, not
-  optimal, and the reviewers' external arguments (`2d + 2` for distinct
-  bases, the `S₃` examples) are not theorems of Stone 66.
+  the side-length thresholds are sufficient, with no claim of optimality.
+  The coordination's `2d + 2` argument for distinct bases (checked by Kimi)
+  and the external `S₃` examples are not theorems of Stone 66.
 
 ## 5. Kernel certificates, CI and the comment correction
 
@@ -445,9 +448,10 @@ the Mathlib cache, 9 external `Built` lines and no external replay); 0
 errors; 114 warning blocks, all in `LatticeGauge/`, none in the six new
 modules, none from dependencies, identical as a multiset to the QA1-65
 baseline and to the Version 65 CI (run 555); 1,292 axiom outputs, 1,290
-names, all admissible, no `sorryAx`; the certificate maps and the warning
-multisets of the four runs identical to each other and to the QA1 and
-constructor clean builds. The logs of runs 556 and 557 are preserved in
+names, all admissible, no `sorryAx`. All four CI maps coincide. Restricted
+to the 1,289 in-file names, they agree with the QA1 and constructor clean
+builds; the three extra outputs are specific to CI. The project warning
+multisets agree throughout. The logs of runs 556 and 557 are preserved in
 `docs/audits/stone66/packages/STONE66P_evidence.zip`; the logs of the
 comment-correction runs are in the constructor's D-1 package, cited by the
 consolidation record and not in the tree.
@@ -557,8 +561,9 @@ not participate.
   (`66_QA1_DECLARATION_MATRIX.tsv`; of the 125, 111 by a dependency tracer
   and 14 by positive examples). Highlights: the eleven faces of `two` and the
   weight identity `bW(two 0) · bW(two 1) = bΛ two · exp (−β · h(shared
-  face))`, showing that for `β > 0` the block weight is not the product of
-  the single-link weights; the sign of the exponent (`aW = exp (+β · Hloc)`)
+  face))` and an explicit sign configuration `U1` with shared-face energy
+  2, for which the unnormalized weights differ at `β > 0` (`V5_not_product`);
+  this is not a comparison of normalized laws; the sign of the exponent (`aW = exp (+β · Hloc)`)
   re-derived, the wrong sign failing; `Z` bounds re-derived; `K` fixing
   exterior functions and idempotent; the two masses and the normalization of
   the sign model re-derived; a block in the box `d = 1` with two distinct
@@ -606,8 +611,8 @@ not participate.
   absorption), a matrix of the dangerous alternatives tried and where each
   is blocked (a non-injective block; the wrong sign of the exponent; faces
   counted twice; `E` only globally measurable), and an optional challenge:
-  with `E` only globally measurable the DLR identity fails in the Version 65
-  measure of the sign model by at least about a quarter of mass. No question
+  a particular non-exterior `E` violates the identity for the Version 65
+  sign measure (see the corrected lower bound below). No question
   of merit; the overstatements of the headers read as "do not claim" rather
   than "deny". Verdict `PASS NO ESCOPO`. One errata (C1, same instance,
   prompted by the coordination's tape, issued 2026-12-20 about 00:40 UTC)
@@ -638,8 +643,7 @@ not participate.
   the two certificate maps and warning multisets byte-identical). The
   posted body of PR #64 differs from the file prepared by the coordination
   only by an attribution footer appended on publication. The Release
-  `zenodo-v65` was published (2026-12-18T20:26:43Z) before the construction
-  began and is the base of this stone.
+  `zenodo-v65` was published (2026-12-18T20:26:43Z) before the 66-L build. Its snapshot is the base of Stone 66.
 - **GPT Astra / Can** — scientific architecture and review: the tapes 66-A
   (feasibility: the question, the route from the torus increment to the
   measure, the controls C0–C2 and the Python control of the sign model),
@@ -665,5 +669,5 @@ Version 65 DOI is recorded as **reserved**, not as a published deposit.
 |---|---|
 | Version 61 (the most recent Zenodo record recorded as published) | commit `ecc2e892f86ee37575785ac92c654ff510534381` (merge of PR #49), tag `zenodo-v61`, GitHub Release published on 2026-12-01 (`published_at` 2026-12-01T12:16:08Z, four assets), Zenodo version DOI [10.5281/zenodo.24659882](https://doi.org/10.5281/zenodo.24659882) published as informed by the coordinator and stated in the Release body (see `docs/stone62/RESULTS.md` §8). The deposit contains Stones 52–61 |
 | Versions 62, 63 and 64 | tags `zenodo-v62` (→ `57893cf2…`, Release of 2026-12-15, DOI 10.5281/zenodo.25234588 reserved), `zenodo-v63` (→ `509d79a3…`, Release of 2026-12-16, DOI 10.5281/zenodo.25293498 reserved) and `zenodo-v64` (→ `465911cc…`, Release of 2026-12-17, DOI 10.5281/zenodo.25322874 reserved), each with four assets, as recorded in `docs/stone65/RESULTS.md` §8 |
-| Version 65 (the most recent GitHub Release) | commit `eb0a3d86b65997e0971ceb4255003e9e7c29ba49` (merge of PR #63, the editorial correction after the consolidation of Stone 65 at `5f488d0b…`, PR #62; Stone 65 itself integrated at `d947cf40…`, PR #60, and corrected in three comment lines at `e971784b…`, PR #61), tag **`zenodo-v65`** (simple tag → `eb0a3d86…`), **GitHub Release** [`zenodo-v65`](https://github.com/consensusframework/yang-mills-mass-gap/releases/tag/zenodo-v65) published by the coordinator on 2026-12-18 (`draft = false`, `published_at` 2026-12-18T20:26:43Z; read through the GitHub API by the Stone 66 construction, publication and consolidation sessions) with four assets (`yang-mills-mass-gap-zenodo-v65.zip`, 4,600,806 bytes, digest `sha256:0ae2cd1b…997d`; `RELEASE_NOTES_PEDRA65.md`, 31,102 bytes, `f52cb845…2c27`, as revised by the coordinator with the DOI after the original packaging; `MANIFEST_v65.txt`, 59,432 bytes, `9a0f0796…e9a4`; `SHA256SUMS.txt`, 275 bytes, `11359b9c…5c9d`, updated with the notes; sizes and digests as reported by the API); **Zenodo** version DOI [10.5281/zenodo.25392041](https://doi.org/10.5281/zenodo.25392041) (concept DOI 10.5281/zenodo.17397622) cited in the release notes asset as reserved and recorded as **reserved**, as informed by the coordinator on 2026-12-18 — its publication on Zenodo was not confirmed by the materials of this consolidation and is not inferred from the Release. The snapshot contains Stones 52–65 and the committed dependency manifest, and not Stone 66 |
-| Stone 66 | **integrated** on `main` at `04dd3f2b…` (2026-12-19, PR #64, from the audited candidate `74a4ed73…`), audited (QA1 2026-12-19 with its addendum A1), reviewed (Kimi, 2026-12-19 about 14:20 UTC, by reading, with its errata C1 of 2026-12-20 about 00:40 UTC) and CI-verified (runs 556 and 557); one docstring line corrected at `2366e4dda7ef3be1e005ad18ee0463e62a3c0a2c` (PR #65, runs 558 and 559); **at consolidation on 2026-12-19: no tag or Release, no deposit or version DOI reported** (no `zenodo-v66` tag or Release exists at consolidation time, as read through the GitHub API; no Version 66 DOI has been communicated); Version 65 is the most recent GitHub Release and Version 61 the most recent Zenodo record recorded as published. Stone 66 is cited by its commits. A future Version 66, if deposited, will be packaged from the definitive documentary merge in a step of its own |
+| Version 65 (the most recent GitHub Release) | commit `eb0a3d86b65997e0971ceb4255003e9e7c29ba49` (merge of PR #63, the editorial correction after the consolidation of Stone 65 at `5f488d0b…`, PR #62; Stone 65 itself integrated at `d947cf40…`, PR #60, and corrected in three comment lines at `e971784b…`, PR #61), tag **`zenodo-v65`** (simple tag → `eb0a3d86…`), **GitHub Release** [`zenodo-v65`](https://github.com/consensusframework/yang-mills-mass-gap/releases/tag/zenodo-v65) published by the coordinator on 2026-12-18 (`draft = false`, `published_at` 2026-12-18T20:26:43Z; read through the GitHub API by the Stone 66 construction, publication and consolidation sessions) with four assets (`yang-mills-mass-gap-zenodo-v65.zip`, 4,600,806 bytes, digest `sha256:0ae2cd1b…997d`; `RELEASE_NOTES_PEDRA65.md`, 31,102 bytes, `f52cb845…2c27`, in the final editorial revision by the coordinator; the reserved DOI was already present in the preliminary notes; `MANIFEST_v65.txt`, 59,432 bytes, `9a0f0796…e9a4`; `SHA256SUMS.txt`, 275 bytes, `11359b9c…5c9d`, updated with the notes; sizes and digests as reported by the API); **Zenodo** version DOI [10.5281/zenodo.25392041](https://doi.org/10.5281/zenodo.25392041) (concept DOI 10.5281/zenodo.17397622) cited in the release notes asset as reserved and recorded as **reserved**, as informed by the coordinator on 2026-12-18 — its publication on Zenodo was not confirmed by the materials of this consolidation and is not inferred from the Release. The snapshot contains Stones 52–65 and the committed dependency manifest, and not Stone 66 |
+| Stone 66 | **integrated** on `main` at `04dd3f2b…` (2026-12-19, PR #64, from the audited candidate `74a4ed73…`), audited (QA1 2026-12-19 with its addendum A1), reviewed (Kimi, 2026-12-19 about 14:20 UTC, by reading, with its errata C1 of 2026-12-20 about 00:40 UTC) and CI-verified (runs 556 and 557); one docstring line corrected at `2366e4dda7ef3be1e005ad18ee0463e62a3c0a2c` (PR #65, runs 558 and 559); **at consolidation on 2026-12-19: no tag or Release, no published deposit confirmed** (no `zenodo-v66` tag or Release exists at consolidation time, as read through the GitHub API; the reserved Version 66 DOI was not in the consolidation package); Version 65 is the most recent GitHub Release and Version 61 the most recent Zenodo record recorded as published. Stone 66 is cited by its commits. The documentary merge was `6e3ae9925a9d031e9dc54370ae593d071061d1d1` ([PR #66](https://github.com/consensusframework/yang-mills-mass-gap/pull/66), runs 560 and 561); the release snapshot is a separate step |
