@@ -421,8 +421,8 @@ project:
     04dd3f2b2911fc7c161145b548f45f7f9ba27fc4, PR #64, from the audited
     candidate 74a4ed7325f6dee9fdf504b55064fd99360def15; one docstring line
     corrected at 2366e4dda7ef3be1e005ad18ee0463e62a3c0a2c, PR #65, no proof,
-    type or command changed; no release, reported deposit or communicated DOI
-    at consolidation on 2026-12-19) — six modules in the namespace
+    type or command changed; no release at consolidation on 2026-12-19;
+    the separately reserved DOI was not included in that package) — six modules in the namespace
     LatticeGauge.LocalLimit.Ext.W66 on the Wilson replacement of links:
     incident ℓ the six admissible faces of a link of ℤ⁴ and Hloc χ ℓ their
     energy (0 ≤ Hloc ≤ 12 for |χ| ≤ 1); updF e U g the replacement of the
@@ -435,11 +435,13 @@ project:
     Hloc_add_Hloc_two identifies the shared term); ker μm β χ e U the
     replacement kernel; extσ e the σ-algebra induced by the restriction to
     the links outside the block. Results (in the regime and under
-    HasLocalLaw unless stated): (39) for every group and χ and L ≥ 2, the
+    HasLocalLaw where applicable; the algebraic and product-law claims
+    do not assume a global measure): (39) for every group and χ and L ≥ 2, the
     increment of the torus Wilson action under the update of one link is the
     increment of Hloc on the periodization (wilsonAction_update_sub); (40)
-    for finite X, injective e and σ-finite μm, (V, g) ↦ updF e V g carries the
-    product measure to itself (measurePreserving_updF); (41) ∫ f dμ = ∫ K ℓ f
+    for finite X and ι, injective e : ι → X and a σ-finite probability measure μm,
+    (V, g) ↦ updF e V g sends the product of the original and replacement laws
+    to the original product law on X → G (measurePreserving_updF); (41) ∫ f dμ = ∫ K ℓ f
     dμ for every bounded measurable local f (integral_eq_integral_K; at
     finite volume under 2 ≤ L and 2d + 1 ≤ L, then the limit through the
     Stone 65 convergence; the exterior-factor and event versions;
@@ -455,19 +457,19 @@ project:
     a finite family with origins in [−d, d]⁴ and 2(d + 1) + 1 ≤ L, the
     increment of the torus action under the joint update is the increment of
     HΛ (wilsonAction_updF_sub; injectivity not needed; the threshold
-    sufficient, not optimal); (45) ∫ f dμ = ∫ KΛ e f dμ for injective e
+    sufficient, without a claim of optimality); (45) ∫ f dμ = ∫ KΛ e f dμ for injective e
     (integral_eq_integral_KΛ; the block replaced jointly); (46) ker e U is a
     probability measure for every e and U (ker_isProbabilityMeasure, a
     theorem; measurable in U, integrating measurable f to KΛ e f U); (47)
     μ.bind (ker e) = μ for injective e (bind_ker_eq: the bound measure has all
     the local laws, and the uniqueness of Stone 65 gives the equality); (48)
     U ↦ ker e U B is extσ e-measurable for measurable B, with χ measurable
-    only (measurable_ext_ker); (49) μ (E ∩ B) = ∫⁻ U in E, ker e U B ∂μ for E
+    only (measurable_ext_ker); (49) for injective e, μ (E ∩ B) = ∫⁻ U in E, ker e U B ∂μ for E
     measurable for extσ e and B measurable (measure_inter_eq_lintegral_ker,
     the integral DLR identity of the Wilson specification; E and B not
     interchangeable; B not restricted to cylinders; no identification with
     condExp); (50) KΛ e' (KΛ e f) = KΛ e' f pointwise for nested injective
-    blocks and bounded measurable f, with no measure (KΛ_KΛ_of_subset). The
+    blocks and bounded measurable f, without a measure on configurations (KΛ_KΛ_of_subset). The
     Stone 65 measure satisfies (47) and (49) for every finite set of links
     because it has the local law. Not claimed: uniqueness among measures
     satisfying the DLR identities (a second DLR solution does not come with
@@ -683,12 +685,12 @@ status:
     consistency for nested blocks and, in the two-sign model at positive
     coupling, the strict dependence of the law of a link on its eighteen
     neighbours (Stone 66, integrated at commit 04dd3f2b…, one docstring line
-    corrected at 2366e4dd…, not deposited). Out of scope: uniqueness among
+    corrected at 2366e4dd…, documentation merged at 6e3ae992…). Out of scope: uniqueness among
     measures satisfying the DLR identities (Stone 66 proves them for every
     measure with the Stone 65 local laws and proves no independence of
     boundary conditions),
-    σ-algebras other than the product σ-algebra already carried by the
-    configuration space, existence of the measure without a measurable code
+    extensions beyond the product σ-algebra on configurations (the exterior
+    σ-algebra in Stone 66 is a sub-σ-algebra of it), existence of the measure without a measurable code
     or a standard Borel instance (only the covering criterion remains there;
     no impossibility is claimed), gauge invariance of the measure, continuum limit, second Gibbs measures or boundary
     conditions, per-link profiles, spatial-mixing theorems, monotonicity of
@@ -1138,7 +1140,7 @@ automation:
     2366e4dd…, PR #65) is integrated on main, audited (QA1 reproduction with
     its addendum A1), reviewed (Kimi, by reading, with its errata C1) and
     CI-verified. At consolidation on 2026-12-19, no tag or release existed
-    and no deposit or version DOI had been reported.
+    and the separately reserved DOI was not in that package.
 
 fidelity:
   divergences: >
@@ -1434,12 +1436,12 @@ alignment:
       lean: "LatticeGauge.LocalLimit.Ext.W66.measurePreserving_updF"
       module: "Phase3/LatticeGauge/WilsonProductResampling.lean"
       status: "proved"
-      note: "For a finite type X, a type ι with [Fintype ι], an injective e : ι → X, a measurable space G and a σ-finite measure μm on G: the map (V, g) ↦ updF e V g from (X → G) × (ι → G) to X → G (updF e V g replaces the coordinates in the range of e by g and keeps the others) carries the product (Measure.pi fun _ : X => μm).prod (piLaw μm ι) to Measure.pi fun _ : X => μm, with piLaw μm ι := Measure.pi fun _ : ι => μm (MeasureTheory.MeasurePreserving). Hence integral_updF: for bounded measurable Φ, ∫ Φ dρ = ∫ V, ∫ g, Φ (updF e V g) dπ dρ. This is the base-law resampling only: no Wilson weight, no interaction and no infinite lattice enter here; it is not yet the invariance of a law with interaction. Injectivity of e is required (with e i = e j the replaced coordinate would receive an arbitrary one of two values)."
+      note: "For a finite type X, a type ι with [Fintype ι], an injective e : ι → X, a measurable space G and a σ-finite probability measure μm on G ([SigmaFinite μm] [IsProbabilityMeasure μm]): the map (V, g) ↦ updF e V g from (X → G) × (ι → G) to X → G (updF e V g replaces the coordinates in the range of e by g and keeps the others) carries the product (Measure.pi fun _ : X => μm).prod (piLaw μm ι) to Measure.pi fun _ : X => μm, with piLaw μm ι := Measure.pi fun _ : ι => μm (MeasureTheory.MeasurePreserving). Hence integral_updF: for bounded measurable Φ, ∫ Φ dρ = ∫ V, ∫ g, Φ (updF e V g) dπ dρ. This is the base-law resampling only: no Wilson weight, no interaction and no infinite lattice enter here; it is not yet the invariance of a law with interaction. The theorem assumes injectivity of e so that different indices specify distinct coordinates."
     - source: "Stone 66 — the single-link law: redrawing one link with its normalized Wilson weight leaves every bounded local observable with the same integral under any measure with the Version 65 local laws (project source entry; integrated at commit 04dd3f2b2911fc7c161145b548f45f7f9ba27fc4 from the audited candidate 74a4ed7325f6dee9fdf504b55064fd99360def15 (PR #64); one docstring line corrected at 2366e4dda7ef3be1e005ad18ee0463e62a3c0a2c (PR #65); Version 65 is the most recent GitHub Release and Stone 66 is later than it and not in it)"
       lean: "LatticeGauge.LocalLimit.Ext.W66.integral_eq_integral_K"
       module: "Phase3/LatticeGauge/WilsonSingleLinkLaw.lean"
       status: "proved"
-      note: "With [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G], μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], hR : Regime β χ (0 ≤ β ≤ 1/40000, χ measurable, |χ| ≤ 1), any μ : Measure (Ω G) with HasLocalLaw μm β χ μ (μ A = ENNReal.ofReal (P A) on every local event A), any link ℓ and any IsLocal f s C (measurable, |f| ≤ C, reading only the links of the finite set s): ∫ U, f U ∂μ = ∫ U, K μm β χ ℓ f U ∂μ, where K μm β χ ℓ f U = P μm (one ℓ) (bW · f) U / Z μm β χ ℓ U, P μm (one ℓ) φ U = ∫ g, φ (Function.update U ℓ g) ∂μm is the replacement of ℓ by the base law, bW = exp (−β · Hloc) and Z = P (one ℓ) bW ∈ [exp (−12β), 1] (Z_pos, exp_neg_le_Z, Z_le_one). Route: on a torus of side L ≥ 2 and L ≥ 2d + 1 with ℓ and s in the box [−d, d]⁴, A_L (aW · f) = A_L (aW · P f) with aW = exp (β · Hloc) (A_aW_mul_eq: product resampling of the torus link, the energy increment of module I and the window coincidence per_updF_eq of module II); the limit ∫ aW · f dμ = ∫ aW · P f dμ for every solution of the local laws (integral_aW_mul_eq, through converge and transfer, which rest on tendsto_Aseq and integral_eq_ω of Stone 65); then the weight is reinstated with the normalization. Companions: integral_mul_eq_integral_mul_K with an exterior factor r not reading ℓ; measure_inter_eq_integral_K for a local event A and an exterior local event B: (μ (A ∩ B)).toReal = ∫ U, ind B U * K μm β χ ℓ (ind A) U ∂μ (its docstring was aligned with this statement by the comment correction; the statement and proof are unchanged); specializations integral_muInf_eq_integral_K ([StandardBorelSpace G], the Version 65 measure muInf) and integral_lam_eq_integral_K (an explicit Code G, the measure lam). Regime and HasLocalLaw suffice for the identities; the Borel instance or the code only say that the Version 65 measure exists."
+      note: "With [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G], μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], hR : Regime β χ (0 ≤ β ≤ 1/40000, χ measurable, |χ| ≤ 1), any μ : Measure (Ω G) with HasLocalLaw μm β χ μ (μ A = ENNReal.ofReal (LocalLimit.P μm β χ A) on every local event A), any link ℓ and any IsLocal f s C (measurable, |f| ≤ C, reading only the links of the finite set s): ∫ U, f U ∂μ = ∫ U, K μm β χ ℓ f U ∂μ, where K μm β χ ℓ f U = P μm (one ℓ) (bW · f) U / Z μm β χ ℓ U, P μm (one ℓ) φ U = ∫ g, φ (Function.update U ℓ g) ∂μm is the replacement of ℓ by the base law, bW = exp (−β · Hloc) and Z = P (one ℓ) bW ∈ [exp (−12β), 1] (Z_pos, exp_neg_le_Z, Z_le_one). Route: on a torus of side L ≥ 2 and L ≥ 2d + 1 with ℓ and s in the box [−d, d]⁴, A_L (aW · f) = A_L (aW · P f) with aW = exp (β · Hloc) (A_aW_mul_eq: product resampling of the torus link, the energy increment of module I and the window coincidence per_updF_eq of module II); the limit ∫ aW · f dμ = ∫ aW · P f dμ for every solution of the local laws (integral_aW_mul_eq, through converge and transfer, which rest on tendsto_Aseq and integral_eq_ω of Stone 65); then the weight is reinstated with the normalization. Companions: integral_mul_eq_integral_mul_K with an exterior factor r not reading ℓ; measure_inter_eq_integral_K for a local event A and an exterior local event B: (μ (A ∩ B)).toReal = ∫ U, ind B U * K μm β χ ℓ (ind A) U ∂μ (its docstring was aligned with this statement by the comment correction; the statement and proof are unchanged); specializations integral_muInf_eq_integral_K ([StandardBorelSpace G], the Version 65 measure muInf) and integral_lam_eq_integral_K (an explicit Code G, the measure lam). Regime and HasLocalLaw suffice for the identities; the Borel instance or the code only say that the Version 65 measure exists."
     - source: "Stone 66 — in the two-sign model at positive coupling, the conditional frequency of a positive link is strictly larger on the all-positive exterior cylinder than on the all-negative one (project source entry; integrated at commit 04dd3f2b2911fc7c161145b548f45f7f9ba27fc4 from the audited candidate 74a4ed7325f6dee9fdf504b55064fd99360def15 (PR #64); one docstring line corrected at 2366e4dda7ef3be1e005ad18ee0463e62a3c0a2c (PR #65); Version 65 is the most recent GitHub Release and Stone 66 is later than it and not in it)"
       lean: "LatticeGauge.LocalLimit.Ext.W66.Pato.not_independent_of_neighbours"
       module: "Phase3/LatticeGauge/WilsonSignResponse.lean"
@@ -1449,12 +1451,12 @@ alignment:
       lean: "LatticeGauge.LocalLimit.Ext.W66.Pato.detect_in_measure"
       module: "Phase3/LatticeGauge/WilsonSignResponse.lean"
       status: "proved"
-      note: "In the sign model with 0 ≤ β ≤ 1/40000, any μ with HasLocalLaw signLaw β signChar μ, 0 < β, any link ℓ and any real d' ≠ 12: pK β d' * (μ (Bev ℓ 1)).toReal ≠ (μ (Aev ℓ ∩ Bev ℓ 1)).toReal. Route: measure_A_inter_Bplus gives the right-hand side as pK β 12 · μ (B₊), μ (B₊) > 0 (measure_Bev_pos) and pK β is injective in d for β > 0 (pK_injective). A rule that omits one of the six incident faces predicts the field 10 on B₊ (each face contributes 2 to d = 12), so it is refuted; pointwise, detect_pointwise gives pK β d ≠ pK β (d − 2t) for t ≠ 0. At β = 0, pK 0 d = 1/2 for every d and the omission is invisible (beta_zero_blind): the test separates a wrong rule that would pass every test at β = 0. duck_at_regime_edge states the strict ordering of the two conditional frequencies at β = 1/40000 exactly for the Version 65 measure μsign := muInf signLaw (regime_sign …), with the StandardBorelSpace instance of ℤˣ scoped to the module's namespace. The numbers 12, −12 and 10 are local fields, not probabilities."
+      note: "In the sign model with 0 ≤ β ≤ 1/40000, any μ with HasLocalLaw signLaw β signChar μ, 0 < β, any link ℓ and any real d' ≠ 12: pK β d' * (μ (Bev ℓ 1)).toReal ≠ (μ (Aev ℓ ∩ Bev ℓ 1)).toReal. Route: measure_A_inter_Bplus gives the right-hand side as pK β 12 · μ (B₊), μ (B₊) > 0 (measure_Bev_pos) and pK β is injective in d for β > 0 (pK_injective). A rule that omits one of the six incident faces predicts the field 10 on B₊ (each face contributes 2 to d = 12), so it is refuted; pointwise, detect_pointwise gives pK β d ≠ pK β (d − 2t) for t ≠ 0. At β = 0, pK 0 d = 1/2 for every d and the omission is invisible (beta_zero_blind): this probability comparison cannot detect the omitted face at β = 0. duck_at_regime_edge states the strict ordering of the two conditional frequencies at β = 1/40000 exactly for the Version 65 measure μsign := muInf signLaw (regime_sign …), with the StandardBorelSpace instance of ℤˣ scoped to the module's namespace. The numbers 12, −12 and 10 are local fields, not probabilities."
     - source: "Stone 66 — the exact increment of the torus Wilson action under the joint update of a finite block of links is the increment of the block energy, the faces counted as a set (project source entry; integrated at commit 04dd3f2b2911fc7c161145b548f45f7f9ba27fc4 from the audited candidate 74a4ed7325f6dee9fdf504b55064fd99360def15 (PR #64); one docstring line corrected at 2366e4dda7ef3be1e005ad18ee0463e62a3c0a2c (PR #65); Version 65 is the most recent GitHub Release and Stone 66 is later than it and not in it)"
       lean: "LatticeGauge.LocalLimit.Ext.W66.wilsonAction_updF_sub"
       module: "Phase3/LatticeGauge/WilsonBlockLaw.lean"
       status: "proved"
-      note: "For [Group G], any χ : G → ℝ, a finite type ι, a family e : ι → ZLink with origins in the box [−d, d]⁴ (∀ i, InBoxZ d (e i)), a torus side L with 2 (d + 1) + 1 ≤ L, every V : Config L G and g : ι → G: wilsonAction χ (updF (qLink L ∘ e) V g) − wilsonAction χ V = HΛ χ e (per L (updF (qLink L ∘ e) V g)) − HΛ χ e (per L V), where FΛ e = (Finset.univ.image e).biUnion incident is the finset of admissible faces incident on some link of the block, as a set of faces (a face shared by two links of the block counted once), and HΛ χ e U = ∑_{p ∈ FΛ e} h χ p U ≤ 12 · |ι|. Route: the torus faces using some link of the block are exactly the image of FΛ e under toTorus L (image_toTorus_FΛ), injectively under 2 (d + 1) + 1 ≤ L because the faces of FΛ reach the bases x − e_j of the block's origins (toTorus_injOn_FΛ, inBoxZ_sub_e), and the other local actions cancel. This lemma does not require e injective. The threshold 2d + 3 is sufficient and no optimality is claimed; an external argument of the reviewers gives 2d + 2 for distinct bases, not formalized here. The two-link example two = ![((0,0,0,0),0), ((0,0,0,0),1)] has FΛ two of cardinality 11, not 12 (card_FΛ_two), and Hloc (two 0) + Hloc (two 1) = HΛ two + h sharedFace (Hloc_add_Hloc_two) identifies the term a naive sum would count twice."
+      note: "For [Group G], any χ : G → ℝ, a finite type ι, a family e : ι → ZLink with origins in the box [−d, d]⁴ (∀ i, InBoxZ d (e i)), a torus side L with 2 (d + 1) + 1 ≤ L, every V : Config L G and g : ι → G: wilsonAction χ (updF (qLink L ∘ e) V g) − wilsonAction χ V = HΛ χ e (per L (updF (qLink L ∘ e) V g)) − HΛ χ e (per L V), where FΛ e = (Finset.univ.image e).biUnion incident is the finset of admissible faces incident on some link of the block, as a set of faces (a face shared by two links of the block counted once), and HΛ χ e U = ∑_{p ∈ FΛ e} h χ p U. The separate estimate 0 ≤ HΛ χ e U ≤ 12 · |ι| assumes |χ| ≤ 1 (HΛ_nonneg, HΛ_le). Route: the torus faces using some link of the block are exactly the image of FΛ e under toTorus L (image_toTorus_FΛ), injectively under 2 (d + 1) + 1 ≤ L because the faces of FΛ reach the bases x − e_j of the block's origins (toTorus_injOn_FΛ, inBoxZ_sub_e), and the other local actions cancel. This lemma does not require e injective. The threshold 2d + 3 is sufficient and no optimality is claimed; an external argument by the coordination, checked by Kimi, gives 2d + 2 for distinct bases, not formalized here. The two-link example two = ![((0,0,0,0),0), ((0,0,0,0),1)] has FΛ two of cardinality 11, not 12 (card_FΛ_two), and Hloc (two 0) + Hloc (two 1) = HΛ two + h sharedFace (Hloc_add_Hloc_two) identifies the term a naive sum would count twice."
     - source: "Stone 66 — the block law: jointly redrawing a finite injective block of links with its normalized Wilson weight leaves every bounded local observable with the same integral under any measure with the Version 65 local laws (project source entry; integrated at commit 04dd3f2b2911fc7c161145b548f45f7f9ba27fc4 from the audited candidate 74a4ed7325f6dee9fdf504b55064fd99360def15 (PR #64); one docstring line corrected at 2366e4dda7ef3be1e005ad18ee0463e62a3c0a2c (PR #65); Version 65 is the most recent GitHub Release and Stone 66 is later than it and not in it)"
       lean: "LatticeGauge.LocalLimit.Ext.W66.integral_eq_integral_KΛ"
       module: "Phase3/LatticeGauge/WilsonBlockLaw.lean"
@@ -1479,7 +1481,7 @@ alignment:
       lean: "LatticeGauge.LocalLimit.Ext.W66.measure_inter_eq_lintegral_ker"
       module: "Phase3/LatticeGauge/WilsonDLRSpec.lean"
       status: "proved"
-      note: "With the hypotheses of Result 45 (hR : Regime β χ, HasLocalLaw μm β χ μ, e : ι → ZLink injective), any E with MeasurableSet[extσ e] E (measurable for the exterior σ-algebra of the block) and any B with MeasurableSet B (for the product σ-algebra, local or not): μ (E ∩ B) = ∫⁻ U in E, ker μm β χ e U B ∂μ. Route: measure_eq_lintegral_ker of Result 47 applied to E ∩ B, then ker_inter_ext takes the indicator of the exterior event out of the kernel. This is the integral form of the Dobrushin–Lanford–Ruelle identity for the Wilson specification of a finite block on ℤ⁴ at fixed lattice spacing; E and B are not interchangeable (the role of E requires exterior measurability; a merely measurable E fails, as the reviewer's challenge shows in the sign model), B is not restricted to local cylinders, no probability of an individual exterior configuration is divided by, and no identification with Mathlib's condExp is made. Consequence: the Version 65 measure muInf (standard Borel group) and lam (explicit code) satisfy these identities, since they have the local law; P1 and P2 of the construction record instantiate them for an arbitrary Finset of links. Not claimed: uniqueness among measures satisfying the DLR identities (a second DLR solution does not come with HasLocalLaw), independence of boundary conditions, mixing, a spectral gap, a continuum limit."
+      note: "With the hypotheses of Result 45 (hR : Regime β χ, HasLocalLaw μm β χ μ, e : ι → ZLink injective), any E with MeasurableSet[extσ e] E (measurable for the exterior σ-algebra of the block) and any B with MeasurableSet B (for the product σ-algebra, local or not): μ (E ∩ B) = ∫⁻ U in E, ker μm β χ e U B ∂μ. Route: measure_eq_lintegral_ker of Result 47 applied to E ∩ B, then ker_inter_ext takes the indicator of the exterior event out of the kernel. This is the integral form of the Dobrushin–Lanford–Ruelle identity for the Wilson specification of a finite block on ℤ⁴ at fixed lattice spacing; E and B are not interchangeable (the role of E requires exterior measurability; global measurability alone need not suffice, as the reviewer's challenge shows in the sign model), B is not restricted to local cylinders, no probability of an individual exterior configuration is divided by, and no identification with Mathlib's condExp is made. Consequence: the Version 65 measure muInf (standard Borel group) and lam (explicit code) satisfy these identities, since they have the local law; P1 and P2 of the construction record instantiate them for an arbitrary Finset of links. Not claimed: uniqueness among measures satisfying the DLR identities (a second DLR solution does not come with HasLocalLaw), independence of boundary conditions, mixing, a spectral gap, a continuum limit."
     - source: "Stone 66 — consistency of the Wilson replacement for nested blocks: replacing a sub-block and then the block is the replacement of the block, pointwise (project source entry; integrated at commit 04dd3f2b2911fc7c161145b548f45f7f9ba27fc4 from the audited candidate 74a4ed7325f6dee9fdf504b55064fd99360def15 (PR #64); one docstring line corrected at 2366e4dda7ef3be1e005ad18ee0463e62a3c0a2c (PR #65); Version 65 is the most recent GitHub Release and Stone 66 is later than it and not in it)"
       lean: "LatticeGauge.LocalLimit.Ext.W66.KΛ_KΛ_of_subset"
       module: "Phase3/LatticeGauge/WilsonDLRSpec.lean"
