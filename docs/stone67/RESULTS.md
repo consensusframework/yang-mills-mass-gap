@@ -36,8 +36,9 @@ here as **published**, as informed by the coordination, which checked the
 public record (date displayed by Zenodo: 2026-12-19); the consolidating
 session did not consult Zenodo; concept DOI 10.5281/zenodo.17397622 of all
 versions; see §8 for the source of each status). Stone 67 is later than the
-Version 66 snapshot and is not in it; it is cited by its commits. No
-Version 67 tag, Release or DOI exists at consolidation time.
+Version 66 snapshot and is not in it; it is cited by its commits. At
+consolidation there was no Version 67 tag or GitHub Release. The materials
+for that step supplied no version DOI.
 
 The audits and the review examined the candidate `b30f4bce…`: the QA1
 reproduction by execution with its addendum A1, and the adversarial review
@@ -87,8 +88,8 @@ measurable, `|χ| ≤ 1`. The structural instances — `G` a group with
 `[MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G]`, `μm : Measure G`
 with `[SigmaFinite μm] [IsProbabilityMeasure μm]` — are separate hypotheses
 and vary from lemma to lemma; no Haar measure, compactness, symmetry or
-commutativity is assumed. Local tests are `IsLocal f s C` (`f` depends on
-the links of `s` and `|f| ≤ C`); the factor-`1` statements take `0 ≤ f ≤
+commutativity is assumed. Local tests are `IsLocal f s C` (`f` is measurable,
+`0 ≤ C`, `|f| ≤ C`, and `f` depends only on the links of `s`); the factor-`1` statements take `0 ≤ f ≤
 C`, the signed ones `|f| ≤ C`.
 
 - Parameters (module I, `WilsonCommonShare`): `α β = exp (−12 β)`, `δ β = 1
@@ -153,14 +154,14 @@ C`, the signed ones `|f| ≤ C`.
     **new value at `i`** to a change of one other link; it is not a distance
     between the laws of the whole configuration (the exterior copied by the
     kernel distinguishes two exteriors with gap `1`, `ker_whole_config_gap`,
-    under the measurability of the singleton `{U k}`). Companion: `|π i D U −
+    for `k ≠ i`, `U k ≠ V k` and a measurable singleton `{U k}`). Companion: `|π i D U −
     π i D V| ≤ δ` for any two exteriors, without a factor `2`
     (`abs_π_sub_le`).
 52. **Row sums of the influence coefficients** (`sum_c_le`, I). For `0 ≤ β`
     and every finite `T`, `∑ j ∈ T, c β i j ≤ q β`. Only `0 ≤ β` is used. The
     coefficient is a majorant: the proof uses `(N i).card ≤ 18` and does not
-    claim equality (`18` is attained for interior links in the examples, not
-    claimed in general).
+    claim equality in general. The external tests `T1_two_card` and
+    `T1_dir3_card` attain 18 for two specific links.
 53. **The layered estimate** (`gap_le_of_nonneg`, II). Under `Regime β χ`,
     for `Pair μm β χ Φ Ψ A`, `inside r s ⊆ A`, `f` local in `s` with `0 ≤ f ≤
     C`: `|Φ f − Ψ f| ≤ C · |s| · q β ^ r`. In the freezing alternative of
@@ -208,8 +209,7 @@ C`, the signed ones `|f| ≤ C`.
     ∉ star i = inside 2 {i}` (`gap_le_q_sq`); the two-exterior version alone
     gives only `r = 1` (`star i ⊄ range two`, `star_i_not_subset_two`,
     `gap_le_q_D2`). One hit, for contrast: `K i (ind A) Vm = K i (ind A) Up`
-    for `0 ≤ β ≤ 1/40000` (`K_i_Vm_eq_Up`; the equality holds for every `β`,
-    the hypothesis being sufficient), while flipping `j` lowers the field of
+    for `0 ≤ β ≤ 1/40000` (`K_i_Vm_eq_Up`, as stated), while flipping `j` lowers the field of
     `i` from `12` to `8` and `K i (ind A) Uj < K i (ind A) Up` for every `β >
     0` (`first_hit_strict`, no upper bound on `β`), equal at `β = 0`.
 60. **Uniqueness among fixed probabilities** (`FixedOne.unique`, V). Under
@@ -269,20 +269,20 @@ their witnesses from Stones 65–66.
 
 | Hypothesis | Where it enters | Where it does not |
 |---|---|---|
-| `[Group G]` and the measurable structure (`[MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G]`) | the Wilson operators `K`, `KΛ`, `ker` and every result that uses them (51–57, 60–66); the sign model fixes `G = ℤˣ` | the combinatorics of layers and boxes (`grow`, `inside`, `halo`, `star_near`, `inBox_halo`), the budget lemma, `Lin`, `Cap` |
-| `μm : Measure G`, `[SigmaFinite μm]`, `[IsProbabilityMeasure μm]` | Results 51–57 and 60–66 (the sign model fixes `signLaw`) | the combinatorial lemmas; `sum_c_le` (52) takes only `β` |
-| `Regime β χ` | Results 51, 53–57, 60–66 (through `q < 1` only in 60–61; through `q ≤ q₀` only in the numerical corollaries) | Result 52 (only `0 ≤ β`); Result 58 (`β = 0`); Result 59 takes `0 < β` and `β ≤ 1/40000` directly; `first_hit_strict` takes only `0 < β` |
-| `HasLocalLaw μm β χ μ` | Results 64, 65, 66 and the auxiliary `fixed_hasLocalLaw`; the corollaries `DLR.hasLocalLaw`, `FixedOne.hasLocalLaw` have it as conclusion | Results 51–61 (neither probability of 60–61 has it); Results 62–63 have no measure in their hypotheses and obtain the local laws of their witnesses inside the proof from Stones 65–66 |
+| `[Group G]` and the measurable structure (`[MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G]`) | the Wilson operators `K`, `KΛ`, `ker` (Results 51, 53–57, 60–66); the sign model fixes `G = ℤˣ` | Result 52; the combinatorics of layers and boxes (`grow`, `inside`, `halo`, `star_near`, `inBox_halo`), the budget lemma, `Lin`, `Cap` |
+| `μm : Measure G`, `[SigmaFinite μm]`, `[IsProbabilityMeasure μm]` | Results 51, 53–57 and 60–66 (the sign model fixes `signLaw`) | the combinatorial lemmas; `sum_c_le` (52) takes only `β` |
+| `Regime β χ` | Results 51, 53–57, 60–66; the uniqueness argument uses `q < 1` to pass to the limit, and Results 62–63 reuse uniqueness | Result 52 (only `0 ≤ β`); Result 58 (`β = 0`); Result 59 takes `0 < β` and `β ≤ 1/40000` directly; `first_hit_strict` takes only `0 < β` |
+| `HasLocalLaw μm β χ μ` | Results 64, 65, 66 and the auxiliary `fixed_hasLocalLaw`; the corollaries `DLR.hasLocalLaw`, `FixedOne.hasLocalLaw` have it as conclusion | Results 51–61 (neither probability of 60–61 has it); Results 62–63 assume no candidate measure on configurations and obtain the local laws of their witnesses inside the proof from Stones 65–66 |
 | injectivity of the block | Results 54, 55, 56, 57, 64 (and the blocks quantified in `DLR`) | Results 51–53, 58–61, 65–66 (whose proofs use `blockOf`, injective by construction) |
-| `[StandardBorelSpace G]` / `Code G` | Result 62 / Result 63 and the two corollaries | Results 51–61 and 64–66 |
+| `[StandardBorelSpace G]` / `Code G` | Standard Borel: Result 62 and the two corollaries; explicit code: Result 63 | Results 51–61 and 64–66 |
 | the sign model (`ℤˣ`, `signLaw`, `signChar`) | module IV only (Results 58, 59) | modules I–III, V, VI |
-| measurability of `D`, locality and bounds of the tests | 51 (`MeasurableSet D`); 53–57, 64–66 (`IsLocal f s C`, `0 ≤ f ≤ C` or `|f| ≤ C`; `IsLocalEvent` for 57 and 66); 54 (`Measurable f`, `|f| ≤ C`) | 52, 58–63 |
-| the separation `t ∩ inside r s = ∅` | 65, 66 (not decorative: with `t = s = {i}` and `β = 0` the conclusion is false, the auditor's negative) | 51–64 |
+| measurability of `D`, locality and bounds of the tests | 51 (`MeasurableSet D`); 53, 55–56, 64–65 (bounded local tests, nonnegative where stated); 57 and 66 (`IsLocalEvent`); 54 (`Measurable f`, `|f| ≤ C`) | 52, 58–63 |
+| the separation `t ∩ inside r s = ∅` | 65, 66 (not decorative: with `r = 1`, `t = s = {i}` and `β = 0` the bound can fail, the auditor's negative) | 51–64 |
 
 ## 2. The route, as formalized
 
 1. **The common share (I).** `bW = exp (−β · Hloc) ∈ [α, 1]` in the regime
-   and `Z ≤ 1`, hence `α · P i f ≤ K i f` for `0 ≤ f` (`α_P_le_K`) and `0 ≤ R i
+   and `Z ≤ 1`, hence `α · P i f ≤ K i f` for measurable `0 ≤ f ≤ C` (`α_P_le_K`) and `0 ≤ R i
    f ≤ δ C`; `P i f` is local on `s.erase i`, `R i f` on `s.erase i ∪ N i`
    (`isLocal_P_erase`, `isLocal_R`), both lifting to `t` and `t ∪ N i` when `s
    ⊆ insert i t`. The degree bound `(N i).card ≤ 18` from six faces with at
@@ -295,8 +295,8 @@ their witnesses from Stones 65–66.
    single-link step `Cap t u → Cap (t ∪ N i) v → Cap (insert i t) (α u + δ
    v)` for `i ∈ A`, paid with `K i f = α P i f + R i f` on tests and the two
    alternatives of `Pair.step` (`cap_step`; `i ∈ t` allowed, `Function.update`
-   handling the frozen link); the budget identity `(1 − δ) z (q a + b) + δ z (q
-   a + b + 18) ≤ z (q (a + 1) + b)` when `18 δ ≤ q` (`budget`); the double
+   handling the frozen link); the budget inequality `(1 − δ) z (q a + b) + δ z (q
+   a + b + 18) ≤ z (q (a + 1) + b)` when `18 δ ≤ q` and `0 ≤ z` (`budget`); the double
    induction `Cap (a ∪ b) (qⁿ (q |a| + |b|))` for `a ⊆ s`, `b ⊆ grow s`
    (`cap_layers`), the cardinality of unions paying a repeated neighbour
    twice and never requiring disjointness; `inside (r+1) s = halo r s`.
@@ -345,7 +345,7 @@ their witnesses from Stones 65–66.
 
 Six modules in `Phase3/LatticeGauge/`, appended as six globs after
 `"LatticeGauge.WilsonDLRSpec"` in `Phase3/lakefile.toml` (146 → 152 modules);
-no pre-existing module modified. Linear import chain `WilsonCommonShare →
+no pre-existing module modified. Import graph `WilsonCommonShare →
 WilsonLayerEstimate → WilsonBlockComparison → {WilsonPinball,
 WilsonDLRUniqueness, WilsonSpatialCovariance}`. Each module header credits the
 scientific architecture (GPT Astra / Can) and the construction ("Claude Code
@@ -373,8 +373,8 @@ of lines beginning with the declaration keywords): 3,025 lines at
 The library census at both commits: 152 modules, 52,821 Lean source lines,
 3,025 declaration lines by that count (not a count of theorems), 1,509
 in-file `#print axioms` commands. The six module files are regular files
-(mode 100644); the 146 earlier modules are byte-identical to the Version 66
-snapshot at `10ae205c…`; at `a0500892…` only the six new files differ from
+(mode 100644); at `10ae205c…` the 146 earlier modules are byte-identical to the
+Version 66 snapshot (`d0a907e8…`); at `a0500892…` only the six new files differ from
 the candidate, in 45 comment lines (13 + 7 + 6 + 6 + 3 + 10), with unchanged
 line counts.
 
@@ -398,10 +398,12 @@ line counts.
   under a `Code`; P3 the covariance for any DLR probability by that route; P4
   block against `FixedOne` on a local event; P5 the limit along any sequence
   of exteriors and blocks covering `inside r s`; P6 `|μ (E ∩ B) − μ E · μ B| ≤
-  μ E · |s| · q^r` for `E` exterior-measurable, directly from `DLR`, without
-  division; P7 `k₀ ∉ inside 2 {i}`, `k₀ ∈ inside 3 {i}`, `k₀ ∉ directed two two
+  μ E · |s| · q^r` with real-valued masses (`toReal`), for `B` local on `s`
+  and `E` exterior to a finite block `t` containing `inside r s`, directly
+  from `DLR`, without division; P7 `k₀ ∉ inside 2 {i}`, `k₀ ∈ inside 3 {i}`, `k₀ ∉ directed two two
   Up Vm`; P8 the two block probabilities equal to `1/2` at `β = 0`; P9 the
-  exact identity `p − p' = x (x p + y (1 − p'))`), the auditor's own tests
+  exact identity `p − p' = x (x p + y (1 − p'))`, with `x = a − b` and
+  `y = b − c` in the regime), the auditor's own tests
   (89 named declarations and 23 anonymous examples, including an own proof of
   `μ = ν` for two abstract DLR probabilities and the sequential draws `K j (K
   i f) Up = b + (a − b) a` and `K i (K j f) Up = a` against the joint `p`), the
@@ -432,8 +434,8 @@ line counts.
   about their limit is made; no factorization or general independence; no
   spectral gap, no continuum limit, no new statement about
   `HasLatticeMassGap` (unchanged, `not-formalized`; the periodic obstruction
-  of Stone 62 is not reversed). The equality `(N i).card = 18` is proved only
-  in examples.
+  of Stone 62 is not reversed). The two degree equalities cited above are
+  external tests, not general theorems in the six modules.
 
 ## 5. Kernel certificates, CI and the comment correction
 
@@ -710,4 +712,4 @@ in `docs/stone66/RESULTS.md` §8 and are not re-examined here.
 | Version 61 | commit `ecc2e892f86ee37575785ac92c654ff510534381` (merge of PR #49), tag `zenodo-v61`, GitHub Release published on 2026-12-01 (`published_at` 2026-12-01T12:16:08Z, four assets), Zenodo version DOI [10.5281/zenodo.24659882](https://doi.org/10.5281/zenodo.24659882) published as informed by the coordinator and stated in the Release body (see `docs/stone62/RESULTS.md` §8). The deposit contains Stones 52–61 |
 | Versions 62, 63, 64 and 65 | tags `zenodo-v62` (→ `57893cf2…`, Release of 2026-12-15, DOI 10.5281/zenodo.25234588 recorded as reserved), `zenodo-v63` (→ `509d79a3…`, Release of 2026-12-16, DOI 10.5281/zenodo.25293498 recorded as reserved), `zenodo-v64` (→ `465911cc…`, Release of 2026-12-17, DOI 10.5281/zenodo.25322874 recorded as reserved) and `zenodo-v65` (→ `eb0a3d86…`, Release of 2026-12-18, DOI 10.5281/zenodo.25392041 recorded as reserved), each with four assets, as recorded in `docs/stone65/RESULTS.md` §8 and `docs/stone66/RESULTS.md` §8; the Zenodo statuses of these four versions were not re-examined by this consolidation |
 | Version 66 (the most recent GitHub Release; the most recent Zenodo record recorded as published) | commit `d0a907e83905381a95f6d43c9916cc1ea24b8d6d` (merge of PR #67, the editorial correction after the consolidation of Stone 66 at `6e3ae992…`, PR #66; Stone 66 itself integrated at `04dd3f2b…`, PR #64, and corrected in one docstring line at `2366e4dd…`, PR #65; root tree `6249764d…`, `Phase3/` tree `b047f9fe…`, 146 modules), tag **`zenodo-v66`** (simple tag → `d0a907e8…`), **GitHub Release** [`zenodo-v66`](https://github.com/consensusframework/yang-mills-mass-gap/releases/tag/zenodo-v66) "A Lean 4 Formalization Program Around the Yang–Mills Mass Gap — Version 66: Wilson Resampling and the DLR Identity on the Infinite Lattice", published by the coordinator on 2026-12-20 (`draft = false`, `published_at` 2026-12-20T18:57:49Z; read through the GitHub API by the Stone 67 construction, publishing, correcting and consolidating sessions) with four assets (`yang-mills-mass-gap-zenodo-v66.zip`, 5,372,702 bytes, digest `sha256:b650600e…939d`; `RELEASE_NOTES_PEDRA66.md`, 33,489 bytes, `bf463180…bb9d`; `MANIFEST_v66.txt`, 63,179 bytes, `c015cbc4…5065`; `SHA256SUMS.txt`, 275 bytes, `8b98dd78…f2ea`; sizes and digests as reported by the API; the snapshot and the manifest equal to those of the packaging delivery 66-RELEASE-PREP, the release notes in the final editorial revision by the coordinator and the checksum file updated with them); **Zenodo** version DOI [10.5281/zenodo.25428698](https://doi.org/10.5281/zenodo.25428698) (concept DOI 10.5281/zenodo.17397622), record [zenodo.org/records/25428698](https://zenodo.org/records/25428698) **published**, as informed by the coordination, which checked the public record before this consolidation (date displayed by Zenodo: 2026-12-19); the release notes asset calls the DOI reserved as of its packaging. The snapshot contains Stones 52–66 and the committed dependency manifest, and not Stone 67 |
-| Stone 67 | **integrated** on `main` at `10ae205c…` (2026-12-21, PR #68, from the audited candidate `b30f4bce…`), audited (QA1 2026-12-21 with its addendum A1), reviewed (Kimi, 2026-12-21 about 11:30–12:30 UTC, by reading, with its errata C1 and C2 of 2026-12-21) and CI-verified (runs 564 and 565); 45 comment lines of the six new modules corrected at `a0500892039a633e315d1518ed8868e3dfb5452e` (PR #69, runs 566 and 567); **at consolidation on 2026-12-21: no tag, Release or DOI of its own** (no `zenodo-v67` tag or Release exists, as read through the GitHub API); Version 66 is the most recent GitHub Release and the most recent Zenodo record recorded as published. Stone 67 is cited by its commits; the release snapshot is a separate step |
+| Stone 67 | **integrated** on `main` at `10ae205c…` (2026-12-21, PR #68, from the audited candidate `b30f4bce…`), audited (QA1 2026-12-21 with its addendum A1), reviewed (Kimi, 2026-12-21 about 11:30–12:30 UTC, by reading, with its errata C1 and C2 of 2026-12-21) and CI-verified (runs 564 and 565); 45 comment lines of the six new modules corrected at `a0500892039a633e315d1518ed8868e3dfb5452e` (PR #69, runs 566 and 567); **at consolidation on 2026-12-21: no v67 tag or GitHub Release, no version DOI supplied in the consolidation materials** (no `zenodo-v67` tag or Release exists, as read through the GitHub API); Version 66 is the most recent GitHub Release and the most recent Zenodo record recorded as published. Stone 67 is cited by its commits; the release snapshot is a separate step |

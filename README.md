@@ -197,7 +197,7 @@ problem.
 | Deposited | Version 54: tag `zenodo-v54` (→ commit `9358faa27b44ce24b3b9fe035cba94a68448e034`, the Stone 54 snapshot with its documentation; Stone 54 itself integrated at `9c0f6fde…`, PR #30), GitHub Release with four assets published by the coordinator on 2026-09-15, and Zenodo record DOI [10.5281/zenodo.22767474](https://doi.org/10.5281/zenodo.22767474) published on Zenodo on 2026-09-15 (confirmed by the coordinator and by a capture of the record page); it contains Stones 52–54 and not `Phase3/lake-manifest.json`, added afterwards by the maintenance commit, nor Stones 55–62 — see [`docs/stone54/RESULTS.md`](docs/stone54/RESULTS.md) |
 | Deposited | Version 52: tag `zenodo-v52` (→ commit `f4015c5c8e7376a924c3ec3ab3dc7c00097e6085`), DOI [10.5281/zenodo.22738731](https://doi.org/10.5281/zenodo.22738731), Zenodo record dated 2026-09-13 (the date displayed by Zenodo, per the captures received by the coordinator; earlier repository records gave 2026-09-14 as the date on which the deposit was confirmed here); it contains Stone 52 and not Stones 53–65 |
 | Deposited | Version 53: tag `zenodo-v53` (→ commit `571b83aadb53838eb8257c015b7c02d3e57d30ad`, the Stone 53 snapshot with its documentation), GitHub Release published by the coordinator; Zenodo record DOI [10.5281/zenodo.22750453](https://doi.org/10.5281/zenodo.22750453) published on 2026-09-14 (confirmed by the coordinator and by a capture of the record page; earlier repository records listed this DOI as reserved because its publication could not be verified from those sessions); it contains Stones 52–53 and not Stones 54–65 |
-| Integrated; no release | Stone 67: integrated on `main` at `10ae205c63a4fb478fbaeebe6bf9104fabd2b5b3` (PR #68, 2026-12-21; candidate `b30f4bce…`), audited (QA1 reproduction with its addendum A1; Kimi review by reading with its errata C1 and C2) and CI-verified (runs 564 and 565); 45 comment lines of the six new modules corrected at `a0500892039a633e315d1518ed8868e3dfb5452e` (PR #69, runs 566 and 567; no proof, type, command or line number changed). At consolidation (2026-12-21), no tag, Release or DOI of its own existed; Version 66 is the most recent release. Cite Stone 67 by its commits — see [`docs/stone67/RESULTS.md`](docs/stone67/RESULTS.md) |
+| Integrated; no release | Stone 67: integrated on `main` at `10ae205c63a4fb478fbaeebe6bf9104fabd2b5b3` (PR #68, 2026-12-21; candidate `b30f4bce…`), audited (QA1 reproduction with its addendum A1; Kimi review by reading with its errata C1 and C2) and CI-verified (runs 564 and 565); 45 comment lines of the six new modules corrected at `a0500892039a633e315d1518ed8868e3dfb5452e` (PR #69, runs 566 and 567; no proof, type, command or line number changed). At consolidation (2026-12-21), there was no v67 tag or GitHub Release, and the consolidation materials supplied no version DOI; Version 66 is the most recent release. Cite Stone 67 by its commits — see [`docs/stone67/RESULTS.md`](docs/stone67/RESULTS.md) |
 
 Detailed records: [`VERIFICATION_STATUS.md`](VERIFICATION_STATUS.md),
 [`RELEASE_NOTES_PEDRA51.md`](RELEASE_NOTES_PEDRA51.md),
@@ -1417,8 +1417,8 @@ of links connected through a common plaquette.
     (`Phase3/LatticeGauge/WilsonCommonShare.lean`): for `0 ≤ β` and every
     finite set `T` of links, `∑ j ∈ T, c β i j ≤ q β`, `q β = 18 · δ β ≤ 216
     β` (`≤ 27/5000` in the regime). Only `0 ≤ β` is used. The proof uses
-    `(N i).card ≤ 18` and claims no equality; `18` is attained in the
-    examples, not claimed in general.
+    `(N i).card ≤ 18`. Two external tests attain 18; the library does
+    not assert equality in general.
 
 53. **Stone 67 — the layered estimate for two functionals following the
     same rule.** `LatticeGauge.LocalLimit.Ext.W66.S67.gap_le_of_nonneg`
@@ -1899,8 +1899,8 @@ record (date displayed 2026-12-19); the release notes asset, written at
 packaging, calls it reserved; the consolidating session did not consult
 Zenodo — the most recent Zenodo record recorded as published). Stone 67,
 integrated later at `10ae205c…` and corrected in 45 comment lines at
-`a0500892…`, is documented in this consolidation; it has no release, tag or
-DOI of its own, and the release materials are the place to check version
+`a0500892…`, is documented here by commit. The consolidation materials
+supplied no version DOI. Consult the release materials for the final
 identifiers.
 Previous versions:
 Version 51 — [10.5281/zenodo.22305341](https://doi.org/10.5281/zenodo.22305341)
