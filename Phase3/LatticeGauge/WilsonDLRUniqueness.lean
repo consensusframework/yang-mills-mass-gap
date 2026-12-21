@@ -45,7 +45,7 @@ import LatticeGauge.WilsonBlockComparison
 /-! ## Block E: uniqueness, without circularity
 
 `FixedOne μ`: a probability fixed by every single-link Wilson replacement on
-positive local tests.  Two such probabilities give the same integral to every
+nonnegative local tests.  Two such probabilities give the same integral to every
 local test (Block C with the universal active region, then `r → ∞`), hence agree
 on local events, hence are equal (π-system of local events, `generateFrom_loc`).
 No `HasLocalLaw` of either, no third measure.
@@ -64,7 +64,7 @@ variable {G : Type*} [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [Measura
 variable (μm : Measure G) [SigmaFinite μm] [IsProbabilityMeasure μm]
 variable {β : ℝ} {χ : G → ℝ}
 
-/-- A probability fixed by every single-link Wilson replacement (positive local tests). -/
+/-- A probability fixed by every single-link Wilson replacement (nonnegative local tests). -/
 def FixedOne (β : ℝ) (χ : G → ℝ) (μ : Measure (Ω G)) : Prop :=
   IsProbabilityMeasure μ ∧ ∀ (i : ZLink) {f : Ω G → ℝ} {s : Finset ZLink} {C : ℝ},
     IsLocal f s C → (∀ U, 0 ≤ f U) → ∫ U, K μm β χ i f U ∂μ = ∫ U, f U ∂μ
@@ -141,7 +141,7 @@ theorem DLR.bind_eq (hR : Regime β χ) {μ : Measure (Ω G)} (hD : DLR μm β �
   rw [Set.univ_inter, Measure.restrict_univ] at h
   exact h.symm
 
-/-- Passage to positive bounded tests: `∫ KΛ e f dμ = ∫ f dμ` for a DLR probability. -/
+/-- Passage to nonnegative bounded measurable tests: `∫ KΛ e f dμ = ∫ f dμ` for a DLR probability. -/
 theorem DLR.integral_KΛ (hR : Regime β χ) {μ : Measure (Ω G)} (hD : DLR μm β χ μ) {ι : Type}
     [Fintype ι] {e : ι → ZLink} (he : Function.Injective e) {f : Ω G → ℝ} {C : ℝ}
     (mf : Measurable f) (hf : ∀ U, |f U| ≤ C) (h0 : ∀ U, 0 ≤ f U) :

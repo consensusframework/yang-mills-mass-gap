@@ -28,15 +28,15 @@ commutativity, trace or centrality. Local tests are `IsLocal f s C`; the factor-
   to `t` and `t ∪ N i` when `s ⊆ insert i t` (`isLocal_P_of_subset_insert`, `isLocal_R_of_subset_insert`).
 * **Degree.** `(N i).card ≤ 18` (`card_N_le`: six faces, at most three other links each); sharing a face is
   symmetric (`mem_N_comm`). The exact value `18` is not claimed in general.
-* **Influence (Part II).** For a measurable `D ⊆ G`, `π i D U = K i 1_{U i ∈ D} U` is the kernel probability
-  of the cylinder (`π_eq_ker`); `P i 1_{·∈D} = μm D` (`P_ind_cylD`). B1: agreement on `N i` gives equality
+* **Influence (Part II).** For measurable `D ⊆ G`, `π i D U = K i 1_{W | W i ∈ D} U` is the probability
+  of the cylinder (`π_eq_ker`); `P i 1_{W | W i ∈ D} U = (μm D).toReal` (`P_ind_cylD`). B1: agreement on `N i` gives equality
   (`π_congr_N`). B2: `|π i D U - π i D V| ≤ δ` always (`abs_π_sub_le`, no factor `2`). B3: if `U, V` agree off
   `j`, the gap is at most `c i j = δ · [j ∈ N i]` (`abs_π_sub_le_c`, `c_diag = 0`), and every row sums to at
-  most `q` over any finite set (`sum_c_le`). `c i j` is a majorant valid for every event `D`, not the exact
-  influence.
-* **Negative control.** Comparing the **whole configuration** under `ker (one i)` is the wrong object: if
-  `U k ≠ V k` for some `k ≠ i`, the exterior cylinder `{W | W k = U k}` has probability `1` under
-  `ker (one i) U` and `0` under `ker (one i) V` (`ker_whole_config_gap`).
+  most `q` over any finite set (`sum_c_le`). The coefficients bound the response to changing one link;
+  no optimality is claimed.
+* **Negative control.** If `k ≠ i`, `U k ≠ V k` and the singleton `{U k}` is measurable, the exterior
+  cylinder `{W | W k = U k}` has probability `1` under `ker (one i) U` and `0` under `ker (one i) V`
+  (`ker_whole_config_gap`). B2 concerns the resampled value, not the full configuration.
 
 ## What is and is not claimed
 
@@ -370,8 +370,8 @@ Only the **new value at `i`** is compared: `π i D U = K i 1_{U i ∈ D} (U)`.
 B1: agreement on `N i` gives equality.  B2: `|π U − π V| ≤ δ` always.
 B3: if `U, V` differ at most at `j`, the gap is at most `c i j = δ·[j ∈ N i]`,
 and every row sums to at most `q = 18 δ`.
-Negative control: comparing the **whole configuration** under `ker (one i)`
-lets the copied exterior tell `U` and `V` apart with gap `1`.
+Negative control: if `k ≠ i`, `U k ≠ V k` and `{U k}` is measurable, the copied
+exterior distinguishes the full laws under `ker (one i)` with gap `1`.
 -/
 
 namespace LatticeGauge.LocalLimit.Ext.W66.S67
@@ -514,10 +514,10 @@ theorem K_congr_update (i : ZLink) {f g : Ω G → ℝ} (U : Ω G)
   refine integral_congr_ae (Filter.Eventually.of_forall fun u => ?_)
   dsimp only; rw [h u]
 
-/-- **The copied exterior distinguishes with gap `1`.** If `U k ≠ V k` for some `k ≠ i`,
-the exterior cylinder `{W | W k = U k}` has `ker (one i) U`-probability `1` and
-`ker (one i) V`-probability `0`.  Hence no bound like B2 can hold for the whole
-law of the configuration; only the new value at `i` is to be compared. -/
+/-- **The copied exterior distinguishes with gap `1`.** Suppose `k ≠ i`, `U k ≠ V k` and
+the singleton `{U k}` is measurable. The cylinder `{W | W k = U k}` has probability `1`
+under `ker (one i) U` and `0` under `ker (one i) V`. Thus B2 need not hold for the full
+law of the configuration; it compares the new value at `i`. -/
 theorem ker_whole_config_gap (hR : Regime β χ) (i k : ZLink) (hki : k ≠ i) (U V : Ω G)
     (hUV : U k ≠ V k) (hg : MeasurableSet ({U k} : Set G)) :
     ker μm β χ (one i) U (cylD k {U k}) = 1 ∧ ker μm β χ (one i) V (cylD k {U k}) = 0 := by

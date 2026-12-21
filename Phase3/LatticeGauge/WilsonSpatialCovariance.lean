@@ -22,8 +22,8 @@ kernel, and the exterior-factor identity used to bound the covariance.
   **`|μ(f g) - μ(f) μ(g)| ≤ 2 C D |s| q^r`** (`cov_le_of_abs`); with factor `C D |s| q^r` when the test `f`
   is nonnegative, `0 ≤ f ≤ C` (`cov_le_of_nonneg`); and `|μ(A ∩ B) - μ(A) μ(B)| ≤ |s| q^r` for local events
   (`cov_ind_le`). The common core `cov_core` pulls `g` out of the block draw with the Stone 66 theorem
-  `integral_mul_eq_integral_mul_KΛ` (the second entry of `HasLocalLaw`), and `cov_ind_le` uses the
-  probability again.
+  `integral_mul_eq_integral_mul_KΛ` under `HasLocalLaw`. The event bound `cov_ind_le` again uses that
+  `μ` is a probability.
 
 ## What is and is not claimed
 
@@ -37,12 +37,12 @@ import LatticeGauge.WilsonBlockComparison
 
 /-! ## Block F: the spatial consequence
 
-For a probability `μ` with the local laws of the 66 and a block `e ⊇ inside r s`,
-`|KΛ e f U − μ f| ≤ 2 C |s| q^r` for every exterior `U` (Blocks C and D).  If `g` is
-local on `t`, `|g| ≤ D`, and `t` is disjoint from `inside r s`, the 66 lets `g`
-be pulled out of the block draw, and
-`|μ(f g) − μ(f) μ(g)| ≤ 2 C D |s| q^r`.  No independence, no factorisation, no
-bound on `|t|`; `HasLocalLaw μ` enters only through the 66 lemma that pulls `g` out.
+For `μ` with the Version 65 local laws, `|f| ≤ C` local on `s`, and an injective block `e` covering `inside r s`,
+`|KΛ e f U − μ f| ≤ 2 C |s| q^r` for every exterior `U`. The local laws give both the probability
+property and single-link invariance used in this comparison. For `|g| ≤ D` local on a finite
+support `t` disjoint from `inside r s`, they also give the Stone 66 identity for pulling `g`
+out of the block draw. Hence `|μ(f g) − μ(f) μ(g)| ≤ 2 C D |s| q^r` without independence,
+factorisation or any dependence of the bound on `|t|`.
 -/
 
 namespace LatticeGauge.LocalLimit.Ext.W66.S67
@@ -53,7 +53,7 @@ variable {G : Type*} [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [Measura
 variable (μm : Measure G) [SigmaFinite μm] [IsProbabilityMeasure μm]
 variable {β : ℝ} {χ : G → ℝ} {ι : Type*} [Fintype ι]
 
-/-- **F0 (positive tests).** Block kernel versus infinite-volume law, pointwise in `U`. -/
+/-- **F0 (nonnegative tests).** Block kernel versus infinite-volume law, pointwise in `U`. -/
 theorem KΛ_sub_integral_le_of_nonneg (hR : Regime β χ) {μ : Measure (Ω G)}
     (hμ : HasLocalLaw μm β χ μ) {e : ι → ZLink} (he : Function.Injective e) (U : Ω G) {r : ℕ}
     {s : Finset ZLink} (ok : ∀ i ∈ inside r s, i ∈ Set.range e) {C : ℝ} {f : Ω G → ℝ}
@@ -122,7 +122,7 @@ theorem cov_le_of_abs (hR : Regime β χ) {μ : Measure (Ω G)} (hμ : HasLocalL
   calc _ ≤ D * (2 * C * s.card * q β ^ r) := h
     _ = 2 * C * D * s.card * q β ^ r := by ring
 
-/-- **F (positive tests).** Factor `1`: `|μ(f g) − μ(f) μ(g)| ≤ C D |s| q^r` for `0 ≤ f ≤ C`. -/
+/-- **F (nonnegative tests).** Factor `1`: `|μ(f g) − μ(f) μ(g)| ≤ C D |s| q^r` for `0 ≤ f ≤ C`. -/
 theorem cov_le_of_nonneg (hR : Regime β χ) {μ : Measure (Ω G)} (hμ : HasLocalLaw μm β χ μ) {r : ℕ}
     {s : Finset ZLink} {C : ℝ} {f : Ω G → ℝ} (hf : IsLocal f s C) (h0 : ∀ U, 0 ≤ f U)
     (hC : ∀ U, f U ≤ C) {t : Finset ZLink} {D : ℝ} {g : Ω G → ℝ} (hg : IsLocal g t D)
