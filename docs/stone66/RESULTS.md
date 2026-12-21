@@ -40,6 +40,27 @@ each status). Stone 66 is later than the Version 65 snapshot and is not in
 it; it is cited by its commits. The coordination had reserved a Version 66 DOI; it was not part of the
 consolidation package. The identifier belongs in the external release materials.
 
+**Continuity note (2026-12-21, added by the Stone 67 documentary
+consolidation).** The paragraph above describes the state at the Stone 66
+consolidation (2026-12-19) and is kept as written. Afterwards, the editorial
+correction `d0a907e83905381a95f6d43c9916cc1ea24b8d6d`
+([PR #67](https://github.com/consensusframework/yang-mills-mass-gap/pull/67))
+became the Version 66 snapshot; the coordinator published the GitHub Release
+[`zenodo-v66`](https://github.com/consensusframework/yang-mills-mass-gap/releases/tag/zenodo-v66)
+on 2026-12-20 (`published_at` 2026-12-20T18:57:49Z, four assets, read through
+the GitHub API by the Stone 67 sessions), and the Zenodo version DOI
+[10.5281/zenodo.25428698](https://doi.org/10.5281/zenodo.25428698) is recorded
+as **published**, as informed by the coordination, which checked the public
+record (date displayed by Zenodo: 2026-12-19; the release notes asset,
+written at packaging, calls it reserved; the Stone 67 sessions did not
+consult Zenodo). Version 66 is therefore the most recent GitHub Release and
+the most recent Zenodo record recorded as published, superseding Version 61
+in that role. Stone 67 (integrated at `10ae205c…`, PR #68; 45 comment lines
+corrected at `a0500892…`, PR #69) proves the uniqueness among DLR
+probabilities of this specification in the regime, which this document
+lists below as not claimed by Stone 66; see
+[`docs/stone67/RESULTS.md`](../stone67/RESULTS.md) and §8.
+
 The audits and the review examined the candidate `74a4ed73…`: the QA1
 reproduction by execution with its addendum A1, and the adversarial review
 by Kimi (K-ADV) by reading with its errata C1. Their verdicts
@@ -663,7 +684,10 @@ kept apart: the **GitHub** state was read through the GitHub API by the
 construction, publishing and consolidating sessions; the **Zenodo** state is
 recorded as stated in the release notes asset of the GitHub Release and as
 informed by the coordinator, the sessions not having consulted Zenodo. The
-Version 65 DOI is recorded as **reserved**, not as a published deposit.
+Version 65 DOI is recorded as **reserved**, not as a published deposit. The
+rows through "Stone 66" are the record at the Stone 66 consolidation
+(2026-12-19), kept as written; the last row was added on 2026-12-21 by the
+Stone 67 consolidation.
 
 | Step | Record |
 |---|---|
@@ -671,3 +695,4 @@ Version 65 DOI is recorded as **reserved**, not as a published deposit.
 | Versions 62, 63 and 64 | tags `zenodo-v62` (→ `57893cf2…`, Release of 2026-12-15, DOI 10.5281/zenodo.25234588 reserved), `zenodo-v63` (→ `509d79a3…`, Release of 2026-12-16, DOI 10.5281/zenodo.25293498 reserved) and `zenodo-v64` (→ `465911cc…`, Release of 2026-12-17, DOI 10.5281/zenodo.25322874 reserved), each with four assets, as recorded in `docs/stone65/RESULTS.md` §8 |
 | Version 65 (the most recent GitHub Release) | commit `eb0a3d86b65997e0971ceb4255003e9e7c29ba49` (merge of PR #63, the editorial correction after the consolidation of Stone 65 at `5f488d0b…`, PR #62; Stone 65 itself integrated at `d947cf40…`, PR #60, and corrected in three comment lines at `e971784b…`, PR #61), tag **`zenodo-v65`** (simple tag → `eb0a3d86…`), **GitHub Release** [`zenodo-v65`](https://github.com/consensusframework/yang-mills-mass-gap/releases/tag/zenodo-v65) published by the coordinator on 2026-12-18 (`draft = false`, `published_at` 2026-12-18T20:26:43Z; read through the GitHub API by the Stone 66 construction, publication and consolidation sessions) with four assets (`yang-mills-mass-gap-zenodo-v65.zip`, 4,600,806 bytes, digest `sha256:0ae2cd1b…997d`; `RELEASE_NOTES_PEDRA65.md`, 31,102 bytes, `f52cb845…2c27`, in the final editorial revision by the coordinator; the reserved DOI was already present in the preliminary notes; `MANIFEST_v65.txt`, 59,432 bytes, `9a0f0796…e9a4`; `SHA256SUMS.txt`, 275 bytes, `11359b9c…5c9d`, updated with the notes; sizes and digests as reported by the API); **Zenodo** version DOI [10.5281/zenodo.25392041](https://doi.org/10.5281/zenodo.25392041) (concept DOI 10.5281/zenodo.17397622) cited in the release notes asset as reserved and recorded as **reserved**, as informed by the coordinator on 2026-12-18 — its publication on Zenodo was not confirmed by the materials of this consolidation and is not inferred from the Release. The snapshot contains Stones 52–65 and the committed dependency manifest, and not Stone 66 |
 | Stone 66 | **integrated** on `main` at `04dd3f2b…` (2026-12-19, PR #64, from the audited candidate `74a4ed73…`), audited (QA1 2026-12-19 with its addendum A1), reviewed (Kimi, 2026-12-19 about 14:20 UTC, by reading, with its errata C1 of 2026-12-20 about 00:40 UTC) and CI-verified (runs 556 and 557); one docstring line corrected at `2366e4dda7ef3be1e005ad18ee0463e62a3c0a2c` (PR #65, runs 558 and 559); **at consolidation on 2026-12-19: no tag or Release, no published deposit confirmed** (no `zenodo-v66` tag or Release exists at consolidation time, as read through the GitHub API; the reserved Version 66 DOI was not in the consolidation package); Version 65 is the most recent GitHub Release and Version 61 the most recent Zenodo record recorded as published. Stone 66 is cited by its commits. The documentary merge was `6e3ae9925a9d031e9dc54370ae593d071061d1d1` ([PR #66](https://github.com/consensusframework/yang-mills-mass-gap/pull/66), runs 560 and 561); the release snapshot is a separate step |
+| Version 66 and Stone 67 (added 2026-12-21) | after the consolidation above, the editorial correction `d0a907e83905381a95f6d43c9916cc1ea24b8d6d` (merge of PR #67; root tree `6249764d…`, `Phase3/` tree `b047f9fe…`, 146 modules) became the **Version 66** snapshot: tag `zenodo-v66` (simple tag → `d0a907e8…`), **GitHub Release** [`zenodo-v66`](https://github.com/consensusframework/yang-mills-mass-gap/releases/tag/zenodo-v66) published by the coordinator on 2026-12-20 (`draft = false`, `published_at` 2026-12-20T18:57:49Z; read through the GitHub API by the Stone 67 construction, publishing, correcting and consolidating sessions) with four assets (`yang-mills-mass-gap-zenodo-v66.zip`, 5,372,702 bytes, digest `sha256:b650600e…939d`; `RELEASE_NOTES_PEDRA66.md`, 33,489 bytes, `bf463180…bb9d`; `MANIFEST_v66.txt`, 63,179 bytes, `c015cbc4…5065`; `SHA256SUMS.txt`, 275 bytes, `8b98dd78…f2ea`; sizes and digests as reported by the API); **Zenodo** version DOI [10.5281/zenodo.25428698](https://doi.org/10.5281/zenodo.25428698) (concept DOI 10.5281/zenodo.17397622), record [zenodo.org/records/25428698](https://zenodo.org/records/25428698) **published**, as informed by the coordination, which checked the public record (date displayed 2026-12-19); the release notes asset calls the DOI reserved as of its packaging. The snapshot contains Stones 52–66 and the committed dependency manifest, and not Stone 67. **Stone 67** was integrated on `main` at `10ae205c…` (2026-12-21, PR #68, from the audited candidate `b30f4bce…`), corrected in 45 comment lines at `a0500892…` (PR #69), audited, reviewed and CI-verified (runs 564–567), with no tag, Release or DOI of its own at its consolidation on 2026-12-21; see `docs/stone67/RESULTS.md` §8 |

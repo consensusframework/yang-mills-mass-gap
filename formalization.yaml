@@ -471,14 +471,85 @@ project:
     condExp); (50) KΛ e' (KΛ e f) = KΛ e' f pointwise for nested injective
     blocks and bounded measurable f, without a measure on configurations (KΛ_KΛ_of_subset). The
     Stone 65 measure satisfies (47) and (49) for every finite set of links
-    because it has the local law. Not claimed: uniqueness among measures
+    because it has the local law. Not claimed by Stone 66 (the uniqueness
+    is proved by Stone 67 below): uniqueness among measures
     satisfying the DLR identities (a second DLR solution does not come with
     HasLocalLaw), independence of boundary conditions, mixing, dynamics, a
     gauge statement, a spectral gap, a continuum limit, optimality of the
     thresholds, any new statement about HasLatticeMassGap.
+    Stone 67 (integrated on main at commit
+    10ae205c63a4fb478fbaeebe6bf9104fabd2b5b3, PR #68, from the audited
+    candidate b30f4bce1e16bf94736ee27aa0087c5a0901e72a; 45 comment lines of
+    its six modules corrected at a0500892039a633e315d1518ed8868e3dfb5452e,
+    PR #69, no proof, type, command or line number changed; no release, tag
+    or DOI of its own at consolidation on 2026-12-21; Version 66, commit
+    d0a907e83905381a95f6d43c9916cc1ea24b8d6d, tag zenodo-v66, is the most
+    recent GitHub Release, of 2026-12-20, and its Zenodo DOI
+    10.5281/zenodo.25428698 is recorded as published as informed by the
+    coordination) — six modules in the namespace
+    LatticeGauge.LocalLimit.Ext.W66.S67 on the influence of the boundary:
+    α = exp(−12β), δ = 1 − α, q = 18δ ≤ 216β (≤ 27/5000 in the regime);
+    R i f = K i f − α·P i f the remainder of the single-link law after its
+    boundary-blind share, 0 ≤ R i f ≤ δ C for 0 ≤ f ≤ C; N i the links sharing
+    a plaquette with i (at most 18); π i D U the probability that the redrawn
+    value at i falls in D; c β i j = δ if j ∈ N i and 0 otherwise; grow,
+    inside and halo the layers of links connected through plaquettes
+    (inside 0 s = ∅, inside (n+1) s = s ∪ inside n (grow s), inside (r+1) s =
+    halo r s); Lin, Fixed and Pair the normalized positive additive
+    functionals and the pairs following the same replacement rule (Wilson
+    replacement of a link, or freezing of that link to a common value that
+    may depend on the test) on an active region; directed e e' U V the
+    common range of two blocks together with the links outside both on
+    which the exteriors agree; FixedOne the probabilities fixed by every
+    single-link replacement on nonnegative local tests; DLR the
+    probabilities satisfying the Stone 66 identity for every finite
+    injective block indexed by a small type, every exterior-measurable E
+    and every measurable B. Results (in the regime 0 ≤ β ≤ 1/40000 unless
+    stated; the structural instances per statement): (51) for a measurable
+    D and exteriors agreeing off j, |π i D U − π i D V| ≤ c β i j
+    (abs_π_sub_le_c; the response of the redrawn value, not a distance
+    between laws of whole configurations); (52) for 0 ≤ β every row sum of c
+    over a finite set is at most q (sum_c_le; a majorant); (53) for a Pair
+    on A with inside r s ⊆ A and 0 ≤ f ≤ C local in s, |Φ f − Ψ f| ≤
+    C·|s|·q^r (gap_le_of_nonneg; the frozen value common to both
+    functionals; |s|·q^r for indicators, 2C·|s|·q^r for signed tests); (54)
+    KΛ e (K (e x) f) U = KΛ e f U for an injective block, bounded measurable
+    f and every U (KΛ_K_mem: draw the block, then the link); (55)–(56) for
+    injective blocks e, e' with inside r s ⊆ range e ∩ range e' and
+    arbitrary exteriors, |KΛ e f U − KΛ e' f V| ≤ C·|s|·q^r for 0 ≤ f ≤ C and
+    ≤ 2C·|s|·q^r for |f| ≤ C (gap_KΛ_of_nonneg, gap_KΛ_of_abs; no agreement of
+    the exteriors, no average, no volume factor); (57) for a local event
+    with inside r s in the directed region, |s|·q^r (gap_directed_ind; a
+    link of only one block is not active); (58) in the sign model at β = 0
+    the two block probabilities of i = +1 under Vm and Up coincide
+    (Flip.second_hit_zero); (59) for 0 < β ≤ 1/40000, 0 < p − p' ≤ q² ≤
+    (27/5000)², p under Up and p' under Vm for the joint draw of the
+    two-link block (Flip.second_hit_window; the directed version gives r =
+    2, the two-exterior version alone only r = 1); (60) two FixedOne
+    probabilities coincide (FixedOne.unique); (61) two DLR probabilities
+    coincide (DLR.unique; neither with HasLocalLaw, a witness, Code or
+    StandardBorelSpace); (62)–(63) with [StandardBorelSpace G] or an explicit
+    Code G, ∃! μ, DLR μm β χ μ (existsUnique_DLR_of_standardBorel through
+    muInf, existsUnique_DLR_of_code through lam; sufficient routes to
+    existence, not a proved necessity); (64) for μ with HasLocalLaw, an
+    injective block covering inside r s and any exterior, |KΛ e f U − ∫ f
+    dμ| ≤ 2C·|s|·q^r for |f| ≤ C local in s (KΛ_sub_integral_le_of_abs); (65)
+    for |f| ≤ C on s and |g| ≤ D on t disjoint from inside r s, |∫ f g dμ −
+    ∫ f dμ · ∫ g dμ| ≤ 2CD·|s|·q^r (cov_le_of_abs; no factor |t|); (66) for
+    local events, |μ(A ∩ B) − μ(A) μ(B)| ≤ |s|·q^r in reals (cov_ind_le). Not
+    claimed: anything outside the regime or for two different
+    specifications, a limit of finite-volume measures with boundary
+    conditions (none is defined), factorization or general independence,
+    optimality of the rate, the constants or the box covering, dynamics or a
+    temporal mixing rate (the pinball is spatial and conditional on the
+    exteriors), a spectral gap, a continuum limit, any new statement about
+    HasLatticeMassGap.
     Phase 3 treats finite lattices, the limits above, the measure of Stone
-    65 and its DLR identities (Stone 66). It does not prove uniqueness among
-    Gibbs measures, take a continuum limit or prove a mass gap. It does not
+    65, its DLR identities (Stone 66) and the uniqueness of the DLR
+    probability of that specification in the regime (Stone 67). It does not
+    treat two different specifications or β outside the regime, define
+    finite-volume measures with boundary conditions or their limit, take a
+    continuum limit or prove a mass gap. It does not
     establish the continuum Yang–Mills existence or mass-gap statement
     required by the Clay Millennium Problem.
     Phases 1 and 2 are exploratory legacy material with
@@ -685,10 +756,21 @@ status:
     consistency for nested blocks and, in the two-sign model at positive
     coupling, the strict dependence of the law of a link on its eighteen
     neighbours (Stone 66, integrated at commit 04dd3f2b…, one docstring line
-    corrected at 2366e4dd…, documentation merged at 6e3ae992…). Out of scope: uniqueness among
-    measures satisfying the DLR identities (Stone 66 proves them for every
-    measure with the Stone 65 local laws and proves no independence of
-    boundary conditions),
+    corrected at 2366e4dd…, documentation merged at 6e3ae992…; Version 66,
+    tag zenodo-v66 at d0a907e8…, GitHub Release of 2026-12-20, Zenodo DOI
+    10.5281/zenodo.25428698 recorded as published as informed by the
+    coordination), and, for that specification in the regime, the layered
+    bound on the influence of the exterior under the block kernel, the
+    comparison of block kernels under arbitrary exteriors, the uniqueness
+    of the DLR probability (at most one without existence hypotheses;
+    exactly one for a standard Borel group or an explicit code) and the
+    spatial covariance bound for measures with the Stone 65 local laws
+    (Stone 67, integrated at commit 10ae205c…, 45 comment lines corrected at
+    a0500892…). Out of scope: uniqueness among DLR probabilities for two
+    different specifications or outside the regime (Stone 67 proves it for
+    one specification with 0 ≤ β ≤ 1/40000; Stone 66 proves the identities
+    for every measure with the Stone 65 local laws; no finite-volume
+    measures with boundary conditions or their limit are defined),
     extensions beyond the product σ-algebra on configurations (the exterior
     σ-algebra in Stone 66 is a sub-σ-algebra of it), existence of the measure without a measurable code
     or a standard Borel instance (only the covering criterion remains there;
@@ -700,9 +782,11 @@ status:
     optimal budget, uniqueness of the minimizing budget, mass gap
     (HasLatticeMassGap is stated, not proved; Stone 62 characterizes it on
     the periodic lattice and refutes it in a two-sign instance without
-    changing it, and claims no physical mass gap; Stones 63, 64, 65 and 66 do
-    not touch it), uniqueness among Gibbs measures or independence of
-    boundary conditions, uniqueness of the Stone 65 measure from one-link laws alone
+    changing it, and claims no physical mass gap; Stones 63 to 67 do
+    not touch it), uniqueness among Gibbs measures of different
+    specifications or outside the regime, independence of boundary
+    conditions in the sense of a limit of finite-volume measures (not
+    defined), uniqueness of the Stone 65 measure from one-link laws alone
     (the extension is unique given all the finite-window laws),
     convergence uniform over all shifts or over observables of unbounded
     diameter (Stone 63 gives a scalar limit for one pair of squares at each
@@ -968,6 +1052,86 @@ status:
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S67.abs_π_sub_le_c"
+      file: "Phase3/LatticeGauge/WilsonCommonShare.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S67.sum_c_le"
+      file: "Phase3/LatticeGauge/WilsonCommonShare.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S67.gap_le_of_nonneg"
+      file: "Phase3/LatticeGauge/WilsonLayerEstimate.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S67.KΛ_K_mem"
+      file: "Phase3/LatticeGauge/WilsonBlockComparison.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S67.gap_KΛ_of_nonneg"
+      file: "Phase3/LatticeGauge/WilsonBlockComparison.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S67.gap_KΛ_of_abs"
+      file: "Phase3/LatticeGauge/WilsonBlockComparison.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S67.gap_directed_ind"
+      file: "Phase3/LatticeGauge/WilsonBlockComparison.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S67.Flip.second_hit_zero"
+      file: "Phase3/LatticeGauge/WilsonPinball.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S67.Flip.second_hit_window"
+      file: "Phase3/LatticeGauge/WilsonPinball.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S67.FixedOne.unique"
+      file: "Phase3/LatticeGauge/WilsonDLRUniqueness.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S67.DLR.unique"
+      file: "Phase3/LatticeGauge/WilsonDLRUniqueness.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S67.existsUnique_DLR_of_standardBorel"
+      file: "Phase3/LatticeGauge/WilsonDLRUniqueness.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S67.existsUnique_DLR_of_code"
+      file: "Phase3/LatticeGauge/WilsonDLRUniqueness.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S67.KΛ_sub_integral_le_of_abs"
+      file: "Phase3/LatticeGauge/WilsonSpatialCovariance.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S67.cov_le_of_abs"
+      file: "Phase3/LatticeGauge/WilsonSpatialCovariance.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S67.cov_ind_le"
+      file: "Phase3/LatticeGauge/WilsonSpatialCovariance.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
 automation:
   methods:
     - method: "agent"
@@ -1140,7 +1304,18 @@ automation:
     2366e4dd…, PR #65) is integrated on main, audited (QA1 reproduction with
     its addendum A1), reviewed (Kimi, by reading, with its errata C1) and
     CI-verified. At consolidation on 2026-12-19, no tag or release existed
-    and the separately reserved DOI was not in that package.
+    and the separately reserved DOI was not in that package. Its documentary
+    consolidation (6e3ae992…, PR #66, runs 560 and 561) and editorial
+    correction (d0a907e8…, PR #67, run 563 on main) form the Version 66
+    snapshot, tag zenodo-v66, GitHub Release of 2026-12-20, Zenodo DOI
+    10.5281/zenodo.25428698 recorded as published as informed by the
+    coordination, which checked the public record (the documentary sessions
+    did not consult Zenodo); the manifest is an asset of the Version 66
+    GitHub Release. Stone 67 (merge 10ae205c…, PR #68; comment correction
+    a0500892…, PR #69) is integrated on main, audited (QA1 reproduction with
+    its addendum A1), reviewed (Kimi, by reading, with its errata C1 and C2)
+    and CI-verified. At consolidation on 2026-12-21, no tag, release or DOI
+    of its own existed.
 
 fidelity:
   divergences: >
@@ -1211,10 +1386,15 @@ review:
     04dd3f2b…, run 557, id 50531645598; pull-request run 556, id 50530393034,
     on the provisional merge adf9fb4e…) and for its docstring correction
     (merge commit 2366e4dd…, run 559, id 50538656107; pull-request run 558,
-    id 50537075945, on the provisional merge 610e4187…). Complementary
+    id 50537075945, on the provisional merge 610e4187…), for the Version 66
+    commit d0a907e8… (run 563), for Stone 67 (merge commit 10ae205c…, run
+    565, id 50862576444; pull-request run 564, id 50858667380, on the
+    provisional merge 7ed3e647…) and for its comment correction (merge
+    commit a0500892…, run 567, id 50894742444; pull-request run 566, id
+    50891024425, on the provisional merge 13dfc784…). Complementary
     execution of the Stone 57 auditor's tests on the Manus Sandbox platform
     (a re-execution on a third bench, not an audit; docs/audits/stone57/);
-    none for Stones 58 to 66.
+    none for Stones 58 to 67.
     Human review:
     coordinator's process audit. No
     peer review by human mathematicians has taken place; public discussions of
@@ -1426,7 +1606,7 @@ alignment:
       lean: "HasLatticeMassGap"
       module: "Phase3/LatticeGauge/Translation.lean"
       status: "not-formalized"
-      note: "Stated as a definition; no proof is claimed. Stone 62 proves that, on the periodic lattice, the predicate holds if and only if m > 0 and every correlation it quantifies over vanishes (hasLatticeMassGap_iff) and refutes it in the two-sign instance (not_hasLatticeMassGap_signs); those are theorems about the definition as stated, listed separately above, and the definition itself is unchanged and receives no proved status. Stone 63 neither uses nor touches the definition: its scalar limit for one pair of squares at each fixed positive shift is not a statement about the predicate. Stones 64, 65 and 66 neither use nor touch it either: the limit functional, the probability of local events, the infinite-lattice measure with those local laws and its invariance and DLR identities under the Wilson replacement of a block are not statements about the predicate. The physical mass gap remains open."
+      note: "Stated as a definition; no proof is claimed. Stone 62 proves that, on the periodic lattice, the predicate holds if and only if m > 0 and every correlation it quantifies over vanishes (hasLatticeMassGap_iff) and refutes it in the two-sign instance (not_hasLatticeMassGap_signs); those are theorems about the definition as stated, listed separately above, and the definition itself is unchanged and receives no proved status. Stone 63 neither uses nor touches the definition: its scalar limit for one pair of squares at each fixed positive shift is not a statement about the predicate. Stones 64, 65 and 66 neither use nor touch it either: the limit functional, the probability of local events, the infinite-lattice measure with those local laws and its invariance and DLR identities under the Wilson replacement of a block are not statements about the predicate. Stone 67 neither uses nor touches it either: the layered influence bound, the uniqueness of the DLR probability of the specification in the regime and the spatial covariance bound are not statements about the predicate. The physical mass gap remains open."
     - source: "Stone 66 — the exact increment of the torus Wilson action under the update of one link is the increment of the local energy of its six incident faces (project source entry; integrated at commit 04dd3f2b2911fc7c161145b548f45f7f9ba27fc4 from the audited candidate 74a4ed7325f6dee9fdf504b55064fd99360def15 (PR #64); one docstring line corrected at 2366e4dda7ef3be1e005ad18ee0463e62a3c0a2c (PR #65); Version 65 is the most recent GitHub Release and Stone 66 is later than it and not in it)"
       lean: "LatticeGauge.LocalLimit.Ext.W66.wilsonAction_update_sub"
       module: "Phase3/LatticeGauge/WilsonIncidentGeometry.lean"
@@ -1487,6 +1667,86 @@ alignment:
       module: "Phase3/LatticeGauge/WilsonDLRSpec.lean"
       status: "proved"
       note: "With the group and measure hypotheses of Result 41 and hR : Regime β χ, finite types ι and ι', injective e : ι → ZLink and e' : ι' → ZLink, a map j : ι → ι' with e' (j i) = e i for every i (the range of e is contained in the range of e'), any measurable f : Ω G → ℝ with |f| ≤ C and any U : Ω G: KΛ μm β χ e' (KΛ μm β χ e f) U = KΛ μm β χ e' f U. Route: the absorption of base replacements P e' (P e f) = P e' f under the same inclusion (P_P_of_subset, by Fubini on the product of the base laws, where the measurability and the bound of f are used), the factorization bΛ e' = bΛ e · ratio with ratio invariant under updF e (bΛ_eq_bΛ_mul_ratio, ratio_updF) and the normalization. No HasLocalLaw and no measure on the lattice enter; the identity is pointwise. The order matters (the inner replacement is the sub-block). P3 of the construction record derives the version for finsets s ⊆ t with the inclusion witness built from set inclusion."
+    - source: "Stone 67 — the influence of one link on the law of the redrawn value of another is at most δ if they share a plaquette and zero otherwise (project source entry; integrated at commit 10ae205c63a4fb478fbaeebe6bf9104fabd2b5b3 from the audited candidate b30f4bce1e16bf94736ee27aa0087c5a0901e72a (PR #68); 45 comment lines corrected at a0500892039a633e315d1518ed8868e3dfb5452e (PR #69); Version 66 is the most recent GitHub Release and Stone 67 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S67.abs_π_sub_le_c"
+      module: "Phase3/LatticeGauge/WilsonCommonShare.lean"
+      status: "proved"
+      note: "With [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G], μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], and hR : Regime β χ (0 ≤ β, Measurable χ, |χ| ≤ 1, β ≤ 1/40000); a link i, a measurable D ⊆ G, a link j and exteriors U V : Ω G with U l = V l for every l ≠ j: |π μm β χ i D U − π μm β χ i D V| ≤ c β i j, where π μm β χ i D U = K μm β χ i (ind (cylD i D)) U is the probability that the kernel ker (one i) U gives to the cylinder cylD i D = {W | W i ∈ D} (π_eq_ker), c β i j = if j ∈ N i then δ β else 0, N i = (star i).erase i, α β = exp (−12 β), δ β = 1 − α β. Route: K i f = α · P (one i) f + R i f (K_eq_αP_add_R) with 0 ≤ R i f ≤ δ C for 0 ≤ f ≤ C (R_nonneg, R_le), R i f local on s.erase i ∪ N i; the common share α · (μm D).toReal cancels (P_ind_cylD) and agreement on N i gives equality (π_congr_N); without the agreement hypothesis the bound is δ (abs_π_sub_le, no factor 2). It bounds the response of the redrawn value, not a distance between laws of whole configurations: ker (one i) U (cylD k {U k}) = 1 and ker (one i) V (cylD k {U k}) = 0 for k ≠ i with U k ≠ V k and {U k} measurable (ker_whole_config_gap). No optimality of the coefficients is claimed."
+    - source: "Stone 67 — every row sum of the influence coefficients over a finite set of links is at most q = 18 δ (project source entry; integrated at commit 10ae205c63a4fb478fbaeebe6bf9104fabd2b5b3 from the audited candidate b30f4bce1e16bf94736ee27aa0087c5a0901e72a (PR #68); 45 comment lines corrected at a0500892039a633e315d1518ed8868e3dfb5452e (PR #69); Version 66 is the most recent GitHub Release and Stone 67 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S67.sum_c_le"
+      module: "Phase3/LatticeGauge/WilsonCommonShare.lean"
+      status: "proved"
+      note: "With β : ℝ and 0 ≤ β only (no χ, no measure, no group structure beyond the definitions): for every link i and every finite T : Finset ZLink, ∑ j ∈ T, c β i j ≤ q β, where q β = 18 · δ β ≤ 216 β (q_le: δ ≤ 12 β from 1 + x ≤ exp x) and q β ≤ 27/5000 < 1 when β ≤ 1/40000 (q_le_q₀, q_lt_one). Route: the sum is δ times the cardinality of T ∩ N i, and (N i).card ≤ 18 (card_N_le: six incident faces, each with at most three other links). The coefficient is a majorant; the equality (N i).card = 18 is proved only in examples and not claimed in general."
+    - source: "Stone 67 — two functionals following the same replacement rule on a region containing r layers of links around the support of a nonnegative local test differ on it by at most C |s| q^r (project source entry; integrated at commit 10ae205c63a4fb478fbaeebe6bf9104fabd2b5b3 from the audited candidate b30f4bce1e16bf94736ee27aa0087c5a0901e72a (PR #68); 45 comment lines corrected at a0500892039a633e315d1518ed8868e3dfb5452e (PR #69); Version 66 is the most recent GitHub Release and Stone 67 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S67.gap_le_of_nonneg"
+      module: "Phase3/LatticeGauge/WilsonLayerEstimate.lean"
+      status: "proved"
+      note: "With [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G], μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], and hR : Regime β χ (0 ≤ β, Measurable χ, |χ| ≤ 1, β ≤ 1/40000); Φ Ψ : (Ω G → ℝ) → ℝ with hP : Pair μm β χ Φ Ψ A for a set A of links — both Lin (Φ c = c; 0 ≤ Φ f for nonnegative bounded measurable f; additive on bounded measurable tests; Φ (a · f) = a · Φ f for every f) and, for every i ∈ A and every f with IsLocal f s C and 0 ≤ f, either Φ (K i f) = Φ f and Ψ (K i f) = Ψ f, or there is g : G (which may depend on i and f) with Φ (fun W => f (Function.update W i g)) = Φ f and the same for Ψ; r : ℕ and s : Finset ZLink with ∀ i ∈ inside r s, i ∈ A, where inside 0 s = ∅, inside (n+1) s = s ∪ inside n (grow s), grow s = s ∪ s.biUnion N; f with IsLocal f s C, 0 ≤ f and f ≤ C: |Φ f − Ψ f| ≤ C * s.card * q β ^ r. Route: Cap Φ Ψ t b := ∀ C f, IsLocal f t C → 0 ≤ f → f ≤ C → |Φ f − Ψ f| ≤ b * C; cap_base gives Cap t |t|; cap_step gives Cap (insert i t) (α u + δ v) from Cap t u and Cap (t ∪ N i) v for i ∈ A, by the split K i f = α P i f + R i f on tests and the two alternatives of Pair.step (i ∈ t allowed); cap_layers proves Cap s (q^r |s|) by a double induction whose budget (1 − δ) z (q a + b) + δ z (q a + b + 18) ≤ z (q (a + 1) + b) uses only 18 δ ≤ q (budget) and card_union_le, paying a repeated neighbour twice and requiring no disjointness, independence or coupling. Companions: gap_le_ind (|s| q^r for indicators of local events), gap_le_of_abs (2 C |s| q^r for |f| ≤ C), gap_eq_zero_beta_zero (equality at β = 0 for 1 ≤ r), inside_succ_eq_halo (inside (r+1) s = halo r s). q⁰ = 1, so r = 0 gives only the trivial bound C |s|."
+    - source: "Stone 67 — redrawing one link of a finite injective block after redrawing the block is redrawing the block (project source entry; integrated at commit 10ae205c63a4fb478fbaeebe6bf9104fabd2b5b3 from the audited candidate b30f4bce1e16bf94736ee27aa0087c5a0901e72a (PR #68); 45 comment lines corrected at a0500892039a633e315d1518ed8868e3dfb5452e (PR #69); Version 66 is the most recent GitHub Release and Stone 67 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S67.KΛ_K_mem"
+      module: "Phase3/LatticeGauge/WilsonBlockComparison.lean"
+      status: "proved"
+      note: "With [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G], μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], and hR : Regime β χ (0 ≤ β, Measurable χ, |χ| ≤ 1, β ≤ 1/40000); a finite type ι, an injective e : ι → ZLink, x : ι, a measurable f : Ω G → ℝ with |f| ≤ C and any U : Ω G: KΛ μm β χ e (K μm β χ (e x) f) U = KΛ μm β χ e f U. Route: the Stone 66 consistency KΛ_KΛ_of_subset (Result 50) with the unit block one (e x) reindexed into e. As operators on functions K (e x) f is formed first; as a draw of configurations the block is drawn first and the link redrawn afterwards; the order is part of the statement (the other composition also equals the block, trivially, outside the tree). Consequences: f ↦ KΛ e f U is Fixed μm β χ on Set.range e (fixed_KΛ), as is integration against ker e U (fixed_ker, through integral_ker) and, for a measure with HasLocalLaw μm β χ μ, integration against μ on Set.univ (fixed_hasLocalLaw, the only use of HasLocalLaw in the module); operator algebra KΛ_add, KΛ_smul, KΛ_const, KΛ_le, KΛ_congr_fun, KΛ_frozen (a link outside the block is frozen at its exterior value)."
+    - source: "Stone 67 — two finite injective blocks under two arbitrary exteriors give a nonnegative local test values at most C |s| q^r apart when r layers around the support lie in both blocks (project source entry; integrated at commit 10ae205c63a4fb478fbaeebe6bf9104fabd2b5b3 from the audited candidate b30f4bce1e16bf94736ee27aa0087c5a0901e72a (PR #68); 45 comment lines corrected at a0500892039a633e315d1518ed8868e3dfb5452e (PR #69); Version 66 is the most recent GitHub Release and Stone 67 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S67.gap_KΛ_of_nonneg"
+      module: "Phase3/LatticeGauge/WilsonBlockComparison.lean"
+      status: "proved"
+      note: "With [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G], μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], and hR : Regime β χ (0 ≤ β, Measurable χ, |χ| ≤ 1, β ≤ 1/40000); finite types ι ι', injective e : ι → ZLink and e' : ι' → ZLink, any U V : Ω G, r : ℕ, s : Finset ZLink with ∀ i ∈ inside r s, i ∈ Set.range e ∩ Set.range e', and f with IsLocal f s C, 0 ≤ f and f ≤ C: |KΛ μm β χ e f U − KΛ μm β χ e' f V| ≤ C * s.card * q β ^ r. Route: the two block functionals are Fixed on their ranges (fixed_KΛ), hence a Pair on the intersection (Pair.of_fixed), and Result 53 applies. No agreement between U and V, no average over the boundary, no volume factor; the bound is pointwise in the exteriors. Companions: gap_KΛ_ind (|s| q^r for local events), gap_block_inside and gap_block_of_subset for the block blockOf (inside r s) and for any block containing inside r s; geometry: a link of star i has its origin displaced by at most one unit in each coordinate (star_near), so halo n s lies in the box of radius d + n when the origins of s lie in the box of radius d (inBox_halo) and a block covering that box contains inside (n+1) s (inside_subset_of_box) — a sufficient condition, not an optimal threshold, and not the torus threshold of Stone 66."
+    - source: "Stone 67 — two finite injective blocks under two arbitrary exteriors give a signed local test values at most 2 C |s| q^r apart (project source entry; integrated at commit 10ae205c63a4fb478fbaeebe6bf9104fabd2b5b3 from the audited candidate b30f4bce1e16bf94736ee27aa0087c5a0901e72a (PR #68); 45 comment lines corrected at a0500892039a633e315d1518ed8868e3dfb5452e (PR #69); Version 66 is the most recent GitHub Release and Stone 67 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S67.gap_KΛ_of_abs"
+      module: "Phase3/LatticeGauge/WilsonBlockComparison.lean"
+      status: "proved"
+      note: "With [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G], μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], and hR : Regime β χ (0 ≤ β, Measurable χ, |χ| ≤ 1, β ≤ 1/40000); the hypotheses of Result 55 with f only IsLocal f s C (|f| ≤ C, any sign): |KΛ μm β χ e f U − KΛ μm β χ e' f V| ≤ 2 * C * s.card * q β ^ r. Route: gap_le_of_abs through the shift f + C. No agreement of the exteriors, no average, no volume factor."
+    - source: "Stone 67 — the directed version: a link outside both blocks on which the two exteriors agree counts as an active layer (project source entry; integrated at commit 10ae205c63a4fb478fbaeebe6bf9104fabd2b5b3 from the audited candidate b30f4bce1e16bf94736ee27aa0087c5a0901e72a (PR #68); 45 comment lines corrected at a0500892039a633e315d1518ed8868e3dfb5452e (PR #69); Version 66 is the most recent GitHub Release and Stone 67 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S67.gap_directed_ind"
+      module: "Phase3/LatticeGauge/WilsonBlockComparison.lean"
+      status: "proved"
+      note: "With [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G], μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], and hR : Regime β χ (0 ≤ β, Measurable χ, |χ| ≤ 1, β ≤ 1/40000); injective e : ι → ZLink and e' : ι' → ZLink, exteriors U V : Ω G, r : ℕ, s : Finset ZLink with ∀ i ∈ inside r s, i ∈ directed e e' U V, where directed e e' U V = (Set.range e ∩ Set.range e') ∪ {i | i ∉ Set.range e ∧ i ∉ Set.range e' ∧ U i = V i}, and a local event B with IsLocalEvent B s: |KΛ μm β χ e (ind B) U − KΛ μm β χ e' (ind B) V| ≤ s.card * q β ^ r. Route: pair_directed — on a common link both functionals are fixed by the Wilson replacement (fixed_KΛ), and on a link outside both blocks with U i = V i both are fixed by freezing it to the common value U i (KΛ_frozen) — then gap_le_ind. A link of only one block is not active, even where the exteriors agree: the naive extension fails (the reviewer's completed counterexample in the sign model, outside the tree). Companions: gap_directed_of_nonneg (C |s| q^r for 0 ≤ f ≤ C); for the same block, gap_same_block_directed and gap_same_block_directed_ind (only the links where the exteriors differ have to be avoided)."
+    - source: "Stone 67 — the pinball at β = 0: the two block probabilities of a positive centre link coincide when a far neighbour is flipped (project source entry; integrated at commit 10ae205c63a4fb478fbaeebe6bf9104fabd2b5b3 from the audited candidate b30f4bce1e16bf94736ee27aa0087c5a0901e72a (PR #68); 45 comment lines corrected at a0500892039a633e315d1518ed8868e3dfb5452e (PR #69); Version 66 is the most recent GitHub Release and Stone 67 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S67.Flip.second_hit_zero"
+      module: "Phase3/LatticeGauge/WilsonPinball.lean"
+      status: "proved"
+      note: "In the sign model of Stone 66 — G = ℤˣ, μm = signLaw, χ = signChar — with i = two 0 and j = two 1 (the two perpendicular links at the origin), k₀ = (e 2, 1) (i ~ j ~ k₀ through shared plaquettes, k₀ ∉ star i: k_not_mem_star_i, by decide), Up : Ω ℤˣ the all-+ background, Vm = Function.update Up k₀ (−1), and the event Aev (two 0) = {U | U (two 0) = 1}: at β = 0, KΛ signLaw 0 signChar two (ind (Aev (two 0))) Vm = KΛ signLaw 0 signChar two (ind (Aev (two 0))) Up. The two block probabilities of the joint draw of {i, j} coincide; their common value 1/2 is not part of the statement (it follows separately from pK_beta_zero, in the external bridge P8). Companion at one link: first_hit_zero, K i (ind (Aev i)) Uj = K i (ind (Aev i)) Up at β = 0 with Uj = Function.update Up (two 1) (−1)."
+    - source: "Stone 67 — the pinball in the regime: redrawing two neighbouring links jointly detects a change at a link outside the star of the centre, strictly and with a gap at most q² (project source entry; integrated at commit 10ae205c63a4fb478fbaeebe6bf9104fabd2b5b3 from the audited candidate b30f4bce1e16bf94736ee27aa0087c5a0901e72a (PR #68); 45 comment lines corrected at a0500892039a633e315d1518ed8868e3dfb5452e (PR #69); Version 66 is the most recent GitHub Release and Stone 67 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S67.Flip.second_hit_window"
+      module: "Phase3/LatticeGauge/WilsonPinball.lean"
+      status: "proved"
+      note: "In the sign model with i, j, k₀, Up, Vm and the event Aev (two 0) as in Result 58, for 0 < β and β ≤ 1/40000, writing p = KΛ signLaw β signChar two (ind (Aev (two 0))) Up and p' = the same under Vm: 0 < p − p' ∧ p − p' ≤ q β ^ 2 ∧ q β ^ 2 ≤ (27/5000)^2. Route: the fields read inside the block draw — 12 or 8 for i according to the drawn j (d_i_updF_Up, d_i_updF_Vm), 12 or 8 for j on Up (d_j_updF_Up) and 8 or 4 for j on Vm (d_j_updF_Vm) — give, with a = pK β 12, b = pK β 8, c = pK β 4 and pK β d = 1/(1 + exp (−β d)), the four marginal identities p = b + (a − b) v, v = b + (a − b) p, p' = b + (a − b) v', v' = c + (b − c) p' (p_eq, v_eq, p'_eq, v'_eq), read off the real block law by the absorption of Result 54, K_ind_eq_pK and KΛ_affine; marginals_lt (an algebraic lemma adapted from the coordination's prototype via_absorption) gives p' < p (second_hit_strict); the ceiling is Result 57 with e = e' = two and r = 2, because Up and Vm differ only at k₀ ∉ star i = inside 2 {i} (gap_le_q_sq; inside_two_singleton_i); the two-exterior version alone gives only r = 1, since star i ⊄ range two (star_i_not_subset_two, gap_le_q_D2); q β ^ 2 ≤ (27/5000)^2 from q_le_q₀. One hit, for contrast: K i (ind (Aev i)) Vm = K i (ind (Aev i)) Up for 0 ≤ β ≤ 1/40000 (K_i_Vm_eq_Up, from K_ind_update_far of Stone 66; the equality holds for every β, the hypothesis being sufficient), while flipping j lowers the field of i from 12 to 8 (d_i_Uj) and K i (ind (Aev i)) Uj < K i (ind (Aev i)) Up for every 0 < β (first_hit_strict, no upper bound on β). The comparison is spatial (links sharing plaquettes) and conditional on the exteriors; it is not a time, an update order, a trajectory, a spontaneous correlation between i and k₀ or a statement about an infinite configuration. The sequential draws K j (K i f) Up = b + (a − b) a and K i (K j f) Up = a, with p < b + (a − b) a < a in the regime, are external results of the auditor and the coordination's probe, not theorems of the tree."
+    - source: "Stone 67 — two probabilities fixed by every single-link Wilson replacement on nonnegative local tests coincide (project source entry; integrated at commit 10ae205c63a4fb478fbaeebe6bf9104fabd2b5b3 from the audited candidate b30f4bce1e16bf94736ee27aa0087c5a0901e72a (PR #68); 45 comment lines corrected at a0500892039a633e315d1518ed8868e3dfb5452e (PR #69); Version 66 is the most recent GitHub Release and Stone 67 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S67.FixedOne.unique"
+      module: "Phase3/LatticeGauge/WilsonDLRUniqueness.lean"
+      status: "proved"
+      note: "With [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G], μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], and hR : Regime β χ (0 ≤ β, Measurable χ, |χ| ≤ 1, β ≤ 1/40000); μ ν : Measure (Ω G) with hμ : FixedOne μm β χ μ and hν : FixedOne μm β χ ν, where FixedOne μm β χ μ := IsProbabilityMeasure μ ∧ ∀ (i : ZLink) {f s C}, IsLocal f s C → (∀ U, 0 ≤ f U) → ∫ U, K μm β χ i f U ∂μ = ∫ U, f U ∂μ: μ = ν. Route: Pair.of_fixed makes f ↦ ∫ f dμ and f ↦ ∫ f dν a Pair on Set.univ; Result 53 (in its signed form) gives |∫ f dμ − ∫ f dν| ≤ 2 C |s| q^r for every r, and q < 1 (q_lt_one, from β ≤ 1/40000 — the only place where the upper bound on β enters this argument) gives ∫ f dμ = ∫ f dν for every local test (FixedOne.integral_eq), hence μ A = ν A on local events (FixedOne.measure_eq), hence μ = ν by MeasureTheory.ext_of_generate_finite on the π-system of local events, which generates the product σ-algebra (generateFrom_loc, Loc.inter of Stone 65) and on which μ univ = ν univ by the probability condition. Neither probability enters with HasLocalLaw, a witness measure, a Code or StandardBorelSpace. The probability condition is carrying: the zero measure satisfies the fixed-point equations and is excluded only by it. FixedOne.of_hasLocalLaw: a measure with the Stone 65 local laws is FixedOne (through integral_eq_integral_K of Stone 66)."
+    - source: "Stone 67 — two probabilities satisfying the DLR identities of the Wilson specification coincide: uniqueness of the DLR probability in the regime (project source entry; integrated at commit 10ae205c63a4fb478fbaeebe6bf9104fabd2b5b3 from the audited candidate b30f4bce1e16bf94736ee27aa0087c5a0901e72a (PR #68); 45 comment lines corrected at a0500892039a633e315d1518ed8868e3dfb5452e (PR #69); Version 66 is the most recent GitHub Release and Stone 67 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S67.DLR.unique"
+      module: "Phase3/LatticeGauge/WilsonDLRUniqueness.lean"
+      status: "proved"
+      note: "With [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G], μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], and hR : Regime β χ (0 ≤ β, Measurable χ, |χ| ≤ 1, β ≤ 1/40000); μ ν : Measure (Ω G) with hμ : DLR μm β χ μ and hν : DLR μm β χ ν, where DLR μm β χ μ := IsProbabilityMeasure μ ∧ ∀ {ι : Type} [Fintype ι] (e : ι → ZLink), Function.Injective e → ∀ {E B : Set (Ω G)}, MeasurableSet[extσ e] E → MeasurableSet B → μ (E ∩ B) = ∫⁻ U in E, ker μm β χ e U B ∂μ (the Stone 66 identity of Result 49 for every finite injective block indexed by a type of the small universe — every finite set of links, in particular every singleton, is covered — every event measurable for the exterior σ-algebra, not required to have positive mass, and every measurable B): μ = ν. Route: E = Set.univ gives μ.bind (ker e) = μ (DLR.bind_eq, through Measure.bind_apply and measurable_ker); lintegral_bind and integral_ker give ∫ KΛ e f dμ = ∫ f dμ for nonnegative bounded measurable f (DLR.integral_KΛ, the kernel being a probability kernel, ker_isProbabilityMeasure); the unit block one i with KΛ_one_eq gives FixedOne (DLR.fixedOne); then Result 60. Neither probability enters with HasLocalLaw, a witness measure, a Code or StandardBorelSpace, and the dependency closure of DLR.unique and FixedOne.unique over the whole project reaches none of them, nor any existence theorem (the auditor's trace). DLR.of_hasLocalLaw: a measure with the Stone 65 local laws is DLR (the Stone 66 theorem measure_inter_eq_lintegral_ker). This is uniqueness of the Gibbs probability for this specification (μm, β, χ) in the regime 0 ≤ β ≤ 1/40000; nothing is claimed for two different specifications, for general β, for a limit of finite-volume measures with boundary conditions (none is defined), for a spectral gap or for a continuum limit."
+    - source: "Stone 67 — existence and uniqueness of the DLR probability for a standard Borel group (project source entry; integrated at commit 10ae205c63a4fb478fbaeebe6bf9104fabd2b5b3 from the audited candidate b30f4bce1e16bf94736ee27aa0087c5a0901e72a (PR #68); 45 comment lines corrected at a0500892039a633e315d1518ed8868e3dfb5452e (PR #69); Version 66 is the most recent GitHub Release and Stone 67 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S67.existsUnique_DLR_of_standardBorel"
+      module: "Phase3/LatticeGauge/WilsonDLRUniqueness.lean"
+      status: "proved"
+      note: "With [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G], μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], and hR : Regime β χ (0 ≤ β, Measurable χ, |χ| ≤ 1, β ≤ 1/40000) and [StandardBorelSpace G]: ∃! μ : Measure (Ω G), DLR μm β χ μ. Route: the witness is muInf μm hR of Stone 65 (Result 34), which has the local laws (hasLocalLaw_muInf) and hence satisfies the DLR identities (DLR.of_hasLocalLaw, the Stone 66 theorem); uniqueness is Result 61. Existence enters only here, after the uniqueness; the Borel hypothesis is a sufficient route, not a proved necessity. Corollaries under [StandardBorelSpace G]: every DLR probability has the Stone 65 local laws (DLR.hasLocalLaw, by DLR.unique against muInf) and every FixedOne probability has them (FixedOne.hasLocalLaw)."
+    - source: "Stone 67 — existence and uniqueness of the DLR probability for a group with an explicit measurable code (project source entry; integrated at commit 10ae205c63a4fb478fbaeebe6bf9104fabd2b5b3 from the audited candidate b30f4bce1e16bf94736ee27aa0087c5a0901e72a (PR #68); 45 comment lines corrected at a0500892039a633e315d1518ed8868e3dfb5452e (PR #69); Version 66 is the most recent GitHub Release and Stone 67 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S67.existsUnique_DLR_of_code"
+      module: "Phase3/LatticeGauge/WilsonDLRUniqueness.lean"
+      status: "proved"
+      note: "With [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G], μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], and hR : Regime β χ (0 ≤ β, Measurable χ, |χ| ≤ 1, β ≤ 1/40000) and an explicit code : Code G (the measurable binary code of Stone 65): ∃! μ : Measure (Ω G), DLR μm β χ μ. Route: the witness is lam of Stone 65 (Result 32), which has the local laws (hasLocalLaw_lam_of_code) and hence satisfies the DLR identities; uniqueness is Result 61. The code route and the Borel route are two sufficient conditions for existence of the same unique probability, not two independent constructions of the uniqueness; neither is claimed necessary. The code route does not reach StandardBorelSpace or muInf in its terms (the auditor's trace)."
+    - source: "Stone 67 — the block kernel of a finite injective block covering r layers around the support of a local test is within 2 C |s| q^r of the integral against any measure with the Version 65 local laws, for every exterior (project source entry; integrated at commit 10ae205c63a4fb478fbaeebe6bf9104fabd2b5b3 from the audited candidate b30f4bce1e16bf94736ee27aa0087c5a0901e72a (PR #68); 45 comment lines corrected at a0500892039a633e315d1518ed8868e3dfb5452e (PR #69); Version 66 is the most recent GitHub Release and Stone 67 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S67.KΛ_sub_integral_le_of_abs"
+      module: "Phase3/LatticeGauge/WilsonSpatialCovariance.lean"
+      status: "proved"
+      note: "With [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G], μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], and hR : Regime β χ (0 ≤ β, Measurable χ, |χ| ≤ 1, β ≤ 1/40000); μ : Measure (Ω G) with hμ : HasLocalLaw μm β χ μ, a finite type ι, an injective e : ι → ZLink with ∀ i ∈ inside r s, i ∈ Set.range e, any U : Ω G and f with IsLocal f s C: |KΛ μm β χ e f U − ∫ V, f V ∂μ| ≤ 2 * C * s.card * q β ^ r; with the factor C instead of 2 C when 0 ≤ f ≤ C (KΛ_sub_integral_le_of_nonneg). Route: fixed_KΛ (the block functional is Fixed on range e) and fixed_hasLocalLaw (integration against μ is Fixed on every link; the local law supplies the probability property and the single-link invariance ∫ K i f dμ = ∫ f dμ of Stone 66) make the two functionals a Pair on range e ⊇ inside r s (Pair.of_fixed), and Result 53 applies. Pointwise in U: no average over the exterior. HasLocalLaw is the stated hypothesis; by Result 62, under [StandardBorelSpace G] every DLR probability satisfies it."
+    - source: "Stone 67 — the covariance of two bounded local observables with supports separated by r layers under any measure with the Version 65 local laws is at most 2 C D |s| q^r (project source entry; integrated at commit 10ae205c63a4fb478fbaeebe6bf9104fabd2b5b3 from the audited candidate b30f4bce1e16bf94736ee27aa0087c5a0901e72a (PR #68); 45 comment lines corrected at a0500892039a633e315d1518ed8868e3dfb5452e (PR #69); Version 66 is the most recent GitHub Release and Stone 67 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S67.cov_le_of_abs"
+      module: "Phase3/LatticeGauge/WilsonSpatialCovariance.lean"
+      status: "proved"
+      note: "With [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G], μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], and hR : Regime β χ (0 ≤ β, Measurable χ, |χ| ≤ 1, β ≤ 1/40000); μ : Measure (Ω G) with hμ : HasLocalLaw μm β χ μ, r : ℕ, f with IsLocal f s C, g with IsLocal g t D, and ∀ l ∈ t, l ∉ inside r s: |∫ U, f U * g U ∂μ − (∫ U, f U ∂μ) * ∫ U, g U ∂μ| ≤ 2 * C * D * s.card * q β ^ r; with the factor C D |s| q^r when 0 ≤ f ≤ C (cov_le_of_nonneg). Route (cov_core): with e = blockOf (inside r s) (injective; range_blockOf), the Stone 66 identity integral_mul_eq_integral_mul_KΛ pulls g — local on t, disjoint from the range of e — out of the block draw (the third use of the local law, after the probability property and the single-link invariance), so that the covariance equals ∫ g · (KΛ e f − ∫ f dμ) dμ, and Result 64 bounds KΛ e f U − ∫ f dμ pointwise by 2 C |s| q^r; integrability from the bounds (integrable_of_bound). No independence or factorization is assumed or concluded; the bound does not depend on |t| or on the exterior; the separation hypothesis is not decorative (with t = s = {i} and β = 0 the conclusion fails: covariance 1/4 against ceiling 0, the auditor's negative control). The rate q^r is in layers of plaquette incidence, not Euclidean distance; no optimality is claimed."
+    - source: "Stone 67 — the covariance bound for two local events with supports separated by r layers under any measure with the Version 65 local laws (project source entry; integrated at commit 10ae205c63a4fb478fbaeebe6bf9104fabd2b5b3 from the audited candidate b30f4bce1e16bf94736ee27aa0087c5a0901e72a (PR #68); 45 comment lines corrected at a0500892039a633e315d1518ed8868e3dfb5452e (PR #69); Version 66 is the most recent GitHub Release and Stone 67 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S67.cov_ind_le"
+      module: "Phase3/LatticeGauge/WilsonSpatialCovariance.lean"
+      status: "proved"
+      note: "With [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G], μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], and hR : Regime β χ (0 ≤ β, Measurable χ, |χ| ≤ 1, β ≤ 1/40000); μ : Measure (Ω G) with hμ : HasLocalLaw μm β χ μ, r : ℕ, A with IsLocalEvent A s, B with IsLocalEvent B t, and ∀ l ∈ t, l ∉ inside r s: |(μ (A ∩ B)).toReal − (μ A).toReal * (μ B).toReal| ≤ s.card * q β ^ r. Route: cov_le_of_nonneg for the indicators ind A and ind B (bounds 1), the probability property of μ (from the local law) turning the integrals of indicators into (μ ·).toReal. The statement is in reals through .toReal; no independence is claimed. Not claimed by Stone 67: a mixing rate in a dynamical sense, optimality of the rate or the constants, a spectral gap, a continuum limit, any statement about HasLatticeMassGap (unchanged, not-formalized)."
 
 acknowledgements: >
   Lean 4 and Mathlib communities. Michael R Douglas, Colin Bundschu, Jack
