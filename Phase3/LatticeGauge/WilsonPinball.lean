@@ -48,11 +48,11 @@ Fair sign model of the 66 (`G = ℤˣ`, `μm = signLaw`, `χ = signChar`).
 `i = two 0 = (0,0)`, `j = two 1 = (0,1)`, `k = (e₂, 1)`: `i ~ j ~ k`, `k ∉ star i`.
 `Up` is the all-`+` background, `Vm` differs only at `k`, the event is `A = {W | W i = +1}`.
 
-* One hit: `K i 1_A Up = K i 1_A Vm` (the flip at `k` is invisible to `i`), while flipping `j`
+* One hit: `K i 1_A Up = K i 1_A Vm` for `0 ≤ β ≤ 1/40000`. In contrast, flipping `j`
   lowers the field of `i` from `12` to `8`: strictly smaller response for `β > 0`, equal at `β = 0`.
-* Two hits: resampling the block `two` **jointly**, `KΛ two 1_A Vm < KΛ two 1_A Up` for `β > 0`
+* Two hits: resampling `two` **jointly**, `KΛ two 1_A Vm < KΛ two 1_A Up` for `0 < β ≤ 1/40000`
   and equality at `β = 0`, through the four marginal identities read off the real operators.
-* Reach: D3 gives `0 < KΛ two 1_A Up − KΛ two 1_A Vm ≤ q²` on this very example.
+* Reach: for `0 < β ≤ 1/40000`, strict response and D3 give `0 < KΛ two 1_A Up − KΛ two 1_A Vm ≤ q²`.
 -/
 
 namespace LatticeGauge.LocalLimit.Ext.W66.S67
@@ -358,7 +358,7 @@ theorem marginals_lt {a b c p v p' v' : ℝ} (hab : b < a) (hbc : c < b) (hb : 0
   rw [hi, hi']
   exact add_lt_add_left (mul_lt_mul_of_pos_left (lt_of_le_of_lt h2 h1) gap) b
 
-/-- **Second hit, `β > 0`.** Resampling `i` and `j` jointly, the flip at `k` — which `i` does
+/-- **Second hit, `0 < β ≤ 1/40000`.** Resampling `i` and `j` jointly, the flip at `k` — which `i` does
 not read — strictly lowers the probability that `i` comes out `+`. -/
 theorem second_hit_strict (hβ : 0 < β) (hs : β ≤ 1 / 40000) :
     KΛ signLaw β signChar two (ind (Aev (two 0))) Vm
@@ -370,7 +370,7 @@ theorem second_hit_strict (hβ : 0 < β) (hs : β ≤ 1 / 40000) :
     (KΛ_le signLaw hR two (isLocal_ind_Aev (two 0)).measurable (abs_ind_le_one _) Vm)
     (p_eq hR) (v_eq hR) (p'_eq hR) (v'_eq hR)
 
-/-- **Second hit, `β = 0`.** Both probabilities are `1/2`. -/
+/-- **Second hit, `β = 0`.** The two block probabilities coincide. -/
 theorem second_hit_zero :
     KΛ signLaw 0 signChar two (ind (Aev (two 0))) Vm
       = KΛ signLaw 0 signChar two (ind (Aev (two 0))) Up := by
@@ -412,7 +412,7 @@ theorem star_i_not_subset_two : ¬ (∀ l ∈ star (two 0), l ∈ Set.range two)
   obtain ⟨x, hx⟩ := h ((1, 0, 0, 0), 1) (by decide)
   fin_cases x <;> exact absurd hx (by decide)
 
-/-- **The second hit is seen, and bounded**: `0 < p − p' ≤ q² ≤ (27/5000)²`. -/
+/-- **Second hit for `0 < β ≤ 1/40000`**: `0 < p − p' ≤ q² ≤ (27/5000)²`. -/
 theorem second_hit_window (hβ : 0 < β) (hs : β ≤ 1 / 40000) :
     0 < KΛ signLaw β signChar two (ind (Aev (two 0))) Up
         - KΛ signLaw β signChar two (ind (Aev (two 0))) Vm ∧

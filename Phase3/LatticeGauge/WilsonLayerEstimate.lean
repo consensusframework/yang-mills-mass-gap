@@ -34,7 +34,7 @@ can they differ on a test local in `s`, in terms of the number of layers of `A` 
   infinite trajectory.
 * **Goal C.** `gap_le_of_nonneg`: `|Φ f - Ψ f| ≤ C |s| q^r` for `0 ≤ f ≤ C`; `gap_le_ind`: factor `1` for
   indicators; `gap_le_of_abs`: `2 C |s| q^r` for `|f| ≤ C`; `gap_le_of_nonneg_q₀` with `q₀^r`;
-  `gap_eq_zero_beta_zero`: at `β = 0` one pass gives equality. `q⁰ = 1` also at `β = 0`.
+  `gap_eq_zero_beta_zero`: at `β = 0`, one active layer suffices for equality. `q⁰ = 1` even at `β = 0`.
 
 ## What is and is not claimed
 
@@ -193,8 +193,8 @@ structure Fixed (β : ℝ) (χ : G → ℝ) (Φ : (Ω G → ℝ) → ℝ) (A : S
   fixed : ∀ i ∈ A, ∀ {f : Ω G → ℝ} {s : Finset ZLink} {C : ℝ}, IsLocal f s C → (∀ U, 0 ≤ f U) →
     Φ (K μm β χ i f) = Φ f
 
-/-- Two functionals following the **same rule** on `A`: on each `i ∈ A` either both are fixed
-by the Wilson replacement of `i`, or both are fixed by freezing `i` to one common value. -/
+/-- For each `i ∈ A` and each nonnegative local test, both functionals preserve its value under
+Wilson replacement or both do so by freezing `i` to a common value. Both the choice and the value may depend on the test. -/
 structure Pair (β : ℝ) (χ : G → ℝ) (Φ Ψ : (Ω G → ℝ) → ℝ) (A : Set ZLink) : Prop where
   Φlin : Lin Φ
   Ψlin : Lin Ψ
@@ -386,9 +386,9 @@ theorem cap_layers (hR : Regime β χ) {Φ Ψ : (Ω G → ℝ) → ℝ} {A : Set
     have e : q β ^ n * (q β * (s.card : ℝ)) = q β ^ (n + 1) * (s.card : ℝ) := by ring
     rwa [e] at finished
 
-/-! ## Meta C, in its three forms -/
+/-! ## Goal C, in its three forms -/
 
-/-- **Meta C (positive tests).** `inside r s ⊆ A`, `0 ≤ f ≤ C` local in `s`:
+/-- **Goal C (nonnegative tests).** `inside r s ⊆ A`, `0 ≤ f ≤ C` local in `s`:
 `|Φ f − Ψ f| ≤ C |s| q^r`. -/
 theorem gap_le_of_nonneg (hR : Regime β χ) {Φ Ψ : (Ω G → ℝ) → ℝ} {A : Set ZLink}
     (hP : Pair μm β χ Φ Ψ A) {r : ℕ} {s : Finset ZLink} (ok : ∀ i ∈ inside r s, i ∈ A)
@@ -398,7 +398,7 @@ theorem gap_le_of_nonneg (hR : Regime β χ) {Φ Ψ : (Ω G → ℝ) → ℝ} {A
   calc |Φ f - Ψ f| ≤ q β ^ r * (s.card : ℝ) * C := h
     _ = C * s.card * q β ^ r := by ring
 
-/-- **Meta C (events).** Factor `1`: `|Φ 1_B − Ψ 1_B| ≤ |s| q^r`. -/
+/-- **Goal C (events).** Factor `1`: `|Φ 1_B − Ψ 1_B| ≤ |s| q^r`. -/
 theorem gap_le_ind (hR : Regime β χ) {Φ Ψ : (Ω G → ℝ) → ℝ} {A : Set ZLink}
     (hP : Pair μm β χ Φ Ψ A) {r : ℕ} {s : Finset ZLink} (ok : ∀ i ∈ inside r s, i ∈ A)
     {B : Set (Ω G)} (hB : IsLocalEvent B s) :
@@ -407,7 +407,7 @@ theorem gap_le_ind (hR : Regime β χ) {Φ Ψ : (Ω G → ℝ) → ℝ} {A : Set
     (fun U => (abs_le.mp (abs_ind_le_one B U)).2)
   rwa [one_mul] at h
 
-/-- **Meta C (signed tests).** `|f| ≤ C`: `|Φ f − Ψ f| ≤ 2 C |s| q^r`, by shifting to `f + C`. -/
+/-- **Goal C (signed tests).** `|f| ≤ C`: `|Φ f − Ψ f| ≤ 2 C |s| q^r`, by shifting to `f + C`. -/
 theorem gap_le_of_abs (hR : Regime β χ) {Φ Ψ : (Ω G → ℝ) → ℝ} {A : Set ZLink}
     (hP : Pair μm β χ Φ Ψ A) {r : ℕ} {s : Finset ZLink} (ok : ∀ i ∈ inside r s, i ∈ A)
     {C : ℝ} {f : Ω G → ℝ} (hf : IsLocal f s C) :

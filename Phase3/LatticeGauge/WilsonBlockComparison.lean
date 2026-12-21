@@ -14,8 +14,8 @@ exterior conditions, and how do the layers sit in the boxes of `ℤ⁴`?
 
 ## The statement
 
-* **D1 (absorption).** For an injective block `e` and `x`, `KΛ e (K (e x) f) U = KΛ e f U` (`KΛ_K_mem`:
-  first the block, then the link). Hence `f ↦ KΛ e f U` is `Fixed` on `range e` (`fixed_KΛ`), as is
+* **D1 (absorption).** For an injective block `e`, every `x` and bounded measurable `f`, `KΛ e (K (e x) f) U = KΛ e f U`
+  (`KΛ_K_mem`: draw the block, then the link). Hence `f ↦ KΛ e f U` is `Fixed` on `range e` (`fixed_KΛ`), as is
   integration against `ker e U` (`fixed_ker`, through `integral_ker`). `fixed_hasLocalLaw`: integration against
   a measure with `HasLocalLaw` is `Fixed` on every link (this is the **only** declaration of this module
   using `HasLocalLaw`; it is consumed in Stone 67 (VI)). Operator algebra of `KΛ`: `KΛ_add`, `KΛ_smul`,
@@ -48,9 +48,9 @@ import LatticeGauge.WilsonLayerEstimate
 
 D1. For a finite injective block `e` and any exterior `U`, the functional
 `f ↦ KΛ e f U` is fixed by the Wilson replacement of each link of the block
-(`KΛ e (K (e x) f) U = KΛ e f U`, first the block then the link, never the
-other way), and so is integration against `ker e U`; integration against a
-measure with the local laws of the 66 is fixed by every link.
+(`KΛ e (K (e x) f) U = KΛ e f U`: first form the link observable, then average over
+the block; in sampling order, draw the block first). The same holds for integration
+against `ker e U`. A measure with the Version 65 local laws is fixed at every link.
 D2. Two blocks `e, e'`, two arbitrary exteriors `U, V`: if `inside r s ⊆ range e ∩ range e'`
 then `|KΛ e f U − KΛ e' f V| ≤ C |s| q^r` for `0 ≤ f ≤ C` local in `s`.
 D3. Directed version: a link outside both blocks on which `U` and `V` agree is active too.
@@ -137,7 +137,7 @@ theorem lin_KΛ (hR : Regime β χ) (e : ι → ZLink) (U : Ω G) :
   add mf hf mg hg := KΛ_add μm hR e mf hf mg hg U
   smul f a := KΛ_smul μm e f a U
 
-/-! ## D1 — absorption: first the block, then the link -/
+/-! ## D1 — absorption: draw the block, then the link -/
 
 /-- **D1.** `KΛ e (K (e x) f) U = KΛ e f U` (adapted from the coordination prototype `absorb`). -/
 theorem KΛ_K_mem (hR : Regime β χ) {e : ι → ZLink} (he : Function.Injective e) (x : ι)
