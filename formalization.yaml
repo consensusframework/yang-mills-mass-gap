@@ -544,11 +544,84 @@ project:
     temporal mixing rate (the pinball is spatial and conditional on the
     exteriors), a spectral gap, a continuum limit, any new statement about
     HasLatticeMassGap.
+    Stone 68 (integrated on main at commit
+    690adf64a0d13fe1e3c4dbe99e1f7dabcac5d82f, PR #72, from the audited
+    candidate 29824ba7a89556405d2552a4c08366db3eb4be35; two comment lines of
+    the header of WilsonUnitaryReflection.lean corrected at
+    9412a7411485297b043cc01b72d8ce208efda1c9, PR #73, no proof, type,
+    command or line number changed; no tag, GitHub Release or DOI at
+    consolidation on 2026-12-27; Version 67, commit
+    cd862831c98d5bbab8413d2bd6f0c389a2825700, tag zenodo-v67, is the most
+    recent GitHub Release, of 2026-12-22, and its Zenodo DOI
+    10.5281/zenodo.25505697 is recorded as published as informed by the
+    coordination) — eight modules in the namespace
+    LatticeGauge.LocalLimit.Ext.W66.S68 on the time reflection of the
+    lattice: σ (t, x) = (−t, x) on sites; z ℓ = 2t + [d = 0] the height of a
+    link; ρ ℓ the reflected link (a temporal link ((t, x), 0) to
+    ((−t, x) − e 0, 0), a spatial link to its reflected place); θ U ℓ =
+    (U (ρ ℓ))⁻¹ on temporal links and U (ρ ℓ) otherwise; Θ f = f ∘ θ; Pos s
+    the closed positive half (every link of s at height ≥ 0, the plane of
+    sites t = 0 included) and Plane s the plane (height 0); A r s =
+    (inside r s).filter (0 < z) the strictly positive block at depth r, Kp
+    and Km the Stone 66 block kernels of that block and of its reflection;
+    planeOnly U the configuration that keeps the plane and sets every other
+    link to 1; hr r s f U = Kp r s f (planeOnly U) the plane predictor;
+    ε β C s r = 2 C |s| q^r with the q of Stone 67; B μ f g = ∫ f · Θ g dμ
+    the reflected form; IsPlane h the bounded observables local on a finite
+    set of links of height 0; Risk μ f h = ∫ (f − h)² dμ; L μ f = ∫ f² dμ −
+    B μ f f; Cov μ f = ∫ f Θf dμ − ∫ f dμ · ∫ Θf dμ. Three explicit
+    symmetries appear as hypotheses where stated and are never deduced from
+    the regime: μm.IsInvInvariant, IsClassFunction χ and ∀ g, χ g⁻¹ = χ g.
+    Results (in the regime 0 ≤ β ≤ 1/40000 and for μ with the Stone 65 local
+    laws unless stated; the observables real, measurable, bounded and local
+    on finite sets of links of the closed positive half): (67) for an
+    injective block b, under the three symmetries alone (no regime, no
+    measure on configurations), KΛ (ρ ∘ b) (Θ f) U = KΛ b f (θ U)
+    (KΛ_reflect); (68) for every r, B μ f g = ∫ Kp r s f · Km r t (Θ g) dμ
+    (B_eq_KK; the exact seam, without the symmetries); with the symmetries:
+    (69) |B μ f g − ∫ hr r s f · hr r t g dμ| ≤ D ε(β, C, s, r) +
+    C ε(β, D, t, r) (B_sub_hh_le); (70) B μ f g = B μ g f (B_symm); (71)
+    0 ≤ B μ f f (B_self_nonneg; semidefinite and on the diagonal); (72)
+    ∫ Θ f dμ = ∫ f dμ (integral_Θ_eq); (73) Risk μ f (hr r s f) − L μ f ≤
+    ε(β, C, s, r)² (risk_hr_sub_L_le; the left side nonnegative); (74)
+    sInf {Risk μ f h | IsPlane h} = L μ f (sInf_riskSet; a greatest lower
+    bound, no minimiser with a fixed finite support claimed); (75)
+    ∫ (f − ∫ f)² dμ − sInf = B μ f f − (∫ f)² (gain_eq); (76) B μ f f −
+    (∫ f)² = Cov μ f (gain_eq_cov); (77) B μ f g ² ≤ B μ f f · B μ g g
+    (B_sq_le; by the discriminant, no division by a diagonal); (78) B μ f f
+    = 0 ↔ ∀ h, IsPlane h → ∫ f h dμ = 0 (diag_eq_zero_iff_plane); (79) under
+    the layer separation ∀ l ∈ s.image ρ, l ∉ inside r s, 0 ≤ Cov μ f ≤
+    2 C² |s| q^r (cov_two_sided; the upper bound is (65) for f and Θ f and
+    needs neither Pos s nor the symmetries); (80) in the two-sign model at
+    β = 0 on the Version 65 measure μ0 = Pato.μsign, with X, Y, Z the
+    readings of the faces ((j, 0, 0, 0), 1, 2) for j = 0, 1, −1 and F =
+    (1 + X) Y, B μ0 F F = 0 while ∫ F² dμ0 = 2 (Foto.μ0_B_F_F; every moment
+    by the one-link cancellation under the local law, not by enumeration;
+    not independence: ∫ (F² − 2)((Θ F)² − 2) dμ0 = 4, and the events
+    {F = 0} and {Θ F = 0} coincide with the plane event {X = −1} of
+    probability 1/2); (81) with H = |F| − 1 = X, B μ0 H H = 1
+    (Foto.μ0_B_H_H; the plane predicts H with zero risk); (82) for U(n) with
+    [NeZero n], the Haar probability and the normalised real trace, on the
+    Version 65 law μU n, the two-sided covariance bound
+    (Unitary.unitary_cov_two_sided), with the instances of (70)–(72), (74),
+    (76) and (77), uChar n g⁻¹ = uChar n g and the Polish structure of U(n);
+    U(n) is not SU(n). Not claimed: transfer dynamics, a transfer matrix, an
+    Osterwalder–Schrader reconstruction, a spectral gap, a continuum limit,
+    anything about the strict halves, about β > 0 in the sign example,
+    about a loss of memory along the time axis or about β outside the
+    regime, any new statement about HasLatticeMassGap; the reflection is a
+    geometric operation on sites and links, not an evolution in time;
+    positivity is semidefinite and on the diagonal for observables of the
+    closed positive half (cross entries may be negative, and the diagonal
+    may be negative outside that half).
     Phase 3 treats finite lattices, the limits above, the measure of Stone
-    65, its DLR identities (Stone 66) and the uniqueness of the DLR
-    probability of that specification in the regime (Stone 67). It does not
+    65, its DLR identities (Stone 66), the uniqueness of the DLR
+    probability of that specification in the regime (Stone 67) and the
+    reflection positivity of that specification in the plane of sites
+    t = 0 with the optimal plane prediction (Stone 68). It does not
     treat two different specifications or β outside the regime, define
-    finite-volume measures with boundary conditions or their limit, take a
+    finite-volume measures with boundary conditions or their limit, define
+    a transfer matrix, take a
     continuum limit or prove a mass gap. It does not
     establish the continuum Yang–Mills existence or mass-gap statement
     required by the Clay Millennium Problem.
@@ -766,7 +839,31 @@ status:
     exactly one for a standard Borel group or an explicit code) and the
     spatial covariance bound for measures with the Stone 65 local laws
     (Stone 67, integrated at commit 10ae205c…, 45 comment lines corrected at
-    a0500892…). Out of scope: uniqueness among DLR probabilities for two
+    a0500892…; Version 67, tag zenodo-v67 at cd862831…, GitHub Release of
+    2026-12-22, Zenodo DOI 10.5281/zenodo.25505697 recorded as published as
+    informed by the coordination), and, for that specification in the regime
+    and under three explicit symmetries (the single-link law invariant under
+    inversion, the character a class function invariant under inversion), the
+    exact transport of the block kernel across the time reflection in the
+    plane of sites t = 0, the reflected form E[f · Θg] on bounded local
+    observables of the closed positive half (exact seam, symmetry,
+    semidefinite positivity on the diagonal, invariance of the mean), the
+    optimal plane prediction (infimum of the quadratic risk over plane
+    predictors equal to E[f²] − B(f, f), the gain over the mean equal to the
+    reflected covariance, the constructed predictors within (2 C |s| q^r)² of
+    the infimum), the Cauchy–Schwarz inequality and the characterization of
+    the zero diagonal as orthogonality to the plane, the two-sided covariance
+    bound 0 ≤ Cov(f, Θf) ≤ 2 C² |s| q^r under layer separation, the sign
+    photograph at β = 0 (E[F²] = 2 with B(F, F) = 0 for F = (1 + X) Y, and
+    B(H, H) = 1 for H = |F| − 1 = X) and the U(n) instance (Stone 68,
+    integrated at commit 690adf64…, two comment lines corrected at
+    9412a741…). Out of scope: transfer dynamics, a transfer matrix, an
+    Osterwalder–Schrader reconstruction or any spectral statement (Stone 68
+    proves reflection positivity and the optimal plane prediction for one
+    specification at fixed lattice spacing; the reflection is a geometric
+    operation on sites and links, not an evolution in time; nothing is
+    claimed about SU(n), about the strict halves, about β > 0 in the sign
+    example or about a loss of memory along the time axis), uniqueness among DLR probabilities for two
     different specifications or outside the regime (Stone 67 proves it for
     one specification with 0 ≤ β ≤ 1/40000; Stone 66 proves the identities
     for every measure with the Stone 65 local laws; no finite-volume
@@ -782,7 +879,7 @@ status:
     optimal budget, uniqueness of the minimizing budget, mass gap
     (HasLatticeMassGap is stated, not proved; Stone 62 characterizes it on
     the periodic lattice and refutes it in a two-sign instance without
-    changing it, and claims no physical mass gap; Stones 63 to 67 do
+    changing it, and claims no physical mass gap; Stones 63 to 68 do
     not touch it), uniqueness among Gibbs measures of different
     specifications or outside the regime, independence of boundary
     conditions in the sense of a limit of finite-volume measures (not
@@ -1132,6 +1229,86 @@ status:
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S68.KΛ_reflect"
+      file: "Phase3/LatticeGauge/WilsonReflectionTransport.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S68.B_eq_KK"
+      file: "Phase3/LatticeGauge/WilsonReflectionSeam.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S68.B_sub_hh_le"
+      file: "Phase3/LatticeGauge/WilsonReflectionSeam.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S68.B_symm"
+      file: "Phase3/LatticeGauge/WilsonReflectionSeam.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S68.B_self_nonneg"
+      file: "Phase3/LatticeGauge/WilsonReflectionSeam.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S68.integral_Θ_eq"
+      file: "Phase3/LatticeGauge/WilsonReflectionSeam.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S68.risk_hr_sub_L_le"
+      file: "Phase3/LatticeGauge/WilsonReflectionGain.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S68.sInf_riskSet"
+      file: "Phase3/LatticeGauge/WilsonReflectionGain.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S68.gain_eq"
+      file: "Phase3/LatticeGauge/WilsonReflectionGain.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S68.gain_eq_cov"
+      file: "Phase3/LatticeGauge/WilsonReflectionGain.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S68.B_sq_le"
+      file: "Phase3/LatticeGauge/WilsonReflectionZero.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S68.diag_eq_zero_iff_plane"
+      file: "Phase3/LatticeGauge/WilsonReflectionZero.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S68.cov_two_sided"
+      file: "Phase3/LatticeGauge/WilsonReflectionZero.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S68.Foto.μ0_B_F_F"
+      file: "Phase3/LatticeGauge/WilsonSignPhotograph.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S68.Foto.μ0_B_H_H"
+      file: "Phase3/LatticeGauge/WilsonSignPhotograph.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LatticeGauge.LocalLimit.Ext.W66.S68.Unitary.unitary_cov_two_sided"
+      file: "Phase3/LatticeGauge/WilsonUnitaryReflection.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
 automation:
   methods:
     - method: "agent"
@@ -1316,6 +1493,18 @@ automation:
     its addendum A1), reviewed (Kimi, by reading, with its errata C1 and C2)
     and CI-verified. At consolidation on 2026-12-21, there was no tag or GitHub
     Release for Stone 67. The consolidation materials supplied no version DOI.
+    Its documentary consolidation (aceb207e…, PR #70, run 569 on main) and
+    editorial correction (cd862831…, PR #71, run 571 on main) form the
+    Version 67 snapshot, tag zenodo-v67, GitHub Release of 2026-12-22, Zenodo
+    DOI 10.5281/zenodo.25505697 recorded as published as informed by the
+    coordination, which checked both channels (the documentary sessions did
+    not consult Zenodo); the manifest is an asset of the Version 67 GitHub
+    Release. Stone 68 (merge 690adf64…, PR #72; comment correction
+    9412a741…, PR #73) is integrated on main, audited (QA1 reproduction with
+    its addendum A1), reviewed (Kimi, by reading with own exact
+    recomputations, with its errata C1) and CI-verified (runs 572 to 575).
+    At consolidation on 2026-12-27, there was no tag, GitHub Release or DOI
+    for Stone 68.
 
 fidelity:
   divergences: >
@@ -1336,12 +1525,12 @@ review:
   status: "agent-reviewed"
   reviewers:
     - "GPT-5.6 \"Sol\" (AI model) — architect's review of every module"
-    - "Kimi 3 (AI model) — external adversarial mathematical review (Stone 51); final adversarial mathematical and code review of the integrated Stone 52 at 00600e03e36f5fdfdfda1983a17929c3efa6b44f, with errata C1 and addendum C2, reading only, no Lean execution by the reviewer; final adversarial review of the Stone 53 candidate abad16674ab9b713c7ef9d0344c8f5cc02b09739 with errata C1, reading only, no Lean execution, not blind; adversarial review of the Stone 54 scientific merge 9c0f6fdecee5c8628a2434d032e421edc78bb722, reading and mathematical analysis, no Lean execution, not blind; adversarial review of the Stone 55 candidate 0c50b6d5e23915f13d6f36d560a58ba6f24ae97b and scientific merge d6ce3d7232f08b5f975dfa8c6f43ec5031937e10 with errata C1 on the attribution of the tests, reading and mathematical analysis, no Lean execution, not blind; adversarial review of the Stone 56 candidate a2fcf8e9050c470b83c7b95cc45d9512b38fcfc1 and scientific merge ead481456bc8637b2b7c22e867cc49f99f4ab375, reading and mathematical analysis, no Lean execution, not blind, no errata; adversarial review of the Stone 57 candidate c936d4617f3e6f35ea1431c2fa9496b235940f5a and scientific merge b66c255c83bba02dc8d53158279296bbf7ea005c, reading and mathematical analysis with own custody checks on the public Git objects, no Lean execution, not blind, no errata — the review identifies itself as Kimi K3 (docs/audits/stone57/kimi/); adversarial review of the Stone 58 scientific merge 69706b9a13a23b0f132418f2390d4030e1fcc78b and candidate d942edd3986ac8cb13a8d5958bf1e11461434794, reading and mathematical analysis with own custody checks, no Lean execution, not blind, with one errata C1 by the reviewer to its own report, verdict unchanged — the documents identify the reviewer as Kimi (Moonshot AI) (docs/audits/stone58/kimi/); adversarial review of the Stone 59 candidate dcd6e6b18a909914dd789667d9830bff106bc762 against the public base 52cc0915547a13c0b738b0b506d572d00b011a12, reading and mathematical analysis with own custody checks on the packaged files, no Lean execution, not blind, with one errata C1 by the reviewer to its own report, verdict unchanged (docs/audits/stone59/kimi/); adversarial review of the Stone 60 candidate 778e2c7b27f0357110ba83e9b466984747577823 against the public base 2ef6500deeb5dd7ddd70c5f208f690e9e0470353, reading and mathematical analysis with own custody checks on the files received and the public Git objects, no Lean execution, not blind, with two errata C1 and C2 by the reviewer to its own report prompted by the coordination's conference, verdict unchanged — the documents identify the reviewer as Kimi (K-ADV) (docs/audits/stone60/kimi/); adversarial review of the Stone 61 candidate bbff85082a694d9ca136b488e6d1a6973002c1bf against the public base 3c91be1c44033638c9fd002ba6684ca5c736f10e, reading and mathematical analysis with own custody checks cross-checked against Git, no Lean execution, not blind, with one errata C1 by the reviewer to its own report prompted by the coordination's observations, verdict unchanged — again as Kimi (K-ADV) (docs/audits/stone61/kimi/); adversarial review of the Stone 62 candidate c262bfc335b157b3318ef1764905b427bedb8d54 against the public base ecc2e892f86ee37575785ac92c654ff510534381, reading and mathematical analysis of the three modules and the interfaces consumed with own custody checks cross-checked against Git, no Lean execution, not blind, with one errata C1 by the reviewer to its own report prompted by the coordination's observations, verdict unchanged — again as Kimi (K-ADV) (docs/audits/stone62/kimi/); adversarial review of the Stone 63 candidate 50dec45890f977c4d75d85f750292b76a330d63c against the public base 57893cf2d46ef7b8c58b569c0cdc87171638f3fa, reading and mathematical analysis of the five modules and the interfaces consumed on six axes with own custody checks cross-checked against Git, no Lean execution, not blind, with one errata C1 by the reviewer to its own report prompted by the coordination's tape, verdict unchanged — again as Kimi (K-ADV) (docs/audits/stone63/kimi/)"
+    - "Kimi 3 (AI model) — external adversarial mathematical review (Stone 51); final adversarial mathematical and code review of the integrated Stone 52 at 00600e03e36f5fdfdfda1983a17929c3efa6b44f, with errata C1 and addendum C2, reading only, no Lean execution by the reviewer; final adversarial review of the Stone 53 candidate abad16674ab9b713c7ef9d0344c8f5cc02b09739 with errata C1, reading only, no Lean execution, not blind; adversarial review of the Stone 54 scientific merge 9c0f6fdecee5c8628a2434d032e421edc78bb722, reading and mathematical analysis, no Lean execution, not blind; adversarial review of the Stone 55 candidate 0c50b6d5e23915f13d6f36d560a58ba6f24ae97b and scientific merge d6ce3d7232f08b5f975dfa8c6f43ec5031937e10 with errata C1 on the attribution of the tests, reading and mathematical analysis, no Lean execution, not blind; adversarial review of the Stone 56 candidate a2fcf8e9050c470b83c7b95cc45d9512b38fcfc1 and scientific merge ead481456bc8637b2b7c22e867cc49f99f4ab375, reading and mathematical analysis, no Lean execution, not blind, no errata; adversarial review of the Stone 57 candidate c936d4617f3e6f35ea1431c2fa9496b235940f5a and scientific merge b66c255c83bba02dc8d53158279296bbf7ea005c, reading and mathematical analysis with own custody checks on the public Git objects, no Lean execution, not blind, no errata — the review identifies itself as Kimi K3 (docs/audits/stone57/kimi/); adversarial review of the Stone 58 scientific merge 69706b9a13a23b0f132418f2390d4030e1fcc78b and candidate d942edd3986ac8cb13a8d5958bf1e11461434794, reading and mathematical analysis with own custody checks, no Lean execution, not blind, with one errata C1 by the reviewer to its own report, verdict unchanged — the documents identify the reviewer as Kimi (Moonshot AI) (docs/audits/stone58/kimi/); adversarial review of the Stone 59 candidate dcd6e6b18a909914dd789667d9830bff106bc762 against the public base 52cc0915547a13c0b738b0b506d572d00b011a12, reading and mathematical analysis with own custody checks on the packaged files, no Lean execution, not blind, with one errata C1 by the reviewer to its own report, verdict unchanged (docs/audits/stone59/kimi/); adversarial review of the Stone 60 candidate 778e2c7b27f0357110ba83e9b466984747577823 against the public base 2ef6500deeb5dd7ddd70c5f208f690e9e0470353, reading and mathematical analysis with own custody checks on the files received and the public Git objects, no Lean execution, not blind, with two errata C1 and C2 by the reviewer to its own report prompted by the coordination's conference, verdict unchanged — the documents identify the reviewer as Kimi (K-ADV) (docs/audits/stone60/kimi/); adversarial review of the Stone 61 candidate bbff85082a694d9ca136b488e6d1a6973002c1bf against the public base 3c91be1c44033638c9fd002ba6684ca5c736f10e, reading and mathematical analysis with own custody checks cross-checked against Git, no Lean execution, not blind, with one errata C1 by the reviewer to its own report prompted by the coordination's observations, verdict unchanged — again as Kimi (K-ADV) (docs/audits/stone61/kimi/); adversarial review of the Stone 62 candidate c262bfc335b157b3318ef1764905b427bedb8d54 against the public base ecc2e892f86ee37575785ac92c654ff510534381, reading and mathematical analysis of the three modules and the interfaces consumed with own custody checks cross-checked against Git, no Lean execution, not blind, with one errata C1 by the reviewer to its own report prompted by the coordination's observations, verdict unchanged — again as Kimi (K-ADV) (docs/audits/stone62/kimi/); adversarial review of the Stone 63 candidate 50dec45890f977c4d75d85f750292b76a330d63c against the public base 57893cf2d46ef7b8c58b569c0cdc87171638f3fa, reading and mathematical analysis of the five modules and the interfaces consumed on six axes with own custody checks cross-checked against Git, no Lean execution, not blind, with one errata C1 by the reviewer to its own report prompted by the coordination's tape, verdict unchanged — again as Kimi (K-ADV) (docs/audits/stone63/kimi/); adversarial review of the Stone 68 candidate 29824ba7a89556405d2552a4c08366db3eb4be35 against the public base cd862831c98d5bbab8413d2bd6f0c389a2825700, reading and mathematical analysis of the eight modules in full and of the interfaces consumed on eight axes with own custody checks and exact recomputations (free-group reduction of the reflected word, height sweep of admissible faces, the 2^12 sign configurations), eight attempted refutations failed, the optional challenge proved for plane factors and refuted outside the plane, no Lean execution, not blind, with one errata C1 by the reviewer to its own report prompted by the coordination's tape (inventory wording, the plane arm with a common support, the out-of-plane arm justified in the measure), verdict unchanged — again as Kimi (Moonshot AI) (docs/audits/stone68/kimi/)"
     - "Gemini (AI model; web interface, model version not exposed) — adversarial review of the Stone 59 candidate dcd6e6b18a909914dd789667d9830bff106bc762 by reading and mathematical analysis, no Lean execution, no hash recomputation, not blind, with one errata C1 to its own report prompted by the coordination's conference, verdict PASS NO ESCOPO unchanged; preserved as the first part received plus two coordination transcriptions (docs/audits/stone59/gemini/)"
     - "Codex v2 (AI model) — custody, reproduction and reading audit (Stone 51), independent from the Lean implementer but not independent from the architect's model family; not a human peer review"
     - "Manus AI 1.6 (AI model) — reproduction of gate 51-A"
-    - "GPT Astra (AI model) — review of the Stone 52 integration and custody checks on GitHub; architecture and review of the documentary consolidation; scientific architecture of Stones 53 to 63 (for Stones 57 to 63 under the name Can) and review of their sources, Git objects, evidence, packages, logs and publication metadata, without a Lean build of its own; for Stone 59, also the documentary conference of the CI logs and the log-reading script in docs/audits/stone59/tools/; for Stones 62 and 63, also the comparator and reference files of the certificate maps used by the publications"
-    - "Claude Fable 5.1 (AI model), separate auditing instance — seven stage audits of Stone 52 (gates A0, A, A/C1, B, C, D, E) on its own pinned bench; same model as the implementer, prior exposure declared from 52-B on, explicitly not blind for 52-E; reports and evidence in docs/audits/stone52/; for Stone 53, one reproduction by execution of the candidate abad16674ab9b713c7ef9d0344c8f5cc02b09739 on its own bench (113 modules rebuilt, own certificates and tests), same model as the constructor, not blind; report and evidence in docs/audits/stone53/; for Stone 54, one reproduction by execution of the candidate 410bde8146e8f14b698a03387da395a79f81f9eb (114 modules rebuilt, 0 replayed, own certificates and tests), same model, not blind; report and evidence in docs/audits/stone54/; for Stone 55, one reproduction by execution of the candidate 0c50b6d5e23915f13d6f36d560a58ba6f24ae97b (116 modules rebuilt from the committed manifest, 0 replayed, 68 own certificates, own tests W0–W5x), same model, not blind; report and evidence in docs/audits/stone55/; for Stone 56, one reproduction by execution of the candidate a2fcf8e9050c470b83c7b95cc45d9512b38fcfc1 (117 modules rebuilt from the committed manifest, 0 replayed, 269 certificates, own tests W0–W7x, the constructor's tests re-executed), same model, not blind, with one errata C1 by the same instance to its own record (verdict unchanged); report, errata and evidence in docs/audits/stone56/; for Stone 57, one reproduction by execution of the candidate c936d4617f3e6f35ea1431c2fa9496b235940f5a on a fresh bench (118 modules built from the Mathlib community cache at the manifest revisions, 0 replayed, 291 certificates, own tests Q0–Q8x, the constructor's tests re-executed), same model, not blind, no errata, read with the coordination's precisions D1–D3 and Q4d; report and evidence in docs/audits/stone57/; for Stone 58, one reproduction by execution of the candidate d942edd3986ac8cb13a8d5958bf1e11461434794 (119 modules built from the dependencies reused from its Stone 57 bench at the manifest revisions, 0 replayed, 317 certificates, own certificates of 32 declarations, own tests Q0–Q8x, the constructor's tests re-executed), same model, not blind, no errata, with its observations D1–D3 and T2/Q2 on the constructor's materials and read with the coordination's precision C58-Q6; report and evidence in docs/audits/stone58/; for Stone 59, one reproduction by execution of the candidate dcd6e6b18a909914dd789667d9830bff106bc762 reconstructed from the constructor's bundle (120 modules built from the dependencies reused from its Stone 57/58 bench at the manifest revisions, 0 replayed, 361 certificates, own certificates of the 44 declarations, own tests Q0–Q8x, the constructor's tests re-executed), same model, not blind, no errata, with five observations on the constructor's materials; report and evidence in docs/audits/stone59/; for Stone 60, one reproduction by execution of the candidate 778e2c7b27f0357110ba83e9b466984747577823 reconstructed from the constructor's bundle on a fresh bench (121 modules built from the dependencies materialized from the Mathlib community cache at the manifest revisions, 0 replayed, 411 certificates, own certificates of the 50 declarations, own tests Q0–Q7x, the constructor's tests re-executed), by an instance declaring the session model id claude-fable-5-2 (same model family), not blind, no errata, with one addendum A1 by that instance closing a custody pendency of its own record (verdict unchanged); report, addendum and evidence in docs/audits/stone60/; for Stone 61, one reproduction by execution of the candidate bbff85082a694d9ca136b488e6d1a6973002c1bf reconstructed from the constructor's bundle on the same bench (122 modules built from the dependencies of its Stone 60 worktree at the manifest revisions, 0 replayed, 433 certificates, own certificates of the 22 declarations with a command and of the abbrev, own tests R0–R5x, the constructor's tests re-executed), by the same instance declaring the session model id claude-fable-5-2, not blind, no errata, with one documentary finding on the constructor's report (corrected by the constructor's errata); report and evidence in docs/audits/stone61/; for Stone 62, one reproduction by execution of the candidate c262bfc335b157b3318ef1764905b427bedb8d54 reconstructed from the constructor's bundle on the same bench (125 modules built from the dependencies of its Stone 61 worktree at the manifest revisions, 0 replayed, 509 certificates audited by name and origin, own certificates of the 82 declarations including the six abbrevs, own tests S0–S4, the constructor's tests re-executed), by the same instance declaring the session model id claude-fable-5-2, not blind, with one addendum A1 by that instance closing a documentary pendency of its own record (the constructor's report, not received at audit time, read afterwards) and correcting two of its own sentences, and with two documentary limits of the constructor's materials (addressed by the constructor's errata); report, addendum and evidence in docs/audits/stone62/; for Stone 63, one reproduction by execution of the candidate 50dec45890f977c4d75d85f750292b76a330d63c reconstructed from the constructor's bundle on the same bench (130 modules built from the dependencies of its Stone 62 worktree at the manifest revisions, 0 replayed, 678 certificates audited by name and origin, own certificates and signatures of the 169 declarations, own tests T0–T8 including quantitative controls of the finite-volume error, the constructor's tests re-executed), by the same instance declaring the session model id claude-fable-5-2, not blind, no addendum, with four documentary findings on the constructor's materials (taken up by the constructor's errata); report and evidence in docs/audits/stone63/"
+    - "GPT Astra (AI model) — review of the Stone 52 integration and custody checks on GitHub; architecture and review of the documentary consolidation; scientific architecture of Stones 53 to 63 (for Stones 57 to 63 under the name Can) and review of their sources, Git objects, evidence, packages, logs and publication metadata, without a Lean build of its own; for Stone 59, also the documentary conference of the CI logs and the log-reading script in docs/audits/stone59/tools/; for Stones 62 and 63, also the comparator and reference files of the certificate maps used by the publications; for Stone 68, the scientific architecture (feasibility, construction, publication, correction and consolidation tapes, under the name Can), the four Lean prototypes and the Python controls of the feasibility tape, the ten Lean bridges proposed to the constructor, the two-line comment patch, and the readers and validation scripts of the certificate maps used by the publication, the correction and the consolidation, without a Lean build of its own"
+    - "Claude Fable 5.1 (AI model), separate auditing instance — seven stage audits of Stone 52 (gates A0, A, A/C1, B, C, D, E) on its own pinned bench; same model as the implementer, prior exposure declared from 52-B on, explicitly not blind for 52-E; reports and evidence in docs/audits/stone52/; for Stone 53, one reproduction by execution of the candidate abad16674ab9b713c7ef9d0344c8f5cc02b09739 on its own bench (113 modules rebuilt, own certificates and tests), same model as the constructor, not blind; report and evidence in docs/audits/stone53/; for Stone 54, one reproduction by execution of the candidate 410bde8146e8f14b698a03387da395a79f81f9eb (114 modules rebuilt, 0 replayed, own certificates and tests), same model, not blind; report and evidence in docs/audits/stone54/; for Stone 55, one reproduction by execution of the candidate 0c50b6d5e23915f13d6f36d560a58ba6f24ae97b (116 modules rebuilt from the committed manifest, 0 replayed, 68 own certificates, own tests W0–W5x), same model, not blind; report and evidence in docs/audits/stone55/; for Stone 56, one reproduction by execution of the candidate a2fcf8e9050c470b83c7b95cc45d9512b38fcfc1 (117 modules rebuilt from the committed manifest, 0 replayed, 269 certificates, own tests W0–W7x, the constructor's tests re-executed), same model, not blind, with one errata C1 by the same instance to its own record (verdict unchanged); report, errata and evidence in docs/audits/stone56/; for Stone 57, one reproduction by execution of the candidate c936d4617f3e6f35ea1431c2fa9496b235940f5a on a fresh bench (118 modules built from the Mathlib community cache at the manifest revisions, 0 replayed, 291 certificates, own tests Q0–Q8x, the constructor's tests re-executed), same model, not blind, no errata, read with the coordination's precisions D1–D3 and Q4d; report and evidence in docs/audits/stone57/; for Stone 58, one reproduction by execution of the candidate d942edd3986ac8cb13a8d5958bf1e11461434794 (119 modules built from the dependencies reused from its Stone 57 bench at the manifest revisions, 0 replayed, 317 certificates, own certificates of 32 declarations, own tests Q0–Q8x, the constructor's tests re-executed), same model, not blind, no errata, with its observations D1–D3 and T2/Q2 on the constructor's materials and read with the coordination's precision C58-Q6; report and evidence in docs/audits/stone58/; for Stone 59, one reproduction by execution of the candidate dcd6e6b18a909914dd789667d9830bff106bc762 reconstructed from the constructor's bundle (120 modules built from the dependencies reused from its Stone 57/58 bench at the manifest revisions, 0 replayed, 361 certificates, own certificates of the 44 declarations, own tests Q0–Q8x, the constructor's tests re-executed), same model, not blind, no errata, with five observations on the constructor's materials; report and evidence in docs/audits/stone59/; for Stone 60, one reproduction by execution of the candidate 778e2c7b27f0357110ba83e9b466984747577823 reconstructed from the constructor's bundle on a fresh bench (121 modules built from the dependencies materialized from the Mathlib community cache at the manifest revisions, 0 replayed, 411 certificates, own certificates of the 50 declarations, own tests Q0–Q7x, the constructor's tests re-executed), by an instance declaring the session model id claude-fable-5-2 (same model family), not blind, no errata, with one addendum A1 by that instance closing a custody pendency of its own record (verdict unchanged); report, addendum and evidence in docs/audits/stone60/; for Stone 61, one reproduction by execution of the candidate bbff85082a694d9ca136b488e6d1a6973002c1bf reconstructed from the constructor's bundle on the same bench (122 modules built from the dependencies of its Stone 60 worktree at the manifest revisions, 0 replayed, 433 certificates, own certificates of the 22 declarations with a command and of the abbrev, own tests R0–R5x, the constructor's tests re-executed), by the same instance declaring the session model id claude-fable-5-2, not blind, no errata, with one documentary finding on the constructor's report (corrected by the constructor's errata); report and evidence in docs/audits/stone61/; for Stone 62, one reproduction by execution of the candidate c262bfc335b157b3318ef1764905b427bedb8d54 reconstructed from the constructor's bundle on the same bench (125 modules built from the dependencies of its Stone 61 worktree at the manifest revisions, 0 replayed, 509 certificates audited by name and origin, own certificates of the 82 declarations including the six abbrevs, own tests S0–S4, the constructor's tests re-executed), by the same instance declaring the session model id claude-fable-5-2, not blind, with one addendum A1 by that instance closing a documentary pendency of its own record (the constructor's report, not received at audit time, read afterwards) and correcting two of its own sentences, and with two documentary limits of the constructor's materials (addressed by the constructor's errata); report, addendum and evidence in docs/audits/stone62/; for Stone 63, one reproduction by execution of the candidate 50dec45890f977c4d75d85f750292b76a330d63c reconstructed from the constructor's bundle on the same bench (130 modules built from the dependencies of its Stone 62 worktree at the manifest revisions, 0 replayed, 678 certificates audited by name and origin, own certificates and signatures of the 169 declarations, own tests T0–T8 including quantitative controls of the finite-volume error, the constructor's tests re-executed), by the same instance declaring the session model id claude-fable-5-2, not blind, no addendum, with four documentary findings on the constructor's materials (taken up by the constructor's errata); report and evidence in docs/audits/stone63/; for Stone 68, one reproduction by execution of the candidate 29824ba7a89556405d2552a4c08366db3eb4be35 in a fresh environment (the candidate reconstructed from the bundle, the nine dependencies fetched at the manifest revisions, 160 modules built and 0 replayed, own reader of the 1,784 certificates, 111 named tests and 15 anonymous examples in nine files with the first pass frozen before the second, 26 re-derived, 117 applied, 10 type-only and 122 read declarations), by the same instance declaring the session model id claude-fable-5-2, not blind, with the addendum A1 narrowing four of its own formulations and keeping the verdict PASS NO ESCOPO, one finding D-1 (a comment imprecision, corrected by PR #73); report and evidence in docs/audits/stone68/"
   notes: >
     Machine verification: Lean 4 kernel and GitHub Actions CI, green on main
     for the integrated Versions 49–53 (Version 52 commit f4015c5c…, run 482;
@@ -1391,10 +1580,15 @@ review:
     565, id 50862576444; pull-request run 564, id 50858667380, on the
     provisional merge 7ed3e647…) and for its comment correction (merge
     commit a0500892…, run 567, id 50894742444; pull-request run 566, id
-    50891024425, on the provisional merge 13dfc784…). Complementary
+    50891024425, on the provisional merge 13dfc784…), for the Version 67
+    commit cd862831…, run 571, for Stone 68 (merge commit 690adf64…, run
+    573, id 52113034591; pull-request run 572, id 52110421421, on the
+    provisional merge 90504689…) and for its comment correction (merge
+    commit 9412a741…, run 575, id 52141922164; pull-request run 574, id
+    52139602641, on the provisional merge ddeab6bb…). Complementary
     execution of the Stone 57 auditor's tests on the Manus Sandbox platform
     (a re-execution on a third bench, not an audit; docs/audits/stone57/);
-    none for Stones 58 to 67.
+    none for Stones 58 to 68.
     Human review:
     coordinator's process audit. No
     peer review by human mathematicians has taken place; public discussions of
@@ -1748,6 +1942,86 @@ alignment:
       status: "proved"
       note: "With [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G], μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], and hR : Regime β χ (0 ≤ β, Measurable χ, |χ| ≤ 1, β ≤ 1/40000); μ : Measure (Ω G) with hμ : HasLocalLaw μm β χ μ, r : ℕ, A with IsLocalEvent A s, B with IsLocalEvent B t, and ∀ l ∈ t, l ∉ inside r s: |(μ (A ∩ B)).toReal − (μ A).toReal * (μ B).toReal| ≤ s.card * q β ^ r. Route: cov_le_of_nonneg for the indicators ind A and ind B (bounds 1), the probability property of μ (from the local law) turning the integrals of indicators into (μ ·).toReal. The statement is in reals through .toReal; no independence is claimed. Not claimed by Stone 67: a mixing rate in a dynamical sense, optimality of the rate or the constants, a spectral gap, a continuum limit, any statement about HasLatticeMassGap (unchanged, not-formalized)."
 
+    - source: "Stone 68 — the block kernel of a finite injective block transports across the time reflection: the reflected block on the reflected observable is the block at the reflected configuration (project source entry; integrated at commit 690adf64a0d13fe1e3c4dbe99e1f7dabcac5d82f from the audited candidate 29824ba7a89556405d2552a4c08366db3eb4be35 (PR #72); two comment lines of WilsonUnitaryReflection.lean corrected at 9412a7411485297b043cc01b72d8ce208efda1c9 (PR #73); Version 67 is the most recent GitHub Release and Stone 68 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S68.KΛ_reflect"
+      module: "Phase3/LatticeGauge/WilsonReflectionTransport.lean"
+      status: "proved"
+      note: "With [Group G] [MeasurableSpace G] [MeasurableInv G], μm : Measure G with [SigmaFinite μm] and [μm.IsInvInvariant], hc : IsClassFunction χ, hi : ∀ g, χ g⁻¹ = χ g, a finite type ι and an injective b : ι → ZLink: for every f : Ω G → ℝ and U : Ω G, KΛ μm β χ (ρ ∘ b) (Θ f) U = KΛ μm β χ b f (θ U), where σ (t, x) = (−t, x) on sites, ρ reflects a link (a temporal link ((t, x), 0) to ((−t, x) − e 0, 0), a spatial link to its reflected place), θ U ℓ = (U (ρ ℓ))⁻¹ on temporal links and U (ρ ℓ) otherwise, and Θ f = f ∘ θ. Route: J b inverts the drawn values on the temporal links of the block, θ (updF (ρ ∘ b) U g) = updF b (θ U) (J b g) for injective b (θ_updF), J b preserves the product law when μm is inversion-invariant (piLaw_map_J), the reflected word of a temporal face is the conjugate A⁻¹ W⁻¹ A (reflected_word_group) so that a class function invariant under inversion gives h χ p (θ U) = h χ (ρP p) U (h_theta), and the block energy, the Wilson weight, the normaliser and the numerator transport (E_theta, W_theta, ZΛ_reflect, numΛ_reflect). No Regime, no HasLocalLaw, no [MeasurableMul₂ G], no [IsProbabilityMeasure μm]. The three symmetries are hypotheses, sufficient for the transport; they are not deduced from the regime, and their individual necessity for the kernel identity is not claimed (the auditor's addendum A1)."
+    - source: "Stone 68 — the exact seam: the reflected form of two local observables of the closed positive half is the integral of the product of the positive block kernel of one and the reflected block kernel of the other, for every depth (project source entry; integrated at commit 690adf64a0d13fe1e3c4dbe99e1f7dabcac5d82f from the audited candidate 29824ba7a89556405d2552a4c08366db3eb4be35 (PR #72); two comment lines of WilsonUnitaryReflection.lean corrected at 9412a7411485297b043cc01b72d8ce208efda1c9 (PR #73); Version 67 is the most recent GitHub Release and Stone 68 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S68.B_eq_KK"
+      module: "Phase3/LatticeGauge/WilsonReflectionSeam.lean"
+      status: "proved"
+      note: "With [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G], μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], hR : Regime β χ (0 ≤ β, Measurable χ, |χ| ≤ 1, β ≤ 1/40000), μ : Measure (Ω G) with hμ : HasLocalLaw μm β χ μ, r : ℕ, f with IsLocal f s C (measurable, 0 ≤ C, |f| ≤ C, reading only the links of the finite set s) and hs : Pos s (every link of s at height z ≥ 0, the plane of sites t = 0 included), g with IsLocal g t D and ht : Pos t: B μ f g = ∫ U, Kp μm β χ r s f U * Km μm β χ r t (Θ g) U ∂μ, where B μ f g = ∫ f · Θ g dμ, A r s = (inside r s).filter (0 < z) is the strictly positive block at depth r, Kp = KΛ (blockOf (A r s)) and Km = KΛ (ρ ∘ blockOf (A r t)). Route: two applications of the Stone 66 exterior-factor identity integral_mul_eq_integral_mul_KΛ (Θ g is local on the reflected support, exterior to the positive block of f; Kp f is local outside the reflected block of g, by isLocal_KΛ of Stone 67). None of the three symmetries is used."
+    - source: "Stone 68 — the seam is within D ε(f) + C ε(g) of the product of the two plane predictors, with ε(β, C, s, r) = 2 C |s| q^r (project source entry; integrated at commit 690adf64a0d13fe1e3c4dbe99e1f7dabcac5d82f from the audited candidate 29824ba7a89556405d2552a4c08366db3eb4be35 (PR #72); two comment lines of WilsonUnitaryReflection.lean corrected at 9412a7411485297b043cc01b72d8ce208efda1c9 (PR #73); Version 67 is the most recent GitHub Release and Stone 68 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S68.B_sub_hh_le"
+      module: "Phase3/LatticeGauge/WilsonReflectionSeam.lean"
+      status: "proved"
+      note: "With [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G], μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], hR : Regime β χ (0 ≤ β, Measurable χ, |χ| ≤ 1, β ≤ 1/40000), μ : Measure (Ω G) with hμ : HasLocalLaw μm β χ μ, [μm.IsInvInvariant], hc : IsClassFunction χ and hi : ∀ g, χ g⁻¹ = χ g, r : ℕ, f with IsLocal f s C (measurable, 0 ≤ C, |f| ≤ C, reading only the links of the finite set s) and hs : Pos s (every link of s at height z ≥ 0, the plane of sites t = 0 included), g with IsLocal g t D and ht : Pos t: |B μ f g − ∫ U, hr μm β χ r s f U * hr μm β χ r t g U ∂μ| ≤ D * ε β C s r + C * ε β D t r, where hr r s f U = Kp r s f (planeOnly U) is the plane predictor (planeOnly keeps the links of height 0 and sets every other link to 1) and ε β C s r = 2 * C * s.card * q β ^ r with the q of Stone 67. Route: |Kp f U − Kp f (splice U)| ≤ ε for every U by the directed estimate of Stone 67 (every link of inside r s is in the positive block or a link where U and its splice agree); for Pos s the kernel reads, outside the block, only links of nonnegative height, where the splice and planeOnly U coincide (Kp_sub_hr_le); and Km (Θ f) U = Kp f (θ U) by Result 67 with planeOnly (θ U) = planeOnly U (Km_sub_hr_le). Comparing U directly with planeOnly U through the same-block estimate is not available (a negative link of inside r s may lie outside the block where the exteriors disagree)."
+    - source: "Stone 68 — the reflected form is symmetric (project source entry; integrated at commit 690adf64a0d13fe1e3c4dbe99e1f7dabcac5d82f from the audited candidate 29824ba7a89556405d2552a4c08366db3eb4be35 (PR #72); two comment lines of WilsonUnitaryReflection.lean corrected at 9412a7411485297b043cc01b72d8ce208efda1c9 (PR #73); Version 67 is the most recent GitHub Release and Stone 68 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S68.B_symm"
+      module: "Phase3/LatticeGauge/WilsonReflectionSeam.lean"
+      status: "proved"
+      note: "With [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G], μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], hR : Regime β χ (0 ≤ β, Measurable χ, |χ| ≤ 1, β ≤ 1/40000), μ : Measure (Ω G) with hμ : HasLocalLaw μm β χ μ, [μm.IsInvInvariant], hc : IsClassFunction χ and hi : ∀ g, χ g⁻¹ = χ g, f with IsLocal f s C (measurable, 0 ≤ C, |f| ≤ C, reading only the links of the finite set s) and hs : Pos s (every link of s at height z ≥ 0, the plane of sites t = 0 included), g with IsLocal g t D and ht : Pos t: B μ f g = B μ g f. Route: the right side of Result 69 is symmetric in f and g and q β ^ r → 0 (the regime gives q < 1), so the two forms are within an arbitrarily small distance (B_sub_B_le, tendsto_q_pow). Positivity is semidefinite and on the diagonal; cross entries may be negative (B μ (−1) 1 = −1)."
+    - source: "Stone 68 — the reflected form is positive semidefinite on the diagonal, for bounded local observables of the closed positive half (project source entry; integrated at commit 690adf64a0d13fe1e3c4dbe99e1f7dabcac5d82f from the audited candidate 29824ba7a89556405d2552a4c08366db3eb4be35 (PR #72); two comment lines of WilsonUnitaryReflection.lean corrected at 9412a7411485297b043cc01b72d8ce208efda1c9 (PR #73); Version 67 is the most recent GitHub Release and Stone 68 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S68.B_self_nonneg"
+      module: "Phase3/LatticeGauge/WilsonReflectionSeam.lean"
+      status: "proved"
+      note: "With [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G], μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], hR : Regime β χ (0 ≤ β, Measurable χ, |χ| ≤ 1, β ≤ 1/40000), μ : Measure (Ω G) with hμ : HasLocalLaw μm β χ μ, [μm.IsInvInvariant], hc : IsClassFunction χ and hi : ∀ g, χ g⁻¹ = χ g, f with IsLocal f s C (measurable, 0 ≤ C, |f| ≤ C, reading only the links of the finite set s) and hs : Pos s (every link of s at height z ≥ 0, the plane of sites t = 0 included): 0 ≤ B μ f f. Route: Result 69 with g = f gives B μ f f ≥ ∫ (hr f)² dμ − 2 C ε ≥ −2 C ε for every r, and ε → 0. Outside the closed positive half the diagonal may be negative (the auditor's B(Y − Z, Y − Z) = −2 in the sign model, outside the tree); the hypothesis Pos s is a geometric condition on supports, not a sign condition on values."
+    - source: "Stone 68 — the mean is invariant under the reflection (project source entry; integrated at commit 690adf64a0d13fe1e3c4dbe99e1f7dabcac5d82f from the audited candidate 29824ba7a89556405d2552a4c08366db3eb4be35 (PR #72); two comment lines of WilsonUnitaryReflection.lean corrected at 9412a7411485297b043cc01b72d8ce208efda1c9 (PR #73); Version 67 is the most recent GitHub Release and Stone 68 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S68.integral_Θ_eq"
+      module: "Phase3/LatticeGauge/WilsonReflectionSeam.lean"
+      status: "proved"
+      note: "With [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G], μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], hR : Regime β χ (0 ≤ β, Measurable χ, |χ| ≤ 1, β ≤ 1/40000), μ : Measure (Ω G) with hμ : HasLocalLaw μm β χ μ, [μm.IsInvInvariant], hc : IsClassFunction χ and hi : ∀ g, χ g⁻¹ = χ g, f with IsLocal f s C (measurable, 0 ≤ C, |f| ≤ C, reading only the links of the finite set s) and hs : Pos s (every link of s at height z ≥ 0, the plane of sites t = 0 included): ∫ U, Θ f U ∂μ = ∫ U, f U ∂μ. Route: Result 70 with g = 1 (B μ f 1 = ∫ f, B μ 1 f = ∫ Θ f). No reflection symmetry of μ on events is assumed or claimed; the identity is for the integrals of bounded local observables of the closed positive half."
+    - source: "Stone 68 — the excess quadratic risk of the constructed plane predictor over the infimum E[f²] − B(f, f) is at most ε(β, C, s, r)² (project source entry; integrated at commit 690adf64a0d13fe1e3c4dbe99e1f7dabcac5d82f from the audited candidate 29824ba7a89556405d2552a4c08366db3eb4be35 (PR #72); two comment lines of WilsonUnitaryReflection.lean corrected at 9412a7411485297b043cc01b72d8ce208efda1c9 (PR #73); Version 67 is the most recent GitHub Release and Stone 68 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S68.risk_hr_sub_L_le"
+      module: "Phase3/LatticeGauge/WilsonReflectionGain.lean"
+      status: "proved"
+      note: "With [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G], μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], hR : Regime β χ (0 ≤ β, Measurable χ, |χ| ≤ 1, β ≤ 1/40000), μ : Measure (Ω G) with hμ : HasLocalLaw μm β χ μ, [μm.IsInvInvariant], hc : IsClassFunction χ and hi : ∀ g, χ g⁻¹ = χ g, r : ℕ, f with IsLocal f s C (measurable, 0 ≤ C, |f| ≤ C, reading only the links of the finite set s) and hs : Pos s (every link of s at height z ≥ 0, the plane of sites t = 0 included): Risk μ f (hr μm β χ r s f) − L μ f ≤ ε β C s r ^ 2, where Risk μ f h = ∫ (f − h)² dμ and L μ f = ∫ f² dμ − B μ f f; also 0 ≤ Risk μ f (hr …) − L μ f (risk_hr_sub_L_nonneg). Route: for a plane observable h (Θ h = h), Risk μ f h − L μ f = B μ (f − h) (f − h) (risk_sub_L_eq, by the symmetry of Result 70 and bilinearity); with h = hr r s f and the original blocks of f, B μ (f − hr f) (f − hr f) = ∫ (Kp f − hr f)(U) · (Kp f − hr f)(θ U) dμ (B_residual_eq, the exact seam and the transport), each factor bounded by ε. The predictor hr r s f is a plane observable (isLocal_hr, isPlane_hr); its plane support may grow with r."
+    - source: "Stone 68 — the infimum of the quadratic risk over all plane predictors is E[f²] − B(f, f) (project source entry; integrated at commit 690adf64a0d13fe1e3c4dbe99e1f7dabcac5d82f from the audited candidate 29824ba7a89556405d2552a4c08366db3eb4be35 (PR #72); two comment lines of WilsonUnitaryReflection.lean corrected at 9412a7411485297b043cc01b72d8ce208efda1c9 (PR #73); Version 67 is the most recent GitHub Release and Stone 68 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S68.sInf_riskSet"
+      module: "Phase3/LatticeGauge/WilsonReflectionGain.lean"
+      status: "proved"
+      note: "With [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G], μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], hR : Regime β χ (0 ≤ β, Measurable χ, |χ| ≤ 1, β ≤ 1/40000), μ : Measure (Ω G) with hμ : HasLocalLaw μm β χ μ, [μm.IsInvInvariant], hc : IsClassFunction χ and hi : ∀ g, χ g⁻¹ = χ g, f with IsLocal f s C (measurable, 0 ≤ C, |f| ≤ C, reading only the links of the finite set s) and hs : Pos s (every link of s at height z ≥ 0, the plane of sites t = 0 included): sInf (riskSet μ f) = L μ f, where riskSet μ f = {Risk μ f h | IsPlane h} and IsPlane h means IsLocal h t D for some finite t with Plane t (every link of height 0) and some D. Route: L is a lower bound of the set (Result 73's identity gives L ≤ Risk for every plane h, by Result 71 applied to f − h, which is local on s ∪ t ⊆ the closed positive half) and the greatest one (the predictors hr r s f approach it within ε², isGLB_riskSet). The set is nonempty (h = 0); no minimiser with a fixed finite support is claimed."
+    - source: "Stone 68 — the gain of the plane prediction over the prediction by the mean is B(f, f) − E[f]² (project source entry; integrated at commit 690adf64a0d13fe1e3c4dbe99e1f7dabcac5d82f from the audited candidate 29824ba7a89556405d2552a4c08366db3eb4be35 (PR #72); two comment lines of WilsonUnitaryReflection.lean corrected at 9412a7411485297b043cc01b72d8ce208efda1c9 (PR #73); Version 67 is the most recent GitHub Release and Stone 68 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S68.gain_eq"
+      module: "Phase3/LatticeGauge/WilsonReflectionGain.lean"
+      status: "proved"
+      note: "With [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G], μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], hR : Regime β χ (0 ≤ β, Measurable χ, |χ| ≤ 1, β ≤ 1/40000), μ : Measure (Ω G) with hμ : HasLocalLaw μm β χ μ, [μm.IsInvInvariant], hc : IsClassFunction χ and hi : ∀ g, χ g⁻¹ = χ g, f with IsLocal f s C (measurable, 0 ≤ C, |f| ≤ C, reading only the links of the finite set s) and hs : Pos s (every link of s at height z ≥ 0, the plane of sites t = 0 included): ∫ (f − ∫ f dμ)² dμ − sInf (riskSet μ f) = B μ f f − (∫ f dμ)². Route: Result 74 and ∫ (f − m)² = ∫ f² − m² for m = ∫ f dμ (variance_eq). The mean is the best constant predictor (risk_mean_le); the gain over the zero predictor is B μ f f itself (gain_zero_eq)."
+    - source: "Stone 68 — the gain of the plane over the mean is the reflected covariance Cov(f, Θf) (project source entry; integrated at commit 690adf64a0d13fe1e3c4dbe99e1f7dabcac5d82f from the audited candidate 29824ba7a89556405d2552a4c08366db3eb4be35 (PR #72); two comment lines of WilsonUnitaryReflection.lean corrected at 9412a7411485297b043cc01b72d8ce208efda1c9 (PR #73); Version 67 is the most recent GitHub Release and Stone 68 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S68.gain_eq_cov"
+      module: "Phase3/LatticeGauge/WilsonReflectionGain.lean"
+      status: "proved"
+      note: "With [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G], μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], hR : Regime β χ (0 ≤ β, Measurable χ, |χ| ≤ 1, β ≤ 1/40000), μ : Measure (Ω G) with hμ : HasLocalLaw μm β χ μ, [μm.IsInvInvariant], hc : IsClassFunction χ and hi : ∀ g, χ g⁻¹ = χ g, f with IsLocal f s C (measurable, 0 ≤ C, |f| ≤ C, reading only the links of the finite set s) and hs : Pos s (every link of s at height z ≥ 0, the plane of sites t = 0 included): B μ f f − (∫ f dμ)² = ∫ f · Θ f dμ − (∫ f dμ) * ∫ Θ f dμ. Route: Result 75 and Result 72 (∫ Θ f = ∫ f). The right side is Cov μ f of Result 79."
+    - source: "Stone 68 — the Cauchy–Schwarz inequality for the reflected form (project source entry; integrated at commit 690adf64a0d13fe1e3c4dbe99e1f7dabcac5d82f from the audited candidate 29824ba7a89556405d2552a4c08366db3eb4be35 (PR #72); two comment lines of WilsonUnitaryReflection.lean corrected at 9412a7411485297b043cc01b72d8ce208efda1c9 (PR #73); Version 67 is the most recent GitHub Release and Stone 68 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S68.B_sq_le"
+      module: "Phase3/LatticeGauge/WilsonReflectionZero.lean"
+      status: "proved"
+      note: "With [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G], μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], hR : Regime β χ (0 ≤ β, Measurable χ, |χ| ≤ 1, β ≤ 1/40000), μ : Measure (Ω G) with hμ : HasLocalLaw μm β χ μ, [μm.IsInvInvariant], hc : IsClassFunction χ and hi : ∀ g, χ g⁻¹ = χ g, f with IsLocal f s C (measurable, 0 ≤ C, |f| ≤ C, reading only the links of the finite set s) and hs : Pos s (every link of s at height z ≥ 0, the plane of sites t = 0 included), g with IsLocal g t D and ht : Pos t: B μ f g ^ 2 ≤ B μ f f * B μ g g. Route: B μ (f + a g) (f + a g) = B μ g g * a² + 2 * B μ f g * a + B μ f f ≥ 0 for every real a (B_add_smul, bilinearity, symmetry, Result 71 on s ∪ t), and the discriminant of a nonnegative quadratic (discrim_le_zero), without dividing by a diagonal. Hence B μ f f = 0 → B μ f g = 0 for every such g (B_eq_zero_of_diag)."
+    - source: "Stone 68 — the diagonal of the reflected form vanishes exactly when the observable is orthogonal to every plane observable (project source entry; integrated at commit 690adf64a0d13fe1e3c4dbe99e1f7dabcac5d82f from the audited candidate 29824ba7a89556405d2552a4c08366db3eb4be35 (PR #72); two comment lines of WilsonUnitaryReflection.lean corrected at 9412a7411485297b043cc01b72d8ce208efda1c9 (PR #73); Version 67 is the most recent GitHub Release and Stone 68 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S68.diag_eq_zero_iff_plane"
+      module: "Phase3/LatticeGauge/WilsonReflectionZero.lean"
+      status: "proved"
+      note: "With [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G], μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], hR : Regime β χ (0 ≤ β, Measurable χ, |χ| ≤ 1, β ≤ 1/40000), μ : Measure (Ω G) with hμ : HasLocalLaw μm β χ μ, [μm.IsInvInvariant], hc : IsClassFunction χ and hi : ∀ g, χ g⁻¹ = χ g, f with IsLocal f s C (measurable, 0 ≤ C, |f| ≤ C, reading only the links of the finite set s) and hs : Pos s (every link of s at height z ≥ 0, the plane of sites t = 0 included): B μ f f = 0 ↔ ∀ h, IsPlane h → ∫ U, f U * h U ∂μ = 0, in the class of plane observables formalized (bounded, measurable, local on a finite set of links of height 0). Route: forward, Result 77 with g = h and B μ f h = ∫ f h dμ for plane h (B_plane_eq, Θ h = h); converse, Risk μ f (hr r s f) = ∫ f² − 2 ∫ f · hr f + ∫ (hr f)² with ∫ f · hr f = 0 and ∫ (hr f)² ≥ 0 gives Risk ≥ ∫ f², so by Result 73 L μ f ≥ ∫ f² − ε², hence B μ f f ≤ ε² for every r, and B μ f f ≥ 0 by Result 71."
+    - source: "Stone 68 — the two-sided covariance bound under layer separation: 0 ≤ Cov(f, Θf) ≤ 2 C² |s| q^r (project source entry; integrated at commit 690adf64a0d13fe1e3c4dbe99e1f7dabcac5d82f from the audited candidate 29824ba7a89556405d2552a4c08366db3eb4be35 (PR #72); two comment lines of WilsonUnitaryReflection.lean corrected at 9412a7411485297b043cc01b72d8ce208efda1c9 (PR #73); Version 67 is the most recent GitHub Release and Stone 68 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S68.cov_two_sided"
+      module: "Phase3/LatticeGauge/WilsonReflectionZero.lean"
+      status: "proved"
+      note: "With [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G], μm : Measure G with [SigmaFinite μm] [IsProbabilityMeasure μm], hR : Regime β χ (0 ≤ β, Measurable χ, |χ| ≤ 1, β ≤ 1/40000), μ : Measure (Ω G) with hμ : HasLocalLaw μm β χ μ, [μm.IsInvInvariant], hc : IsClassFunction χ and hi : ∀ g, χ g⁻¹ = χ g, r : ℕ, f with IsLocal f s C (measurable, 0 ≤ C, |f| ≤ C, reading only the links of the finite set s) and hs : Pos s (every link of s at height z ≥ 0, the plane of sites t = 0 included) and hsep : ∀ l ∈ s.image ρ, l ∉ inside r s: 0 ≤ Cov μ f ∧ Cov μ f ≤ 2 * C ^ 2 * s.card * q β ^ r, where Cov μ f = ∫ f · Θ f dμ − (∫ f dμ) * ∫ Θ f dμ. Route: the lower bound is Result 71 for f − ∫ f (cov_eq_B_centered, cov_nonneg); the upper bound is cov_le_of_abs of Stone 67 (Result 65) applied to f and Θ f, which is local on s.image ρ with the same bound C (isLocal_Θ), and needs neither Pos s nor the three symmetries (cov_le). The separation is in layers of plaquette incidence, not Euclidean distance; a nonempty plane support never satisfies it (ρ fixes the plane); the rate q^r is distinct from the q^(2r) of Result 73; no optimality is claimed."
+    - source: "Stone 68 — the sign photograph at β = 0: the observable F = (1 + X) Y has E[F²] = 2 and a vanishing reflected form (project source entry; integrated at commit 690adf64a0d13fe1e3c4dbe99e1f7dabcac5d82f from the audited candidate 29824ba7a89556405d2552a4c08366db3eb4be35 (PR #72); two comment lines of WilsonUnitaryReflection.lean corrected at 9412a7411485297b043cc01b72d8ce208efda1c9 (PR #73); Version 67 is the most recent GitHub Release and Stone 68 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S68.Foto.μ0_B_F_F"
+      module: "Phase3/LatticeGauge/WilsonSignPhotograph.lean"
+      status: "proved"
+      note: "In the two-sign model G = ℤˣ with μm = signLaw, χ = signChar and β = 0, on the Version 65 measure μ0 = Pato.μsign (which has the local laws, hasLocalLaw_μ0), with X, Y, Z the readings of the faces ((j, 0, 0, 0), 1, 2) for j = 0, 1, −1 (Θ X = X, Θ Y = Z) and F = (1 + X) * Y: B μ0 F F = 0, while ∫ F² dμ0 = 2 (μ0_integral_F_sq) and F = 2 on the configuration 1 (F_one). Route: every moment is computed by the one-link cancellation integral_mul_R_eq_zero (a moment reading one face exactly once, the other factor exterior to a link of that face, vanishes at β = 0, through integral_mul_eq_integral_mul_K of Stone 66, K_beta_zero, P_one, word_update_sign and integral_signLaw), not by enumeration; the three symmetries hold for ℤˣ (instIsInvInvariantSignLaw, a scoped instance; signChar_isClassFunction; signChar_inv). Consequences in the module: B μ0 F g = 0 for every bounded local g of the closed positive half (B_F_eq_zero, by Result 77), the gain of the plane over the mean in predicting F is 0 (gain_F), and the fourth moment ∫ (F² − 2)((Θ F)² − 2) dμ0 = 4 (integral_fourth). Not independence: the events {F = 0} and {Θ F = 0} coincide with the plane event {X = −1} of probability 1/2 (the auditor's control W9, outside the tree); the two closed halves share the plane. Nothing is inferred about the strict halves, about β > 0 or about a loss of memory along the time axis. The set of values of F is {−2, −1, 0, 1, 2}."
+    - source: "Stone 68 — the sign photograph at β = 0: the modulus H = |F| − 1 = X is a plane variable with B(H, H) = 1 (project source entry; integrated at commit 690adf64a0d13fe1e3c4dbe99e1f7dabcac5d82f from the audited candidate 29824ba7a89556405d2552a4c08366db3eb4be35 (PR #72); two comment lines of WilsonUnitaryReflection.lean corrected at 9412a7411485297b043cc01b72d8ce208efda1c9 (PR #73); Version 67 is the most recent GitHub Release and Stone 68 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S68.Foto.μ0_B_H_H"
+      module: "Phase3/LatticeGauge/WilsonSignPhotograph.lean"
+      status: "proved"
+      note: "Same setting as Result 80, with H = |F| − 1: H = X pointwise (H_eq_X), ∫ H dμ0 = 0 (μ0_integral_H) and B μ0 H H = 1. Route: Θ H = H (a plane observable), B μ0 H H = ∫ X² dμ0 = 1 (X² = 1 on signs). By Result 75 the plane predicts H with zero risk and the gain over the mean is 1 (gain_H): observing the sign of F can hide what the modulus reveals. The observable H is not the merge commit H of the publication record."
+    - source: "Stone 68 — the U(n) instance: the two-sided covariance bound under layer separation for the Version 65 law of the unitary group with the Haar probability and the normalised real trace (project source entry; integrated at commit 690adf64a0d13fe1e3c4dbe99e1f7dabcac5d82f from the audited candidate 29824ba7a89556405d2552a4c08366db3eb4be35 (PR #72); two comment lines of WilsonUnitaryReflection.lean corrected at 9412a7411485297b043cc01b72d8ce208efda1c9 (PR #73); Version 67 is the most recent GitHub Release and Stone 68 is later than it and not in it)"
+      lean: "LatticeGauge.LocalLimit.Ext.W66.S68.Unitary.unitary_cov_two_sided"
+      module: "Phase3/LatticeGauge/WilsonUnitaryReflection.lean"
+      status: "proved"
+      note: "For n : ℕ with [NeZero n], β with hβ : 0 ≤ β and hs : β ≤ 1/40000, the Version 65 law μU n hβ hs = muInf (haarU n) (regime_uChar n hβ hs) of the group UG n = U(n) (the standard Borel route through the Polish structure of U(n), two scoped instances instPolishSpaceMatrix and instPolishSpaceUG), r : ℕ, f with IsLocal f s C, hs' : Pos s and the layer separation ∀ l ∈ s.image ρ, l ∉ inside r s: 0 ≤ Cov (μU n hβ hs) f ∧ Cov (μU n hβ hs) f ≤ 2 * C ^ 2 * s.card * q β ^ r. Route: Result 79 with the local law hasLocalLaw_μU, the inversion invariance of haarU n (an instance of the base, Stone 15), uChar_isClassFunction of the base and uChar_inv proved here (uChar n g⁻¹ = uChar n g for the normalised real trace). The module also instantiates Results 70–72, 74, 76 and 77 for U(n). [NeZero n] is used for the Haar law and the character lemmas of the base (measurable_uChar, abs_uChar_le_one, uChar_isClassFunction), not by uChar itself nor by uChar_inv (the comment correction of PR #73). U(n) is not SU(n). Not claimed by Stone 68: transfer dynamics, a transfer matrix, Osterwalder–Schrader reconstruction, a spectral gap, a continuum limit, any statement about HasLatticeMassGap (unchanged, not-formalized), about the strict halves or about β outside the regime."
 acknowledgements: >
   Lean 4 and Mathlib communities. Michael R Douglas, Colin Bundschu, Jack
   McCarthy and Ron Nissim for comments, critical feedback and references during
