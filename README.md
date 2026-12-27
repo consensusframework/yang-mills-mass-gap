@@ -124,15 +124,15 @@ is, under the Version 65 local laws in the regime `0 ≤ β ≤ 1/40000` and thr
 explicit symmetries (the single-link law invariant under inversion, the
 character a class function invariant under inversion), symmetric and positive
 semidefinite; the kernel of a finite block transports across the mirror
-exactly; the best quadratic prediction of `f` from the plane has risk exactly
+exactly; the infimum of quadratic risk over bounded local plane predictors of `f` is
 `E[f²] − B(f, f)`, so the gain over predicting the mean is the reflected
-covariance `B(f, f) − E[f]²`, and the constructed plane predictors reach it
+covariance `B(f, f) − E[f]²`, and the constructed plane predictors approach the infimum
 with excess at most `(2 C |s| q^r)²`; `B(f, f) = 0` exactly when `f` is
 orthogonal to every plane observable, and `0 ≤ Cov(f, Θf) ≤ 2 C² |s| q^r`
 under layer separation. In the two-sign model at `β = 0` the observable
-`F = (1 + X) Y` has `E[F²] = 2` and `B(F, F) = 0`, while its modulus
-`|F| − 1 = X` is a plane variable with `B(H, H) = 1`: observing the sign can
-hide what the modulus reveals. The reflection is a geometric operation on
+`F = (1 + X) Y` has `E[F²] = 2` and `B(F, F) = 0`, while its shifted modulus
+`H = |F| − 1 = X` is a plane variable with `B(H, H) = 1`: the reflected second moment of `F` alone
+misses dependence revealed by its modulus. The reflection is a geometric operation on
 sites and links; it is not an evolution in time, and nothing here is a
 transfer matrix, a spectral gap or a continuum limit.
 
@@ -228,7 +228,7 @@ problem.
 | Deposited | Version 54: tag `zenodo-v54` (→ commit `9358faa27b44ce24b3b9fe035cba94a68448e034`, the Stone 54 snapshot with its documentation; Stone 54 itself integrated at `9c0f6fde…`, PR #30), GitHub Release with four assets published by the coordinator on 2026-09-15, and Zenodo record DOI [10.5281/zenodo.22767474](https://doi.org/10.5281/zenodo.22767474) published on Zenodo on 2026-09-15 (confirmed by the coordinator and by a capture of the record page); it contains Stones 52–54 and not `Phase3/lake-manifest.json`, added afterwards by the maintenance commit, nor Stones 55–62 — see [`docs/stone54/RESULTS.md`](docs/stone54/RESULTS.md) |
 | Deposited | Version 52: tag `zenodo-v52` (→ commit `f4015c5c8e7376a924c3ec3ab3dc7c00097e6085`), DOI [10.5281/zenodo.22738731](https://doi.org/10.5281/zenodo.22738731), Zenodo record dated 2026-09-13 (the date displayed by Zenodo, per the captures received by the coordinator; earlier repository records gave 2026-09-14 as the date on which the deposit was confirmed here); it contains Stone 52 and not Stones 53–65 |
 | Deposited | Version 53: tag `zenodo-v53` (→ commit `571b83aadb53838eb8257c015b7c02d3e57d30ad`, the Stone 53 snapshot with its documentation), GitHub Release published by the coordinator; Zenodo record DOI [10.5281/zenodo.22750453](https://doi.org/10.5281/zenodo.22750453) published on 2026-09-14 (confirmed by the coordinator and by a capture of the record page; earlier repository records listed this DOI as reserved because its publication could not be verified from those sessions); it contains Stones 52–53 and not Stones 54–65 |
-| Integrated; no release | Stone 68: integrated on `main` at `690adf64a0d13fe1e3c4dbe99e1f7dabcac5d82f` (PR #72, 2026-12-27; candidate `29824ba7…`), audited (QA1 reproduction with its addendum A1; Kimi review by reading with its errata C1) and CI-verified (runs 572 and 573); two comment lines of `WilsonUnitaryReflection.lean` corrected at `9412a7411485297b043cc01b72d8ce208efda1c9` (PR #73, runs 574 and 575; no proof, type, command or line number changed). At consolidation (2026-12-27), there was no v68 tag, GitHub Release or DOI; Version 67 is the most recent release. Cite Stone 68 by its commits — see [`docs/stone68/RESULTS.md`](docs/stone68/RESULTS.md) |
+| Integrated; no release | Stone 68: integrated on `main` at `690adf64a0d13fe1e3c4dbe99e1f7dabcac5d82f` (PR #72, 2026-12-27; candidate `29824ba7…`), audited (QA1 reproduction with its addendum A1; Kimi review by reading with its errata C1) and CI-verified (runs 572 and 573); two comment lines of `WilsonUnitaryReflection.lean` corrected at `9412a7411485297b043cc01b72d8ce208efda1c9` (PR #73, runs 574 and 575; no proof, type, command or line number changed). At consolidation (2026-12-27), there was no v68 tag or GitHub Release; Version 67 is the most recent release. Cite Stone 68 by its commits — see [`docs/stone68/RESULTS.md`](docs/stone68/RESULTS.md) |
 | Integrated; part of Version 67 (record as written at its consolidation, 2026-12-21, with the release added) | Stone 67: integrated on `main` at `10ae205c63a4fb478fbaeebe6bf9104fabd2b5b3` (PR #68, 2026-12-21; candidate `b30f4bce…`), audited (QA1 reproduction with its addendum A1; Kimi review by reading with its errata C1 and C2) and CI-verified (runs 564 and 565); 45 comment lines of the six new modules corrected at `a0500892039a633e315d1518ed8868e3dfb5452e` (PR #69, runs 566 and 567; no proof, type, command or line number changed); consolidated at `aceb207e…` (PR #70) and corrected at `cd862831…` (PR #71), the Version 67 snapshot released on 2026-12-22 — see [`docs/stone67/RESULTS.md`](docs/stone67/RESULTS.md) |
 
 Detailed records: [`VERIFICATION_STATUS.md`](VERIFICATION_STATUS.md),
@@ -1760,7 +1760,7 @@ plaquette.
     lower bound is Result 71 for the centred observable; the upper bound is
     Result 65 of Stone 67 applied to `f` and `Θ f` and needs neither `Pos s`
     nor the symmetries (`cov_le`). The separation is in layers of plaquette
-    incidence; a nonempty plane support never satisfies it; the rate `q^r`
+    incidence; a nonempty plane support fails it at every positive depth but satisfies it at depth zero; the rate `q^r`
     of the covariance is distinct from the `q^{2r}` of Result 73; no
     optimality is claimed.
 

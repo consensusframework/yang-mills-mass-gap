@@ -35,7 +35,7 @@ here as **published**, as informed by the coordination, which checked both
 channels; the consolidating session did not consult Zenodo; concept DOI
 10.5281/zenodo.17397622 of all versions; see §8). Stone 68 is later than the
 Version 67 snapshot and is not in it; it is cited by its commits. At
-consolidation there was no Version 68 tag, GitHub Release or DOI.
+consolidation there was no Version 68 tag or GitHub Release.
 
 ## 0. For the reader who is not a specialist
 
@@ -51,12 +51,12 @@ The reflected form `B(f, g) = E[f · Θ g]` pairs an observable `f` of the
 closed upper half with the mirror image of another one. Stone 68 proves,
 under the small-coupling regime of Version 65 and three explicit
 symmetries of the single-link law and of the character, that this form is
-symmetric and positive semidefinite on the diagonal. It proves that the best
-possible quadratic prediction of `f` from the plane has risk exactly
+symmetric and positive semidefinite on the diagonal. It proves that the infimum of
+quadratic risk over bounded local plane predictors of `f` is
 `E[f²] − B(f, f)`, so the gain of the plane over the constant prediction by
 the mean is exactly the reflected covariance `B(f, f) − E[f]²`. And it shows,
-in the two-sign model at `β = 0`, that observing the sign can hide what the
-modulus reveals: the observable `F = (1 + X) Y` has `E[F²] = 2` and yet
+in the two-sign model at `β = 0`, that a zero reflected second moment can hide
+dependence revealed by the modulus: the observable `F = (1 + X) Y` has `E[F²] = 2` and yet
 `B(F, F) = 0`, so the plane does not improve the prediction of `F` over its
 mean, while `H = |F| − 1 = X` is read from the plane without error and
 `B(H, H) = 1`. The reflection is a geometric operation on sites and links of
@@ -67,7 +67,7 @@ a spectral gap or a continuum limit.
 
 ### Setting, exactly as elaborated
 
-Throughout, `G` is a group with `[MeasurableSpace G] [MeasurableMul₂ G]
+For the general prediction results, `G` is a group with `[MeasurableSpace G] [MeasurableMul₂ G]
 [MeasurableInv G]`, `μm : Measure G` a `[SigmaFinite]` `[IsProbabilityMeasure]`
 single-link law, `β : ℝ`, `χ : G → ℝ`, and `hR : Regime β χ` the regime of
 Version 65 (`0 ≤ β`, `Measurable χ`, `|χ| ≤ 1`, `β ≤ 1/40000`). The lattice
@@ -82,7 +82,7 @@ and `hi : ∀ g, χ g⁻¹ = χ g` (inversion invariance of the character).
 
 The reflection (`WilsonReflectionGeometry`): `σ (t, x) = (−t, x)` on sites;
 the **height** `z ℓ = 2t + [d = 0]` of a link `ℓ = ((t, x), d)`; the reflected
-link `ρ ℓ = (σ x − e 0, 0)` for a temporal link and `(σ x, d)` otherwise; the
+link `ρ ℓ = (σ (t, x) − e 0, 0)` for a temporal link and `(σ (t, x), d)` otherwise; the
 reflected configuration `θ U ℓ = (U (ρ ℓ))⁻¹` for a temporal link and
 `U (ρ ℓ)` otherwise; `Θ f = f ∘ θ`. `Pos s` means every link of `s` has height
 `≥ 0` (the **closed positive half**, which contains the plane); `Plane s`
@@ -106,7 +106,7 @@ h}`; `Cov μ f = E[f Θf] − E[f] E[Θf]`.
 |---|---|---|---|
 | 67 | `KΛ_reflect` | `WilsonReflectionTransport` | for an injective block `b : ι → ZLink`, under `[μm.IsInvInvariant]`, `hc` and `hi`, for every `f` and every `U`: `KΛ μm β χ (ρ ∘ b) (Θ f) U = KΛ μm β χ b f (θ U)` (no `Regime`, no measure on `Ω G`) |
 | 68 | `B_eq_KK` | `WilsonReflectionSeam` | under `hR`, `hμ`, `Pos s`, `IsLocal f s C`, `Pos t`, `IsLocal g t D`, for **every** `r`: `B μ f g = ∫ Kp r s f U · Km r t (Θ g) U dμ` (the exact seam; none of the three symmetries) |
-| 69 | `B_sub_hh_le` | `WilsonReflectionSeam` | with the three symmetries added: `|B μ f g − ∫ hr r s f · hr r t g dμ| ≤ D ε(β, C, s, r) + C ε(β, D, t, r)` |
+| 69 | `B_sub_hh_le` | `WilsonReflectionSeam` | with the three symmetries added: `\|B μ f g − ∫ hr r s f · hr r t g dμ\| ≤ D ε(β, C, s, r) + C ε(β, D, t, r)` |
 | 70 | `B_symm` | `WilsonReflectionSeam` | same hypotheses: `B μ f g = B μ g f` |
 | 71 | `B_self_nonneg` | `WilsonReflectionSeam` | same hypotheses on `f`: `0 ≤ B μ f f` |
 | 72 | `integral_Θ_eq` | `WilsonReflectionSeam` | same hypotheses on `f`: `∫ Θ f dμ = ∫ f dμ` |
@@ -116,15 +116,14 @@ h}`; `Cov μ f = E[f Θf] − E[f] E[Θf]`.
 | 76 | `gain_eq_cov` | `WilsonReflectionGain` | `B μ f f − E[f]² = E[f Θf] − E[f] E[Θf]` |
 | 77 | `B_sq_le` | `WilsonReflectionZero` | with `Pos t`, `IsLocal g t D`: `B μ f g ² ≤ B μ f f · B μ g g` |
 | 78 | `diag_eq_zero_iff_plane` | `WilsonReflectionZero` | `B μ f f = 0 ↔ ∀ h, IsPlane h → ∫ f h dμ = 0` |
-| 79 | `cov_two_sided` | `WilsonReflectionZero` | with the layer separation `∀ l ∈ s.image ρ, l ∉ inside r s`: `0 ≤ Cov μ f ∧ Cov μ f ≤ 2 C² |s| q(β)^r` |
+| 79 | `cov_two_sided` | `WilsonReflectionZero` | with the layer separation `∀ l ∈ s.image ρ, l ∉ inside r s`: `0 ≤ Cov μ f ∧ Cov μ f ≤ 2 C² \|s\| q(β)^r` |
 | 80 | `Foto.μ0_B_F_F` | `WilsonSignPhotograph` | on the Version 65 sign measure `μ0 = Pato.μsign` at `β = 0`: `B μ0 F F = 0` (with `E[F²] = 2`, `μ0_integral_F_sq`) |
-| 81 | `Foto.μ0_B_H_H` | `WilsonSignPhotograph` | `B μ0 H H = 1`, with `H = |F| − 1 = X` pointwise (`H_eq_X`); the observable `H` of the sign model is not the merge commit `H` of the publication record, which this document names by its hash |
-| 82 | `Unitary.unitary_cov_two_sided` | `WilsonUnitaryReflection` | for `n` with `[NeZero n]`, `0 ≤ β ≤ 1/40000`, the law `μU n = muInf (haarU n) …`, `Pos s`, `IsLocal f s C` and the layer separation: `0 ≤ Cov (μU n) f ∧ Cov (μU n) f ≤ 2 C² |s| q(β)^r` |
+| 81 | `Foto.μ0_B_H_H` | `WilsonSignPhotograph` | `B μ0 H H = 1`, with `H = \|F\| − 1 = X` pointwise (`H_eq_X`); the observable `H` of the sign model is not the merge commit `H` of the publication record, which this document names by its hash |
+| 82 | `Unitary.unitary_cov_two_sided` | `WilsonUnitaryReflection` | for `n` with `[NeZero n]`, `0 ≤ β ≤ 1/40000`, the law `μU n = muInf (haarU n) …`, `Pos s`, `IsLocal f s C` and the layer separation: `0 ≤ Cov (μU n) f ∧ Cov (μU n) f ≤ 2 C² \|s\| q(β)^r` |
 
 All sixteen report `[propext, Classical.choice, Quot.sound]` (CI runs 572,
 573 and the audit's own build). The full printed types are in
-`docs/audits/stone68/reports/68_QA1_DECLARATION_MATRIX.tsv` and in the
-`#check @` output of the construction's integrator inside the audit record.
+`docs/audits/stone68/reports/68_QA1_DECLARATION_MATRIX.tsv` (whitespace normalized).
 
 ### Hypotheses, exactly as elaborated
 
@@ -344,7 +343,7 @@ together with the constructor's records and the publication record:
   and `lakefile.toml` changed"; the plane arm of the challenge re-proved with
   a common support `s ∪ t`; the out-of-plane counterexample `f = h = Y`
   justified in the measure itself). The coordination's precision to its §3(b):
-  the set of values of `F` is `{−2, −1, 0, 1, 2}` (`F = −2` when `X = 1`,
+  the range of `F` is `{−2, 0, 2}`; the combined range of `X, Y, Z, F, H` is `{−2, −1, 0, 1, 2}` (`F = −2` when `X = 1`,
   `Y = −1`); the finiteness used and the one-link proof are unaffected.
 * **Construction** (Claude Code, constructing instance): the feasibility essay
   (gate 68-A, 2026-12-22) with its addendum A-C1, the construction report
@@ -363,4 +362,4 @@ tree, and none is promoted here.
 | Step | Record |
 |---|---|
 | Version 67 (the most recent GitHub Release) | commit `cd862831c98d5bbab8413d2bd6f0c389a2825700` (merge of PR #71, the editorial correction after the consolidation of Stone 67 at `aceb207e…`, PR #70; Stone 67 itself integrated at `10ae205c…`, PR #68, and corrected in 45 comment lines at `a0500892…`, PR #69; root tree `ca06d776…`, `Phase3/` tree `60b0748f…`, 152 modules), tag **`zenodo-v67`** (→ `cd862831…`), **GitHub Release** [`zenodo-v67`](https://github.com/consensusframework/yang-mills-mass-gap/releases/tag/zenodo-v67) "A Lean 4 Formalization Program Around the Yang–Mills Mass Gap — Version 67: Boundary Influence, DLR Uniqueness and Spatial Covariance on the Wilson Lattice", published by the coordinator on 2026-12-22 (`draft = false`, `published_at` 2026-12-22T10:28:49Z; read through the GitHub API by the Stone 68 construction, publishing, correcting and consolidating sessions) with four assets (`yang-mills-mass-gap-zenodo-v67.zip`, 6,192,068 bytes, digest `sha256:a7161b1a…18bf`; `RELEASE_NOTES_PEDRA67.md`, 39,428 bytes, `f2f581ee…0ef63`; `MANIFEST_v67.txt`, 67,231 bytes, `eee2475b…0501`; `SHA256SUMS.txt`, 275 bytes, `5ff95963…58eb`; sizes and digests as reported by the API; the snapshot and the manifest equal to those of the packaging delivery 67-RELEASE-PREP, the release notes in the final editorial revision by the coordinator and the checksum file updated with them); **Zenodo** version DOI [10.5281/zenodo.25505697](https://doi.org/10.5281/zenodo.25505697) (concept DOI 10.5281/zenodo.17397622), recorded as **published**, as informed by the coordination, which checked both channels before this consolidation; the consolidating session did not consult Zenodo. The snapshot contains Stones 52–67 and not Stone 68 |
-| Stone 68 | **integrated** on `main` at `690adf64…` (2026-12-27, PR #72, from the audited candidate `29824ba7…`), audited (QA1 2026-12-27 with its addendum A1), reviewed (Kimi 2026-12-27 by reading, with its errata C1) and CI-verified (runs 572 and 573); two comment lines of `WilsonUnitaryReflection.lean` corrected at `9412a7411485297b043cc01b72d8ce208efda1c9` (PR #73, runs 574 and 575); **at consolidation on 2026-12-27: no v68 tag, GitHub Release or DOI** (no `zenodo-v68` tag or Release exists, as read through the GitHub API; no DOI reserved or requested). Version 67 is the most recent GitHub Release and the most recent Zenodo record recorded as published. Stone 68 is cited by its commits; the release snapshot is a separate step |
+| Stone 68 | **integrated** on `main` at `690adf64…` (2026-12-27, PR #72, from the audited candidate `29824ba7…`), audited (QA1 2026-12-27 with its addendum A1), reviewed (Kimi 2026-12-27 by reading, with its errata C1) and CI-verified (runs 572 and 573); two comment lines of `WilsonUnitaryReflection.lean` corrected at `9412a7411485297b043cc01b72d8ce208efda1c9` (PR #73, runs 574 and 575); **at consolidation on 2026-12-27: no v68 tag or GitHub Release** (no `zenodo-v68` tag or Release exists, as read through the GitHub API; the consolidation materials supplied no version DOI). Version 67 is the most recent GitHub Release and the most recent Zenodo record recorded as published. Stone 68 is cited by its commits; the release snapshot is a separate step |
