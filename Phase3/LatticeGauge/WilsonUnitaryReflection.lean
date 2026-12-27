@@ -26,8 +26,8 @@ normalised real trace, and is the Version 65 law available there?
 
 ## What is and is not claimed
 
-`U(n)` is not `SU(n)`. `[NeZero n]` is required by `uChar`'s definition except in `uChar_inv`, which does not use
-it. The concrete law `μU` is the chosen instance of the existence theorem of Version 65; it is not an extra
+`U(n)` is not `SU(n)`. Neither `uChar` nor `uChar_inv` takes `[NeZero n]`; the results below use it for
+the Haar law and the character bounds. The concrete law `μU` is the chosen instance of the existence theorem of Version 65; it is not an extra
 hypothesis of the general theorems, which take any `μ` with `HasLocalLaw`. Nothing is claimed about `β` outside
 the regime, nor about the continuum, the spectrum or the uniqueness beyond Stone 67 (V).
 -/
