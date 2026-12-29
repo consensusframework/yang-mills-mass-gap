@@ -1889,12 +1889,13 @@ plaquette.
     `[μm.IsInvInvariant]`, `Regime β χ`, `HasLocalLaw μm β χ μ`,
     `IsClassFunction χ` and `∀ g, χ g⁻¹ = χ g`, for `f` local on `s` with `Pos
     s` and bound `C` (`IsLocal f s C`), centred (`∫ f dμ = 0`), and every `n`:
-    `0 ≤ B μ (Tn n f) (Tn n f) ∧ B μ (Tn n f) (Tn n f) ≤ 2 C² |s| (q β²)ⁿ`,
+    `0 ≤ B μ (Tn n f) (Tn n f) ∧ B μ (Tn n f) (Tn n f) ≤ 2 C² |s| ((q β)²)ⁿ`,
     written `(S67.q β ^ 2) ^ n` with `q β = 18 (1 − e^{−12β})` of Stone 67 (`q
-    β ≤ 27/5000` in the regime). Route: Result 83 moves both translations to
-    one side, Result 84 gives the separation at depth `2n`, and the two-sided
-    covariance bound of Stone 68 (Result 79) applies to the shifted
-    observable. The prefactor `2 C² |s|` is removed in Result 88.
+    β ≤ 27/5000` in the regime). Route: `isLocal_Tn` and `pos_shift` preserve locality and
+    the positive half. Result 84 gives separation at depth `2n`. Apply
+    `cov_two_sided` (Result 79) to the translated reading, whose mean
+    remains zero by `integral_Tn`; `cov_eq_B_centred` identifies its
+    reflected covariance with the diagonal. The prefactor `2 C² |s|` is removed in Result 88.
 
 86. **Stone 69 — a scalar lemma for nonnegative log-convex sequences.**
     `LatticeGauge.LocalLimit.Ext.W66.S69.geom_all`
@@ -1925,14 +1926,14 @@ plaquette.
     (`Phase3/LatticeGauge/WilsonReflectedContraction.lean`): under
     `[μm.IsInvInvariant]`, `Regime β χ`, `HasLocalLaw μm β χ μ`,
     `IsClassFunction χ` and `∀ g, χ g⁻¹ = χ g`, for `f` local on `s` with `Pos
-    s` and bound `C`, centred, and every `n`: `B μ (Tn n f) (Tn n f) ≤ (q β²)ⁿ
+    s` and bound `C`, centred, and every `n`: `B μ (Tn n f) (Tn n f) ≤ ((q β)²)ⁿ
     · B μ f f`. The support and size prefactor of Result 85 is gone: Result 86
-    applied to `a n = B μ (Tn n f) (Tn n f)`, `d = q β²` and `M = 2 C² |s|`,
+    applied to `a n = B μ (Tn n f) (Tn n f)`, `d = (q β)²` and `M = 2 C² |s|`,
     with Results 85 and 87. `Q_Tn_one_le` is the case `n = 1`. The bound is on
     the diagonal of the form, the square of the induced length; the induced
-    length contracts by `(q β)ⁿ`. `q β ≤ 27/5000` and `q β² ≤ 729/25 000 000`
-    are uniform majorants in the regime, not maxima attained and not an
-    optimal rate; `(q β)²` is not `q (β²)`.
+    length contracts by `(q β)ⁿ`. `q β ≤ 27/5000` and `(q β)² ≤ 729/25 000 000`
+    are uniform bounds in the regime; no attainment or optimality is
+    claimed. The expression `(q β)²` is not `q (β²)`.
 
 89. **Stone 69 — contraction about the mean.**
     `LatticeGauge.LocalLimit.Ext.W66.S69.Q_Tn_le_general`
@@ -1940,7 +1941,7 @@ plaquette.
     `[μm.IsInvInvariant]`, `Regime β χ`, `HasLocalLaw μm β χ μ`,
     `IsClassFunction χ` and `∀ g, χ g⁻¹ = χ g`, for `f` local on `s` with `Pos
     s` and bound `C` (not necessarily centred) and every `n`, with `m = ∫ f
-    dμ`: `B μ (Tn n f) (Tn n f) ≤ m² + (q β²)ⁿ (B μ f f − m²)`. Route: Result
+    dμ`: `B μ (Tn n f) (Tn n f) ≤ m² + ((q β)²)ⁿ (B μ f f − m²)`. Route: Result
     88 for the centred observable `f − m` (local on the same support), the
     invariance of the mean under the translations and the bilinearity of `B`;
     `B μ f f − m²` is the reflected covariance of Stone 68 (Result 76),
@@ -2015,7 +2016,7 @@ plaquette.
     (`Phase3/LatticeGauge/WilsonReflectedProjection.lean`): under
     `[μm.IsInvInvariant]`, `Regime β χ`, `HasLocalLaw μm β χ μ`,
     `IsClassFunction χ` and `∀ g, χ g⁻¹ = χ g`, for `n` and `x : Hq`: `Bq (TnQ
-    n x − P x) (TnQ n x − P x) ≤ (q β²)ⁿ · Bq (x − P x) (x − P x)` — the
+    n x − P x) (TnQ n x − P x) ≤ ((q β)²)ⁿ · Bq (x − P x) (x − P x)` — the
     centred part of a class decays geometrically on the diagonal. Route: `TnQ
     n x − P x = TnQ n (x − P x)` by the commutation of Result 94, and Result
     88 on a centred representative. This concerns the squared length `Bq(·,·)`
@@ -2027,10 +2028,12 @@ plaquette.
     `[μm.IsInvInvariant]`, `Regime β χ`, `HasLocalLaw μm β χ μ`,
     `IsClassFunction χ` and `∀ g, χ g⁻¹ = χ g`, for `k ≥ 1` and `x : Hq` with
     `TnQ k x = x`: `x = P x` — the only classes fixed by a positive power of
-    the step are the constant classes. Route: `y = x − P x` is fixed by `TnQ
-    k` too (Result 94's commutation), so Result 95 gives `Bq y y ≤ (q β²)ᵏ Bq
-    y y` with `(q β²)ᵏ < 1` (`q β < 1` in the regime, `S67.q_lt_one`), hence
-    `Bq y y = 0` and `y = 0` by Result 91. The converse `TnQ k (P x) = P x` is
+    the step are the constant classes. Route: let `y = x − P x`.
+    By `TnQ_mul_fixed`, `TnQ (k * n) y = y` for every `n`. The centred
+    estimate `Bq_TnQ_le_pow` bounds `Bq y y` by
+    `(((q β)²)ᵏ)ⁿ · Bq y y`. Since `0 ≤ q β < 1` and `k ≥ 1`, the bound
+    tends to zero. Nonnegativity and Result 91 give `y = 0`.
+    The converse `TnQ k (P x) = P x` is
     the separate statement `TnQ_P`. The hypothesis `k ≥ 1` is used: at `k = 0`
     every class is fixed.
 
@@ -2040,9 +2043,10 @@ plaquette.
     `[μm.IsInvInvariant]`, `Regime β χ`, `HasLocalLaw μm β χ μ`,
     `IsClassFunction χ` and `∀ g, χ g⁻¹ = χ g`, for `x : Hq` with `TnQ 1 x =
     −x`: `x = 0` — the eigenvalue `−1` is excluded for the single step. Route:
-    `mq x = mq (TnQ 1 x) = −mq x` gives `mq x = 0`, so `x = x − P x` and
-    Result 95 with `n = 1` gives `Bq x x ≤ q β² Bq x x`, hence `x = 0` by
-    Result 91. This excludes `−1` only; it does not exclude every negative
+    applying the step twice gives `TnQ 2 x = x` by linearity and
+    composition. Result 96 with `k = 2` gives `x = P x`. Since `TnQ_P`
+    fixes the projected class, `x = −x`, hence `x = 0`.
+    This excludes `−1` only; it does not exclude every negative
     eigenvalue and does not assert positivity of the single step.
 
 98. **Stone 69 — nonnegative two-step diagonal.**
@@ -2052,7 +2056,7 @@ plaquette.
     `IsClassFunction χ` and `∀ g, χ g⁻¹ = χ g`, for `x : Hq`: `0 ≤ Bq (TnQ 2
     x) x` — the two-step diagonal is nonnegative. Route: by the symmetry of
     Result 93 and the composition of Result 92, `Bq (TnQ 2 x) x = Bq (TnQ 1 x)
-    (TnQ 1 x) ≥ 0` (Result 91's nonnegativity). Nothing is asserted about the
+    (TnQ 1 x) ≥ 0` (`Bq_self_nonneg`). Nothing is asserted about the
     single step `Bq (TnQ 1 x) x`: no positivity of one step, no transfer
     matrix, no spectral statement. Details, the modules, the audit and review records and the integration
     record: [`docs/stone69/RESULTS.md`](docs/stone69/RESULTS.md).
@@ -2577,7 +2581,7 @@ audit, one QA1 reproduction by execution by a separate Claude instance
 addendum A1 of its own, one adversarial review by reading by Kimi (no Lean
 execution, not blind) with one errata by the reviewer to its own report
 prompted by the coordination's tape, and publication by the constructing
-instance from a fresh clone, with no comment correction, all preserved in
+instance from a fresh clone, with no comment correction. Selected records are in
 [`docs/audits/stone69/`](docs/audits/stone69/README.md); no Gemini review
 and no third-bench execution were received for this stone.
 The Consensus Framework was the winner of the UN Tourism Global Artificial
