@@ -631,29 +631,29 @@ project:
     space {f | B μ f f = 0}; Hq = V G ⧸ Nul the algebraic quotient; Bq, mq
     the induced form and mean; Ω₀ the class of 1; P x = mq x • Ω₀ the
     projection onto the constant classes; TnQ n the induced translation.
-    Results (in the regime 0 ≤ β ≤ 1/40000, for μ with the Stone 65 local
+    Results (under Regime β χ, including 0 ≤ β ≤ 1/40000, for μ with the Stone 65 local
     laws and under the three symmetries of Stone 68 unless stated): (83)
     B μ (Tn m f) (Tn n g) = B μ f (Tn (m + n) g) for measurable f, g,
     without the symmetries (B_Tn_Tn); (84) for Pos s, the reflection of
     shift n s misses inside (2n) (shift n s), pure geometry (sep_shift);
     (85) for f local on s with Pos s and bound C, centred: 0 ≤ Q(Tn n f) ≤
-    2 C² |s| (q β²)ⁿ (Q_Tn_le); (86) for real sequences a ≥ 0, log-convex,
+    2 C² |s| ((q β)²)ⁿ (Q_Tn_le); (86) for real sequences a ≥ 0, log-convex,
     dominated by M dⁿ with d ≥ 0 and no sign hypothesis on M: a n ≤ dⁿ a 0
-    (geom_all; no lattice hypothesis); (87) Q(Tn (n+1) f)² ≤ Q(Tn n f) ·
+    (geom_all; no lattice hypothesis); (87) for f local on s with Pos s, Q(Tn (n+1) f)² ≤ Q(Tn n f) ·
     Q(Tn (n+2) f) without centring (Q_logconvex); (88) for centred f:
-    Q(Tn n f) ≤ (q β²)ⁿ Q(f) (Q_Tn_le_pow; the support prefactor removed);
-    (89) for any f with mean m: Q(Tn n f) ≤ m² + (q β²)ⁿ (Q(f) − m²)
+    Q(Tn n f) ≤ ((q β)²)ⁿ Q(f) (Q_Tn_le_pow; the support prefactor removed);
+    (89) for local f on the closed positive half with mean m: Q(Tn n f) ≤ m² + ((q β)²)ⁿ (Q(f) − m²)
     (Q_Tn_le_general); (90) f ∈ Nul ↔ ∀ g, Bv f g = 0 (mem_Nul_iff_forall);
     (91) Bq x x = 0 ↔ x = 0 (Bq_self_eq_zero_iff); (92) TnQ m ∘ TnQ n =
     TnQ (m + n) (TnQ_comp); (93) Bq (TnQ n x) y = Bq x (TnQ n y)
     (Bq_TnQ_left); (94) Bq (x − P x) (P y) = 0 (Bq_sub_P_P); (95)
-    Bq (TnQ n x − P x) (TnQ n x − P x) ≤ (q β²)ⁿ Bq (x − P x) (x − P x)
+    Bq (TnQ n x − P x) (TnQ n x − P x) ≤ ((q β)²)ⁿ Bq (x − P x) (x − P x)
     (Bq_TnQ_sub_P_le); (96) for k ≥ 1, TnQ k x = x → x = P x
     (eq_P_of_fixed); (97) TnQ 1 x = −x → x = 0 (eq_zero_of_TnQ_eq_neg);
     (98) 0 ≤ Bq (TnQ 2 x) x (Bq_TnQ_two_self_nonneg). The contraction
     bounds the diagonal of the form, the square of the induced length,
-    which contracts by (q β)ⁿ; q β ≤ 27/5000 is a uniform majorant, not an
-    optimal rate. Not claimed: a Hilbert completion of Hq or any topology
+    which contracts by (q β)ⁿ; q β ≤ 27/5000 is a uniform bound;
+    optimality is not claimed. Not claimed: a Hilbert completion of Hq or any topology
     on it identified with the form, positivity of the single step (only the
     two-step diagonal is nonnegative), the exclusion of negative
     eigenvalues other than −1, a transfer matrix, a spectral gap, a
@@ -911,7 +911,7 @@ status:
     symmetries, the transport of the time translations across the reflected
     form, the geometric contraction of the reflected diagonal of a centred
     observable of the closed positive half without a support prefactor,
-    Q(Tn n f) ≤ (q β²)ⁿ Q(f), the contraction about the mean, the null
+    Q(Tn n f) ≤ ((q β)²)ⁿ Q(f), the contraction about the mean, the null
     space of the form as its radical, the positive definite induced form on
     the algebraic quotient, the symmetric semigroup of induced translations,
     the projection onto the constant classes, the decay of the centred part
@@ -2186,7 +2186,7 @@ alignment:
       lean: "LatticeGauge.LocalLimit.Ext.W66.S69.B_Tn_Tn"
       module: "Phase3/LatticeGauge/WilsonReflectedTranslate.lean"
       status: "proved"
-      note: "For measurable f g : Ω G → ℝ and m n : ℕ, under Regime β χ and HasLocalLaw μm β χ μ: B μ (Tn m f) (Tn n g) = B μ f (Tn (m + n) g), with Tn n f = Tf (n • e 0) f (Tn_apply: Tn n f U = f (T (n • e 0) U)) and B the reflected form of Stone 68. Route: Θ ∘ T (n • e 0) = T (−n • e 0) ∘ Θ on configurations (the reflection reverses the time translation) and the invariance of μ under T (Stone 65). Hypotheses: the regime and the local laws only; none of the three symmetries, no positivity, no support hypothesis; the identity is between totalised Bochner integrals, with no integrability assumption added on the two factors."
+      note: "For measurable f g : Ω G → ℝ and m n : ℕ, under Regime β χ and HasLocalLaw μm β χ μ: B μ (Tn m f) (Tn n g) = B μ f (Tn (m + n) g), with Tn n f = Tf (n • e 0) f (Tn_apply: Tn n f U = f (T (n • e 0) U)) and B the reflected form of Stone 68. Route: Θ (Tn n g) = Tf (−(n • e 0)) (Θ g) on observables (Θ_Tn; reflection reverses time translation) and the invariance of μ under T (Stone 65). Hypotheses: the regime and the local laws only; none of the three symmetries, no positivity, no support hypothesis; the identity is between totalised Bochner integrals, with no integrability assumption added on the two factors."
     - source: "Stone 69 — separation from the time reflection (project source entry; integrated at commit 802d9aede8f9fc949361a7425a2c1113b864c637 from the audited candidate 92e6896fce34c1d45504a5b7063643cde86ed297 (PR #76); no comment correction; Version 68 is the most recent GitHub Release and Stone 69 is later than it and not in it)"
       lean: "LatticeGauge.LocalLimit.Ext.W66.S69.sep_shift"
       module: "Phase3/LatticeGauge/WilsonReflectedLayers.lean"
@@ -2196,7 +2196,7 @@ alignment:
       lean: "LatticeGauge.LocalLimit.Ext.W66.S69.Q_Tn_le"
       module: "Phase3/LatticeGauge/WilsonReflectedLayers.lean"
       status: "proved"
-      note: "under [μm.IsInvInvariant], Regime β χ, HasLocalLaw μm β χ μ, IsClassFunction χ and ∀ g, χ g⁻¹ = χ g, for f with IsLocal f s C, Pos s, ∫ f dμ = 0 and n : ℕ: 0 ≤ B μ (Tn n f) (Tn n f) ∧ B μ (Tn n f) (Tn n f) ≤ 2 * C ^ 2 * s.card * (S67.q β ^ 2) ^ n. Route: Result 83 (B μ (Tn n f) (Tn n f) = B μ f (Tn (2n) f)), Result 84 (the layer separation at depth 2n for the shifted support) and the two-sided covariance bound cov_two_sided of Stone 68 (Result 79) applied to Tn n f, which is local on shift n s with the same bound C and centred (the mean is invariant under translation). The support prefactor is removed in Result 88."
+      note: "under [μm.IsInvInvariant], Regime β χ, HasLocalLaw μm β χ μ, IsClassFunction χ and ∀ g, χ g⁻¹ = χ g, for f with IsLocal f s C, Pos s, ∫ f dμ = 0 and n : ℕ: 0 ≤ B μ (Tn n f) (Tn n f) ∧ B μ (Tn n f) (Tn n f) ≤ 2 * C ^ 2 * s.card * (S67.q β ^ 2) ^ n. Route: apply cov_two_sided (Result 79) to the translated reading, using isLocal_Tn, pos_shift and sep_shift (Result 84). The translated mean is zero by integral_Tn, so cov_eq_B_centred identifies its reflected covariance with the diagonal. The support prefactor is removed in Result 88."
     - source: "Stone 69 — a scalar lemma for nonnegative log-convex sequences (project source entry; integrated at commit 802d9aede8f9fc949361a7425a2c1113b864c637 from the audited candidate 92e6896fce34c1d45504a5b7063643cde86ed297 (PR #76); no comment correction; Version 68 is the most recent GitHub Release and Stone 69 is later than it and not in it)"
       lean: "LatticeGauge.LocalLimit.Ext.W66.S69.geom_all"
       module: "Phase3/LatticeGauge/WilsonReflectedScalar.lean"
@@ -2251,12 +2251,12 @@ alignment:
       lean: "LatticeGauge.LocalLimit.Ext.W66.S69.eq_P_of_fixed"
       module: "Phase3/LatticeGauge/WilsonReflectedProjection.lean"
       status: "proved"
-      note: "under [μm.IsInvInvariant], Regime β χ, HasLocalLaw μm β χ μ, IsClassFunction χ and ∀ g, χ g⁻¹ = χ g, for k : ℕ with 1 ≤ k and x : Hq μm hR hμ hc hi with TnQ μm hR hμ hc hi k x = x: x = P μm hR hμ hc hi x. Route: y = x − P x satisfies TnQ k y = y (P commutes with TnQ k and fixes P x), so Result 95 gives Bq y y ≤ (q β ^ 2) ^ k * Bq y y; since 0 ≤ q β < 1 in the regime (S67.q_nonneg, S67.q_lt_one) and k ≥ 1, (q β ^ 2) ^ k < 1, whence Bq y y = 0 and y = 0 by Result 91. The converse (every P x is fixed by every TnQ k) is TnQ_P. k ≥ 1 is necessary in the statement: TnQ 0 = id fixes every class. The classes are equal in Hq; nothing is said about pointwise equality of representatives."
+      note: "under [μm.IsInvInvariant], Regime β χ, HasLocalLaw μm β χ μ, IsClassFunction χ and ∀ g, χ g⁻¹ = χ g, for k : ℕ with 1 ≤ k and x : Hq μm hR hμ hc hi with TnQ μm hR hμ hc hi k x = x: x = P μm hR hμ hc hi x. Route: TnQ_mul_fixed gives TnQ (k * n) y = y for y = x − P x. Apply Bq_TnQ_le_pow to this centred class. The upper bound (((q β)²)ᵏ)ⁿ · Bq y y tends to zero since 0 ≤ q β < 1 and k ≥ 1. Nonnegativity and Result 91 give y = 0. The converse (every P x is fixed by every TnQ k) is TnQ_P. k ≥ 1 is necessary in the statement: TnQ 0 = id fixes every class. The classes are equal in Hq; nothing is said about pointwise equality of representatives."
     - source: "Stone 69 — exclusion of the eigenvalue minus one (project source entry; integrated at commit 802d9aede8f9fc949361a7425a2c1113b864c637 from the audited candidate 92e6896fce34c1d45504a5b7063643cde86ed297 (PR #76); no comment correction; Version 68 is the most recent GitHub Release and Stone 69 is later than it and not in it)"
       lean: "LatticeGauge.LocalLimit.Ext.W66.S69.eq_zero_of_TnQ_eq_neg"
       module: "Phase3/LatticeGauge/WilsonReflectedProjection.lean"
       status: "proved"
-      note: "under [μm.IsInvInvariant], Regime β χ, HasLocalLaw μm β χ μ, IsClassFunction χ and ∀ g, χ g⁻¹ = χ g, for x : Hq μm hR hμ hc hi with TnQ μm hR hμ hc hi 1 x = −x: x = 0. Route: the mean is invariant under the step (mq (TnQ 1 x) = mq x), so mq x = −mq x and mq x = 0, that is P x = 0 and x = x − P x; Result 95 with n = 1 gives Bq x x ≤ (q β) ^ 2 * Bq x x with (q β) ^ 2 < 1, hence Bq x x = 0 and x = 0 (Result 91). Only −1 is excluded; the statement does not exclude other negative eigenvalues of the step and does not assert that the single-step diagonal Bq (TnQ 1 x) x is nonnegative."
+      note: "under [μm.IsInvInvariant], Regime β χ, HasLocalLaw μm β χ μ, IsClassFunction χ and ∀ g, χ g⁻¹ = χ g, for x : Hq μm hR hμ hc hi with TnQ μm hR hμ hc hi 1 x = −x: x = 0. Route: linearity and composition give TnQ 2 x = x. By Result 96 at k = 2, x = P x. Then TnQ_P gives TnQ 1 x = x, so x = −x and x = 0. Only −1 is excluded; the statement does not exclude other negative eigenvalues of the step and does not assert that the single-step diagonal Bq (TnQ 1 x) x is nonnegative."
     - source: "Stone 69 — nonnegative two-step diagonal (project source entry; integrated at commit 802d9aede8f9fc949361a7425a2c1113b864c637 from the audited candidate 92e6896fce34c1d45504a5b7063643cde86ed297 (PR #76); no comment correction; Version 68 is the most recent GitHub Release and Stone 69 is later than it and not in it)"
       lean: "LatticeGauge.LocalLimit.Ext.W66.S69.Bq_TnQ_two_self_nonneg"
       module: "Phase3/LatticeGauge/WilsonReflectedProjection.lean"
