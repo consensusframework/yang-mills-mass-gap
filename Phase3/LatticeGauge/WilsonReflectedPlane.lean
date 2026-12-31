@@ -6,9 +6,9 @@ Human coordination: Jucelha Carvalho.
 Base: commit 121378ea4a976be432efdc514d3e304ac1da7203 (Version 69).
 
 In the real Hilbert space of A–D, the predictors of Stone 68 approximate Jf with
-error at most 2 C |s| qʳ. The set of embedded bounded local plane observables itself
-is dense. Its squared norm formula is an integral of a square; this does not identify
-the completed space with the whole configuration L² space.
+error at most 2 C |s| qʳ. The images of bounded local plane observables are
+dense in H. For plane g, the squared norm of Jg equals the integral of g².
+This formula does not identify H with the full configuration L² space.
 
 The step equals PH exactly when every local plane diagonal equals the square of its
 mean. The argument uses density, continuity and symmetry. For k ≥ 1, equality after
@@ -31,7 +31,7 @@ variable (hμ : HasLocalLaw μm β χ μ) (hc : IsClassFunction χ) (hi : ∀ g,
 
 /-! ## E1 — the plane predictors approximate every vector of the dense range -/
 
-/-- The embedding of a local observable of `V G` into `H`. -/
+/-- The map from observables to H factors through the quotient via J f = ι (cls f). -/
 noncomputable def J (f : V G) : H μm hR hμ hc hi := ι μm hR hμ hc hi (cls μm hR hμ hc hi f)
 
 theorem J_sub (f g : V G) : J μm hR hμ hc hi f - J μm hR hμ hc hi g = J μm hR hμ hc hi (f - g) := by
@@ -79,7 +79,7 @@ theorem tendsto_J_hrV {s : Finset ZLink} (hs : Pos s) {C : ℝ} {f : Ω G → �
 
 /-! ## E2 — the plane observables are dense in `H` -/
 
-/-- The set of embedded plane observables. -/
+/-- The image under J of the local plane observables. -/
 def planeSet : Set (H μm hR hμ hc hi) :=
   {u | ∃ g : V G, (∃ t D, Plane t ∧ IsLocal g.1 t D) ∧ u = J μm hR hμ hc hi g}
 
@@ -90,7 +90,7 @@ theorem J_mem_closure_planeSet (f : V G) : J μm hR hμ hc hi f ∈ closure (pla
   refine mem_closure_of_tendsto (tendsto_J_hrV μm hR hμ hc hi hs hf) (Filter.Eventually.of_forall fun r => ?_)
   exact ⟨hrV μm hR r hs hf, hrV_plane μm hR r hs hf, rfl⟩
 
-/-- **E2.** The embedded plane observables are dense in `H`. -/
+/-- **E2.** The images of local plane observables are dense in `H`. -/
 theorem dense_planeSet : Dense (planeSet μm hR hμ hc hi) := by
   intro u
   have hι : ∀ x : Hq μm hR hμ hc hi, ι μm hR hμ hc hi x ∈ closure (planeSet μm hR hμ hc hi) := by
@@ -104,7 +104,7 @@ theorem norm_J_sq_plane {g : V G} {t : Finset ZLink} {D : ℝ} (hg : IsLocal g.1
   rw [norm_J_sq, B_plane_right μ g.1 hg ht]
   congr 1; funext U; ring
 
-/-- Orthogonality to every embedded plane observable forces the zero vector. -/
+/-- A vector orthogonal to every plane image is zero. -/
 theorem eq_zero_of_inner_planeSet (u : H μm hR hμ hc hi)
     (h : ∀ g : V G, (∃ t D, Plane t ∧ IsLocal g.1 t D) → ⟪u, J μm hR hμ hc hi g⟫_ℝ = 0) : u = 0 := by
   have hall : ∀ v : H μm hR hμ hc hi, ⟪u, v⟫_ℝ = 0 := by
@@ -145,7 +145,7 @@ theorem sub_eq_zero_of_diag (D₀ : H μm hR hμ hc hi →L[ℝ] H μm hR hμ hc
   have b : ⟪D₀ x, D₀ x⟫_ℝ = 0 := by linarith
   simpa only [inner_self_eq_zero] using b
 
-/-- **F1.** `T = PH` iff for every embedded plane observable `⟪T(Jg), Jg⟫ = (∫ g)²`. -/
+/-- **F1.** `T = PH` iff every local plane observable g satisfies `⟪T(Jg), Jg⟫ = (∫ g)²`. -/
 theorem T_eq_PH_iff :
     T μm hR hμ hc hi = PH μm hR hμ hc hi ↔
       ∀ g : V G, (∃ t D, Plane t ∧ IsLocal g.1 t D) →
