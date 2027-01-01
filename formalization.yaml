@@ -678,7 +678,7 @@ project:
     inner product Bq (no instance on Hq); H = Completion E the real Hilbert
     space; ι : Hq →ₗ[ℝ] H the linear embedding (injective, dense range,
     ‖ι x‖² = Bq x x, dist (ι x) (ι y)² = Bq (x − y) (x − y)); J f = ι (cls f)
-    the map from observables, which factors through the quotient and is not
+    the map from observables, which factors through the quotient and need not be
     injective on V; T : H →L[ℝ] H the continuous linear extension of TnQ 1
     (T (ι x) = ι (TnQ 1 x), unique); ω = ι Ω₀ the unit fixed vector;
     PH u = ⟪ω, u⟫ ω the orthogonal projection onto its line; planeSet the
@@ -709,9 +709,9 @@ project:
     upper bound; optimality is not claimed; the exact value ‖T‖ = 1 and the
     norm of every power are external test results, not declarations of the
     tree. Not claimed: positivity of the single step (self-adjointness alone
-    does not give ⟪T u, u⟫ ≥ 0), a nonzero covariance at any β > 0 (the
-    positive-β witness of (114) is a hypothesis, CovPos, with no existence
-    asserted), injectivity of J or of T (both fail in the sign model at
+    does not give ⟪T u, u⟫ ≥ 0), a nonzero covariance at any β > 0 (Result 114
+    assumes cov ≠ 0. The stronger hypothesis CovPos means 0 < cov
+    and appears separately in Frontier.witness_of_CovPos), injectivity of J or of T (both fail in the sign model at
     β = 0: J F = 0 with ∫ F² = 2, and T (J X) = 0 with ‖J X‖ = 1), the
     identification of H with the configuration L² space, a transfer
     matrix, a spectral calculation, a spectral gap, a continuum limit,
@@ -724,7 +724,7 @@ project:
     t = 0 with the optimal plane prediction (Stone 68) and the contraction
     of the reflected form under the time translations with the algebraic
     quotient by its null space (Stone 69) and the Hilbert completion of that
-    quotient with the self-adjoint step converging in operator norm to the
+    quotient with a self-adjoint step whose powers converge in operator norm to the
     projection onto the constants and the plane diagonal test (Stone 70). It does not
     treat two different specifications or β outside the regime, define
     finite-volume measures with boundary conditions or their limit, define
@@ -980,8 +980,8 @@ status:
     121378ea…, GitHub Release of 2026-12-29, Zenodo DOI
     10.5281/zenodo.25765196 recorded as reserved), and, for the same
     specification under the same hypotheses, the completion of the Stone 69
-    quotient to a real Hilbert space H with a linear dense isometric
-    embedding of the quotient, the unique self-adjoint contraction T
+    quotient to a real Hilbert space H with a linear embedding of dense range
+    preserving the distance induced by Bq on the quotient, the unique self-adjoint contraction T
     extending the time step, the orthogonal projection PH onto the constants
     with T PH = PH T = PH, the operator-norm bound ‖Tⁿ − PH‖ ≤ (q β)ⁿ and the
     convergence Tⁿ → PH, the fixed vectors of positive powers, the density of
@@ -2455,7 +2455,7 @@ alignment:
       lean: "LatticeGauge.LocalLimit.Ext.W66.S70.inner_T_sq_self"
       module: "Phase3/LatticeGauge/WilsonReflectedHilbert.lean"
       status: "proved"
-      note: "under [μm.IsInvInvariant], Regime β χ, HasLocalLaw μm β χ μ, IsClassFunction χ and ∀ g, χ g⁻¹ = χ g, for every u : H: ⟪(T ^ 2) u, u⟫_ℝ = ‖T u‖ ^ 2. Route: pow_two, the self-adjointness of T and real_inner_self_eq_norm_sq. The two-step pairing determines the length after one step, not the intermediate vector; inner_T_sq_self_nonneg records 0 ≤ ⟪T² u, u⟫."
+      note: "under [μm.IsInvInvariant], Regime β χ, HasLocalLaw μm β χ μ, IsClassFunction χ and ∀ g, χ g⁻¹ = χ g, for every u : H: ⟪(T ^ 2) u, u⟫_ℝ = ‖T u‖ ^ 2. The proof uses pow_two, ContinuousLinearMap.mul_apply, inner_T and real_inner_self_eq_norm_sq. The symmetry lemma inner_T also underlies Result 100. The two-step pairing determines the length after one step, not the intermediate vector; inner_T_sq_self_nonneg records 0 ≤ ⟪T² u, u⟫."
     - source: "Stone 70 — projection onto the constants (project source entry; integrated at commit 00dd98073b271558cb459e657e1e30e74ee32d2e from the audited candidate c22c8c4918433dfe14a9fdd4b735efa0c32b30c9 (PR #79), with the same tree; eight comment lines of WilsonReflectedPlane.lean clarified at 74b4ae426747623fbc5ca524262b4e6f90d35b57 (PR #80) with no change to any declaration; Version 69 is the most recent GitHub Release and Stone 70 is later than it and not in it)"
       lean: "LatticeGauge.LocalLimit.Ext.W66.S70.isSelfAdjoint_PH"
       module: "Phase3/LatticeGauge/WilsonReflectedHilbert.lean"
@@ -2505,12 +2505,12 @@ alignment:
       lean: "LatticeGauge.LocalLimit.Ext.W66.S70.T_eq_PH_iff"
       module: "Phase3/LatticeGauge/WilsonReflectedPlane.lean"
       status: "proved"
-      note: "under [μm.IsInvInvariant], Regime β χ, HasLocalLaw μm β χ μ, IsClassFunction χ and ∀ g, χ g⁻¹ = χ g, T = PH ↔ ∀ g : V G, (∃ t D, Plane t ∧ IsLocal g.1 t D) → ⟪T (J g), J g⟫_ℝ = (∫ U, g.1 U ∂μ) ^ 2. Route: forward by inner_PH_J (⟪PH (J g), J g⟫ = (∫ g)²); backward by sub_eq_zero_of_diag, a symmetric continuous linear map vanishing once its diagonal vanishes on a dense set (Result 109), applied to T − PH with inner_T_J_plane (⟪T (J g), J g⟫ = ∫ (Tn 1 g) · g for plane g). The reading of the diagonal is an identity; whether it differs from (∫ g)² for some g is a separate question (T_ne_PH_iff)."
+      note: "under [μm.IsInvInvariant], Regime β χ, HasLocalLaw μm β χ μ, IsClassFunction χ and ∀ g, χ g⁻¹ = χ g, T = PH ↔ ∀ g : V G, (∃ t D, Plane t ∧ IsLocal g.1 t D) → ⟪T (J g), J g⟫_ℝ = (∫ U, g.1 U ∂μ) ^ 2. Route: forward by inner_PH_J (⟪PH (J g), J g⟫ = (∫ g)²); backward by sub_eq_zero_of_diag, a symmetric continuous linear map vanishing once its diagonal vanishes on a dense set (Result 109), applied to T − PH using inner_PH_J for the diagonal and inner_T and inner_PH for symmetry. Separately, inner_T_J_plane gives ⟪T (J g), J g⟫ = ∫ (Tn 1 g) · g for plane g. The reading of the diagonal is an identity; whether it differs from (∫ g)² for some g is a separate question (T_ne_PH_iff)."
     - source: "Stone 70 — no delayed collision (project source entry; integrated at commit 00dd98073b271558cb459e657e1e30e74ee32d2e from the audited candidate c22c8c4918433dfe14a9fdd4b735efa0c32b30c9 (PR #79), with the same tree; eight comment lines of WilsonReflectedPlane.lean clarified at 74b4ae426747623fbc5ca524262b4e6f90d35b57 (PR #80) with no change to any declaration; Version 69 is the most recent GitHub Release and Stone 70 is later than it and not in it)"
       lean: "LatticeGauge.LocalLimit.Ext.W66.S70.pow_T_eq_iff'"
       module: "Phase3/LatticeGauge/WilsonReflectedPlane.lean"
       status: "proved"
-      note: "under [μm.IsInvInvariant], Regime β χ, HasLocalLaw μm β χ μ, IsClassFunction χ and ∀ g, χ g⁻¹ = χ g, for k ≥ 1 and x y : H: (T ^ k) x = (T ^ k) y ↔ T x = T y. Route: pow_T_eq_iff by induction on the exponent n + 1, using T_eq_zero_of_T_T_eq_zero (T (T z) = 0 → T z = 0, from the self-adjointness: ⟪T z, T z⟫ = ⟪T² z, z⟫). The reverse implication at exponent zero would require injectivity of T, which fails in the sign model at β = 0 where T = PH and T (J X) = 0 with ‖J X‖ = 1. norm_pow_T_sub_le_of_PH_eq gives ‖Tⁿ x − Tⁿ y‖ ≤ (q β)ⁿ ‖x − y‖ when PH x = PH y."
+      note: "under [μm.IsInvInvariant], Regime β χ, HasLocalLaw μm β χ μ, IsClassFunction χ and ∀ g, χ g⁻¹ = χ g, for k ≥ 1 and x y : H: (T ^ k) x = (T ^ k) y ↔ T x = T y. Route: pow_T_eq_iff by induction on the exponent n + 1, using T_eq_zero_of_T_T_eq_zero (T (T z) = 0 → T z = 0, using inner_T to write ⟪T z, T z⟫ = ⟪z, T (T z)⟫). The reverse implication at exponent zero would require injectivity of T, which fails in the sign model at β = 0 where T = PH and T (J X) = 0 with ‖J X‖ = 1. norm_pow_T_sub_le_of_PH_eq gives ‖Tⁿ x − Tⁿ y‖ ≤ (q β)ⁿ ‖x − y‖ when PH x = PH y."
     - source: "Stone 70 — adjacent sign observables (project source entry; integrated at commit 00dd98073b271558cb459e657e1e30e74ee32d2e from the audited candidate c22c8c4918433dfe14a9fdd4b735efa0c32b30c9 (PR #79), with the same tree; eight comment lines of WilsonReflectedPlane.lean clarified at 74b4ae426747623fbc5ca524262b4e6f90d35b57 (PR #80) with no change to any declaration; Version 69 is the most recent GitHub Release and Stone 70 is later than it and not in it)"
       lean: "LatticeGauge.LocalLimit.Ext.W66.S70.Frontier.detector_X"
       module: "Phase3/LatticeGauge/WilsonSignCovarianceBridge.lean"

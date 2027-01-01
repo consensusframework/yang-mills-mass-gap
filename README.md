@@ -161,7 +161,7 @@ Stone 70 completes the algebraic quotient of Stone 69. A fresh carrier `E`
 receives the inner product `Bq`, and `H` is its completion: a real Hilbert
 space into which `Hq` embeds linearly and injectively with dense range, by a
 map `ι` whose distance is the reflected distance; the map `J f = ι (cls f)`
-from observables factors through the quotient and is not injective on `V`.
+from observables factors through the quotient and need not be injective on `V`.
 Under the same hypotheses the one-step translation extends to a unique
 self-adjoint contraction `T` with `T (ι x) = ι (TnQ 1 x)`; the unit vector
 `ω = ι Ω₀` is fixed, `PH u = ⟪ω, u⟫ ω` is the orthogonal projection onto
@@ -174,8 +174,9 @@ for plane `g`, and `T = PH` iff every such `g` has `⟪T (J g), J g⟫ =
 (∫ g)²`; for `k ≥ 1`, `Tᵏ x = Tᵏ y` iff `T x = T y`. In the sign model of Stone
 68, `Tn 1 X = Y` and the reading `⟪(T − PH) (J X), J X⟫` is the covariance
 `E[XY] − E[X]E[Y]` under any sign-model local law with `0 ≤ β ≤ 1/40000`; it
-vanishes at `β = 0`, and a nonzero value would separate `T` from `PH` and keep
-`Tᵏ (J X)` away from `PH (J X)` for every `k ≥ 1`. The rate `q` is an upper
+vanishes at `β = 0`, and a nonzero value would separate `T` from `PH` and imply
+`Tᵏ (J X) ≠ PH (J X)` for every finite `k ≥ 1`, even as the distance tends
+to zero. The rate `q` is an upper
 bound; nothing here is a positivity of the single step, a nonvanishing of
 that covariance at any `β > 0`, a transfer matrix, a spectral gap or a
 continuum limit.
@@ -209,8 +210,8 @@ continuum limit.
 > matrix, a spectral gap or a continuum limit; Stone 70 proves, under the
 > hypotheses stated in Results 99–114, that the quotient completes to a real
 > Hilbert space on which the time step is a self-adjoint contraction whose
-> powers converge in operator norm to the projection onto the constants at
-> the rate `qⁿ`, with the plane observables dense and a diagonal test for
+> powers converge in operator norm to the projection onto the constants with
+> error at most `qⁿ`, with dense plane images and a diagonal test for
 > `T = PH` — a Hilbert completion for one specification at fixed lattice
 > spacing and small coupling, not a positivity of the single step, a transfer
 > matrix, a spectral gap or a continuum limit. The repository
@@ -256,10 +257,10 @@ quotient by the null space of the form: an algebraic and quantitative
 structure on classes of observables at fixed lattice spacing, not a Hilbert
 completion, not a positivity of the single step and not a spectral
 statement. Stone 70 completes that quotient to a real Hilbert space and
-extends the step to a self-adjoint contraction converging in operator norm
-to the projection onto the constants: a Hilbert completion and an upper rate
-at fixed lattice spacing, not a positivity of the single step, not a
-spectral statement and not a transfer matrix. The project does
+extends the step to a self-adjoint contraction. Its powers converge in
+operator norm to the projection onto the constants. The estimate at fixed
+lattice spacing gives an upper bound. Positivity of the step, spectral
+claims and a transfer matrix remain outside the scope of Stone 70. The project does
 not establish general spatial mixing, take a continuum limit, construct
 continuum Yang–Mills theory or prove a mass gap.
 
@@ -2137,8 +2138,10 @@ plaquette.
     `LatticeGauge.LocalLimit.Ext.W66.S70.inner_T_sq_self`
     (`Phase3/LatticeGauge/WilsonReflectedHilbert.lean`): under
     `[μm.IsInvInvariant]`, `Regime β χ`, `HasLocalLaw μm β χ μ`,
-    `IsClassFunction χ` and `∀ g, χ g⁻¹ = χ g`, for `u : H`: `⟪(T ^ 2) u, u⟫_ℝ = ‖T u‖ ^ 2`. Route: `pow_two`, Result 100
-    and `real_inner_self_eq_norm_sq`. The two-step pairing determines the
+    `IsClassFunction χ` and `∀ g, χ g⁻¹ = χ g`, for `u : H`: `⟪(T ^ 2) u, u⟫_ℝ = ‖T u‖ ^ 2`. The proof rewrites with
+    `pow_two`, `ContinuousLinearMap.mul_apply`, `inner_T` and
+    `real_inner_self_eq_norm_sq`. The symmetry lemma `inner_T` also
+    underlies Result 100. The two-step pairing determines the
     length after one step, not the intermediate vector;
     `inner_T_sq_self_nonneg` records `0 ≤ ⟪T² u, u⟫`. Details, the modules, the audit and review records and the integration
     record: [`docs/stone70/RESULTS.md`](docs/stone70/RESULTS.md).
@@ -2219,8 +2222,10 @@ plaquette.
     C * s.card * S67.q β ^ r`. Route: `J_sub`, `norm_J_sq` (`‖J f‖ ^ 2 = B μ
     f f`) and the Stone 68 estimates `risk_hr_sub_L_le` and `risk_sub_L`.
     `tendsto_J_hrV` gives `J (hrV r) → J f` as `r → ∞`. The map `J` factors
-    through the quotient and is not injective on `V`: in the two-sign model at
-    `β = 0`, `J F = 0` although `∫ F² = 2` (Results 80 and 110). Details, the modules, the audit and review records and the integration
+    through the quotient and need not be injective on `V`. In the two-sign
+    model at `β = 0`, Result 80 and `norm_J_sq` give `‖J F‖² = B μ0 F F = 0`,
+    hence `J F = 0` although `∫ F² = 2`. Result 110 applies only to plane
+    observables. Details, the modules, the audit and review records and the integration
     record: [`docs/stone70/RESULTS.md`](docs/stone70/RESULTS.md).
 
 109. **Stone 70 — density of plane images.**
@@ -2255,7 +2260,9 @@ plaquette.
     J g⟫ = (∫ g)²`, from `inner_ω_ι` and `mq_cls`); backward by
     `sub_eq_zero_of_diag` — a symmetric continuous linear map vanishes once
     its diagonal vanishes on a dense set (Result 109) — applied to `T − PH`,
-    with `inner_T_J_plane` (`⟪T (J g), J g⟫ = ∫ (Tn 1 g) · g` for plane `g`).
+    using `inner_PH_J` for the diagonal and `inner_T` and `inner_PH` for
+    symmetry. Separately, `inner_T_J_plane` gives
+    `⟪T (J g), J g⟫ = ∫ (Tn 1 g) · g` for plane `g`.
     `T_ne_PH_iff` is the contrapositive. The reading of the diagonal is an
     identity; whether it differs from `(∫ g)²` for some `g` is a separate
     question. Details, the modules, the audit and review records and the integration
@@ -2267,8 +2274,8 @@ plaquette.
     `[μm.IsInvInvariant]`, `Regime β χ`, `HasLocalLaw μm β χ μ`,
     `IsClassFunction χ` and `∀ g, χ g⁻¹ = χ g`, for `k ≥ 1` and `x y : H`: `(T ^ k) x = (T ^ k) y ↔ T x = T y`. Route:
     `pow_T_eq_iff` by induction on the exponent `n + 1`, with
-    `T_eq_zero_of_T_T_eq_zero` (`T (T z) = 0 → T z = 0`: `⟪T z, T z⟫ = ⟪T² z,
-    z⟫` by Result 100). The equivalence at exponent zero would require
+    `T_eq_zero_of_T_T_eq_zero` (`T (T z) = 0 → T z = 0`: `inner_T` gives
+    `⟪T z, T z⟫ = ⟪z, T (T z)⟫`). The equivalence at exponent zero would require
     injectivity of `T`, which fails in the two-sign model at `β = 0`: there `T
     = PH` (Result 105), so `T (J X) = 0` while `‖J X‖ = 1` (external test).
     `norm_pow_T_sub_le_of_PH_eq`: when `PH x = PH y`, `‖(T ^ n) x − (T ^ n)
@@ -2454,7 +2461,7 @@ docs/stone68/RESULTS.md         Stone 68: time reflection of the lattice in the 
 docs/audits/stone68/            Stone 68: QA1 reproduction package with its addendum A1, Kimi review with its errata, construction report with its feasibility addendum and errata, publication record with its CI logs
 docs/stone69/RESULTS.md         Stone 69: time translations of observables of the closed positive half across the reflected form, transport B(T_m f, T_n g) = B(f, T_{m+n} g), separation at depth 2n, log-convexity of the reflected diagonal, the centred contraction Q(T_n f) ≤ (q²)ⁿ Q(f) without a support prefactor and the contraction about the mean, the null space as the radical, the positive definite form on the algebraic quotient, the translation semigroup and its symmetry, the projection onto the constant classes, the decay of centred classes, the fixed classes, the exclusion of −1 and the nonnegative two-step diagonal; sixteen selected results, route, scope
 docs/audits/stone69/            Stone 69: audit record — QA1 report with its addendum A1 and matrices, Kimi review with its errata, construction report with its feasibility addendum and errata, integration summary, provenance table, selected auditor's test sources
-docs/stone70/RESULTS.md         Stone 70: the real Hilbert completion of the Stone 69 quotient, the self-adjoint time step and its operator-norm convergence to the projection onto the constants at the rate qⁿ, the density of the plane images and the diagonal test for T = PH, the no-delayed-collision equivalence for k ≥ 1, and the one-step covariance identity in the sign model; sixteen selected results, scope and the two failures of injectivity
+docs/stone70/RESULTS.md         Stone 70: the real Hilbert completion of the Stone 69 quotient, the self-adjoint time step and convergence of its powers to the projection onto the constants with operator-norm error at most qⁿ, the density of the plane images and the diagonal test for T = PH, the no-delayed-collision equivalence for k ≥ 1, and the one-step covariance identity in the sign model; sixteen selected results, scope and the two failures of injectivity
 docs/audits/stone70/            Stone 70: audit record — QA1 report with its addendum A1 and matrices, Kimi review with its two errata, construction report with its feasibility addendum and errata, integration summary, provenance table, selection of 24 external test sources
 LICENSE, LICENSE-DOCUMENTATION  Apache-2.0 (code) / CC BY 4.0 (documentation)
 .github/workflows/lean-ci.yml   CI (job build-phase3)
